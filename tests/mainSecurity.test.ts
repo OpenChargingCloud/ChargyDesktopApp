@@ -1,5 +1,6 @@
 import { createRequire }          from "node:module";
-import { isAbsolute }             from "node:path";
+import { isAbsolute, join, resolve } from "node:path";
+import { pathToFileURL }          from "node:url";
 import { describe, expect, test } from "vitest";
 
 const require = createRequire(import.meta.url);
@@ -10,18 +11,29 @@ type PathAllowList = {
     isAllowed(fileName: string): boolean;
 };
 
+type ApplicationHashPaths = {
+    applicationFileName: string;
+    appAsarFileName: string;
+};
+
 type MainSecurityModule = {
     normalizePath: (fileName: unknown) => string;
     isAllowedWebUrl: (url: string) => boolean;
     createPathAllowList: () => PathAllowList;
     isVideoOnlyMediaPermission: (permission: string, details: unknown) => boolean;
+    extractAppCommandLineArguments: (argv: unknown, isPackaged: boolean) => string[];
+    resolveApplicationHashPaths: (options?: { isPackaged?: boolean; execPath?: string; resourcesPath?: string }) => ApplicationHashPaths;
+    isAppPageUrl: (targetUrl: unknown, appHtmlPath: unknown) => boolean;
 };
 
 const {
     normalizePath,
     isAllowedWebUrl,
     createPathAllowList,
-    isVideoOnlyMediaPermission
+    isVideoOnlyMediaPermission,
+    extractAppCommandLineArguments,
+    resolveApplicationHashPaths,
+    isAppPageUrl
 } = require("../src/mainSecurity.cjs") as MainSecurityModule;
 
 describe("mainSecurity - normalizePath", () => {
@@ -96,10 +108,74 @@ describe("mainSecurity - isVideoOnlyMediaPermission", () => {
     });
 
     test("rejects audio, non-media, subframes and empty media types", () => {
+        expect(isVideoOnlyMediaPermission("media", { mediaTypes: [ "video" ] })).toBe(true);
         expect(isVideoOnlyMediaPermission("media", { mediaTypes: [ "video", "audio" ] })).toBe(false);
         expect(isVideoOnlyMediaPermission("geolocation", { mediaTypes: [ "video" ] })).toBe(false);
         expect(isVideoOnlyMediaPermission("media", { mediaTypes: [ "video" ], isMainFrame: false })).toBe(false);
         expect(isVideoOnlyMediaPermission("media", {})).toBe(false);
+    });
+
+});
+
+describe("mainSecurity - extractAppCommandLineArguments", () => {
+
+    test("drops the app path in unpackaged dev runs across Windows, Linux and macOS", () => {
+        expect(extractAppCommandLineArguments([ "D:\\app\\electron.exe", ".", "--inspect", "record.chargy" ], false))
+            .toEqual([ "--inspect", "record.chargy" ]);
+        expect(extractAppCommandLineArguments([ "/usr/bin/electron", ".", "--nogui", "record.chargy" ], false))
+            .toEqual([ "--nogui", "record.chargy" ]);
+        expect(extractAppCommandLineArguments([ "/Applications/Electron.app/Contents/MacOS/Electron", "/repo/app", "--lang", "de", "record.chargy" ], false))
+            .toEqual([ "--lang", "de", "record.chargy" ]);
+    });
+
+    test("preserves all arguments after argv[0] in packaged builds", () => {
+        expect(extractAppCommandLineArguments([ "C:\\Program Files\\Chargy\\Chargy.exe", "record.chargy" ], true))
+            .toEqual([ "record.chargy" ]);
+        expect(extractAppCommandLineArguments([ "/opt/Chargy/chargy", "--nogui", "record.chargy" ], true))
+            .toEqual([ "--nogui", "record.chargy" ]);
+        expect(extractAppCommandLineArguments([], true)).toEqual([]);
+    });
+
+});
+
+describe("mainSecurity - resolveApplicationHashPaths", () => {
+
+    test("returns empty paths for unpackaged runs", () => {
+        expect(resolveApplicationHashPaths({
+            isPackaged:    false,
+            execPath:      "/usr/bin/electron",
+            resourcesPath: "/repo/resources"
+        })).toEqual({
+            applicationFileName: "",
+            appAsarFileName:     ""
+        });
+    });
+
+    test("resolves absolute executable and app.asar paths for packaged runs", () => {
+        const result = resolveApplicationHashPaths({
+            isPackaged:    true,
+            execPath:      "Chargy.exe",
+            resourcesPath: "resources"
+        });
+
+        expect(isAbsolute(result.applicationFileName)).toBe(true);
+        expect(result.applicationFileName).toBe(resolve("Chargy.exe"));
+        expect(result.appAsarFileName).toBe(join(resolve("resources"), "app.asar"));
+    });
+
+});
+
+describe("mainSecurity - isAppPageUrl", () => {
+
+    test("accepts only the exact local application HTML page, including paths with spaces", () => {
+        const appHtmlPath = resolve("Program Files", "Chargy Desktop", "src", "index.html");
+        const exactUrl    = pathToFileURL(appHtmlPath).href;
+        const siblingUrl  = pathToFileURL(resolve("Program Files", "Chargy Desktop", "src", "other.html")).href;
+
+        expect(isAppPageUrl(exactUrl, appHtmlPath)).toBe(true);
+        expect(isAppPageUrl(siblingUrl, appHtmlPath)).toBe(false);
+        expect(isAppPageUrl("https://example.com", appHtmlPath)).toBe(false);
+        expect(isAppPageUrl("not a url", appHtmlPath)).toBe(false);
     });
 
 });

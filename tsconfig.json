@@ -37,7 +37,7 @@
         "resolveJsonModule":                    true,
         "skipLibCheck":                         false,
         "allowUnusedLabels":                    false,
-        "types":                                ["node"],
+        "types":                                [],
         "noImplicitReturns":                    true,
         "noUnusedLocals":                       true,
         "noUnusedParameters":                   true,

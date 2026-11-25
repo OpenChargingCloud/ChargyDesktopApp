@@ -24,7 +24,10 @@ const {
     normalizePath,
     isAllowedWebUrl,
     createPathAllowList,
-    isVideoOnlyMediaPermission
+    isVideoOnlyMediaPermission,
+    extractAppCommandLineArguments,
+    resolveApplicationHashPaths,
+    isAppPageUrl
 }                                                                = require('./mainSecurity.cjs');
 const {
     applicationEdition,
@@ -180,22 +183,7 @@ function startHttpAPI() {
 }
 
 
-const commandLineArguments = process.argv.length >= 2 &&
-                             process.argv[0].endsWith("electron.exe") &&
-                             process.argv[1] === "."
-                                 // Run in development mode via run.sh
-                                 // [
-                                 //   'D:\\Coding\\OpenChargingCloud\\ChargyDesktopApp\\node_modules\\electron\\dist\\electron.exe',
-                                 //   '.',
-                                 //   '--inspect'
-                                 // ]
-                                 ? process.argv.slice(2)
-                                 // Run the installed executable (via command line)
-                                 // [
-                                 //   'C:\\Program Files\\Chargy Transparenzsoftware\\Chargy Transparenzsoftware.exe',
-                                 //   '--inspect'
-                                 // ]
-                                 : process.argv.slice(1);
+const commandLineArguments = extractAppCommandLineArguments(process.argv, app.isPackaged);
 
 const cliArguments = parseCliArguments(commandLineArguments);
 
@@ -212,7 +200,7 @@ function createWindow () {
         width:              1500,
         height:             900,
         autoHideMenuBar:    true,
-        icon:               `${app.getAppPath()}/src/icons/chargy_icon.png`,
+        icon:               path.join(app.getAppPath(), 'src', 'icons', 'chargy_shield3', 'chargy_shield3_256x256.png'),
 
         webPreferences: {
             preload:                  path.join(__dirname, 'preload.cjs'),
@@ -231,7 +219,8 @@ function createWindow () {
     });
 
     mainWindow.removeMenu();
-    mainWindow.loadFile(path.join(app.getAppPath(), 'src', 'index.html'));
+    const appHtmlPath = path.join(app.getAppPath(), 'src', 'index.html');
+    mainWindow.loadFile(appHtmlPath);
 
     mainWindow.webContents.once('did-finish-load', () => {
         startHttpAPI();
@@ -244,9 +233,7 @@ function createWindow () {
     });
 
     mainWindow.webContents.on('will-navigate', (event, url) => {
-        const targetUrl = new URL(url);
-        const appUrl = new URL(`file://${path.join(app.getAppPath(), 'src', 'index.html')}`);
-        if (targetUrl.href !== appUrl.href)
+        if (!isAppPageUrl(url, appHtmlPath))
             event.preventDefault();
     });
 
@@ -270,22 +257,6 @@ function createWindow () {
         if (!app.commandLine.hasSwitch('nogui'))
             mainWindow.show();
 
-        // This event seems to fire too early!
-
-        // const filteredcommandLineArguments = commandLineArguments.filter(parameter => !parameter.startsWith('-'));
-
-        // if (filteredcommandLineArguments.length > 0)
-        //     mainWindow.webContents.send('receiveFilesToOpen', filteredcommandLineArguments);
-
-        // else if (ipcFilesToOpen != "")
-        //     mainWindow.webContents.send('receiveFilesToOpen', ipcFilesToOpen);
-
-    });
-
-    // Register key short-cut for Ctrl+V (Paste)
-    require('electron-localshortcut').register(mainWindow, 'Ctrl+V', () => {
-        if (mainWindow != null)
-            mainWindow.webContents.send('receiveReadClipboard');
     });
 
 }
@@ -306,52 +277,24 @@ app.whenReady().then(async () => {
         return;
     }
 
-    //console.log(process.env);
+    ({ applicationFileName, appAsarFileName } = resolveApplicationHashPaths({
+        isPackaged:    app.isPackaged,
+        execPath:      process.execPath,
+        resourcesPath: process.resourcesPath
+    }));
 
-    switch (process.platform)
-    {
-
-        case "win32":
-            applicationFileName  = !process.argv[0].endsWith("electron.exe")
-                                       ? process.argv[0].substring(process.argv[0].lastIndexOf(path.sep) + path.sep.length, process.argv[0].length)
-                                       : "";
-            appAsarFileName      = path.join('resources', 'app.asar');
-            break;
-
-        case "linux":
-        case "freebsd":
-        case "openbsd":
-            applicationFileName  = "/opt/Chargy Transparenzsoftware" + (applicationEdition !== "" ? " " + applicationEdition : "") + "/chargytransparenzsoftware";
-            appAsarFileName      = "/opt/Chargy Transparenzsoftware" + (applicationEdition !== "" ? " " + applicationEdition : "") + "/resources/app.asar";
-            break;
-
-        case "darwin":
-            applicationFileName  = "/Applications/Chargy Transparenzsoftware" + (applicationEdition !== "" ? " " + applicationEdition : "") + ".app/Contents/MacOS/Chargy Transparenzsoftware" + (applicationEdition !== "" ? " " + applicationEdition : "");
-            appAsarFileName      = "/Applications/Chargy Transparenzsoftware" + (applicationEdition !== "" ? " " + applicationEdition : "") + ".app/Contents/Resources/app.asar";
-            break;
-
-    }
+    const cliExecutableName = applicationFileName !== ""
+                                  ? path.basename(applicationFileName)
+                                  : "Chargy Transparenzsoftware.exe";
 
     if (cliArguments.help)
     {
-
-        //#region Init stuff
-
-        // Just to make the cli help not look broken!
-        if (applicationFileName === "")
-            applicationFileName = "Chargy Transparenzsoftware.exe";
-
-        if (appAsarFileName     === "")
-            appAsarFileName     = path.join('resources', 'app.asar');
-
-
-        //#endregion
 
         switch (cliArguments.helpTopic)
         {
 
             case "output":
-                console.log(createOutputHelpText(applicationFileName,
+                console.log(createOutputHelpText(cliExecutableName,
                                                  app.getVersion(),
                                                  applicationEdition,
                                                  copyright,
@@ -360,7 +303,7 @@ app.whenReady().then(async () => {
                 break;
 
             default:
-                console.log(createMainHelpText(applicationFileName,
+                console.log(createMainHelpText(cliExecutableName,
                                                app.getVersion(),
                                                applicationEdition,
                                                copyright,
@@ -389,10 +332,7 @@ app.whenReady().then(async () => {
     if (hasNoActionableInput(cliArguments))
     {
 
-        if (applicationFileName === "")
-            applicationFileName = "Chargy Transparenzsoftware.exe";
-
-        console.log(createMainHelpText(applicationFileName,
+        console.log(createMainHelpText(cliExecutableName,
                                        app.getVersion(),
                                        applicationEdition,
                                        copyright,
@@ -482,13 +422,6 @@ app.on('window-all-closed', function () {
         app.quit();
 });
 
-app.on('activate', function () {
-    // On macOS it's common to re-create a window in the app when the
-    // dock icon is clicked and there are no other windows open.
-    if (mainWindow === null)
-        createWindow();
-});
-
 // Mac OS X IPC communication "file open with..."
 app.on('open-file', (event, path) => {
     event.preventDefault();
@@ -498,10 +431,16 @@ app.on('open-file', (event, path) => {
 });
 
 ipcMain.on('getAppContext', (event) => {
+    if (!isMainRendererSender(event)) {
+        event.returnValue = null;
+        return;
+    }
+
     event.returnValue = {
         appEdition:  applicationEdition,
         copyright,
         commandLineArguments,
+        cliFiles:    cliArguments.files,
         packageJson,
         i18n:         rendererI18N,
         httpConfig:   [ httpHost, httpPort ],
@@ -528,19 +467,26 @@ ipcMain.on('getAppContext', (event) => {
     };
 });
 
-ipcMain.handle('showSaveDialog', async () => {
-    const fileName = dialog.showSaveDialogSync(null,
-                                               {
-                                                   title:        'Transparenzdatensätze exportieren',
-                                                   defaultPath:  app.getPath('documents') + '/Ladevorgaenge.chargy',
-                                               });
-    if (fileName != null)
-        savePaths.allow(fileName);
+ipcMain.handle('showSaveDialog', async (event) => {
+    if (!isMainRendererSender(event))
+        throw new Error('Untrusted IPC sender.');
 
-    return fileName;
+    const { canceled, filePath } = await dialog.showSaveDialog(mainWindow, {
+        title:       'Transparenzdatensätze exportieren',
+        defaultPath: path.join(app.getPath('documents'), 'Ladevorgaenge.chargy')
+    });
+
+    if (canceled || filePath == null)
+        return undefined;
+
+    savePaths.allow(filePath);
+    return filePath;
 });
 
-ipcMain.handle('writeTextFile', async (_event, fileName, content) => {
+ipcMain.handle('writeTextFile', async (event, fileName, content) => {
+    if (!isMainRendererSender(event))
+        throw new Error('Untrusted IPC sender.');
+
     const normalizedPath = normalizePath(fileName);
     if (!savePaths.has(normalizedPath))
         throw new Error('Saving to this path was not approved by the user.');
@@ -549,7 +495,10 @@ ipcMain.handle('writeTextFile', async (_event, fileName, content) => {
     return true;
 });
 
-ipcMain.handle('readFile', async (_event, fileName) => {
+ipcMain.handle('readFile', async (event, fileName) => {
+    if (!isMainRendererSender(event))
+        throw new Error('Untrusted IPC sender.');
+
     const normalizedPath = normalizePath(fileName);
     if (!readPaths.has(normalizedPath))
         throw new Error('Reading this path was not approved by the application.');
@@ -558,14 +507,19 @@ ipcMain.handle('readFile', async (_event, fileName) => {
     return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
 });
 
-ipcMain.handle('readClipboardText', async () => {
+ipcMain.handle('readClipboardText', async (event) => {
+    if (!isMainRendererSender(event))
+        throw new Error('Untrusted IPC sender.');
+
     return clipboard.readText();
 });
 
-ipcMain.handle('readClipboardImage', async () => {
+ipcMain.handle('readClipboardImage', async (event) => {
+    if (!isMainRendererSender(event))
+        throw new Error('Untrusted IPC sender.');
 
     const image = clipboard.readImage();
-   
+
     if (image == null || image.isEmpty())
         return null;
 
@@ -575,7 +529,9 @@ ipcMain.handle('readClipboardImage', async () => {
 
 });
 
-ipcMain.handle('calculateApplicationHash', async () => {
+ipcMain.handle('calculateApplicationHash', async (event) => {
+    if (!isMainRendererSender(event))
+        throw new Error('Untrusted IPC sender.');
 
     if (applicationFileName === "" || appAsarFileName === "")
         return "";
@@ -587,13 +543,16 @@ ipcMain.handle('calculateApplicationHash', async () => {
 
 });
 
-ipcMain.handle('openExternal', async (_event, url) => {
+ipcMain.handle('openExternal', async (event, url) => {
+    if (!isMainRendererSender(event))
+        throw new Error('Untrusted IPC sender.');
+
     if (!isAllowedWebUrl(url))
         return false;
 
     await shell.openExternal(url);
     return true;
-})
+});
 
 ipcMain.handle('readExternalURLConfig', async event => {
     if (!isMainRendererSender(event))
@@ -630,11 +589,8 @@ ipcMain.on('cancelLiveLink', (event, requestId) => {
 
 ipcMain.on('completeHttpRequest', (event, requestId, result) => {
 
-    if (mainWindow == null ||
-        event.sender !== mainWindow.webContents)
-    {
+    if (!isMainRendererSender(event))
         return;
-    }
 
     const pendingHttpRequest = pendingHttpRequests.get(requestId);
 
@@ -648,6 +604,11 @@ ipcMain.on('completeHttpRequest', (event, requestId, result) => {
 });
 
 ipcMain.on('setVerificationResult', (event, result) => {
+
+    if (!isMainRendererSender(event)) {
+        event.returnValue = false;
+        return;
+    }
 
     event.returnValue = true;
 

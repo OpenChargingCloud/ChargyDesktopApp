@@ -6,6 +6,7 @@
 // boundary unit-testable without starting Electron (see tests/mainSecurity.test.ts).
 
 const path = require('path');
+const { pathToFileURL } = require('url');
 
 function normalizePath(fileName) {
 
@@ -81,9 +82,68 @@ function isVideoOnlyMediaPermission(permission, details) {
 
 }
 
+// Extract application CLI arguments across Windows, Linux and macOS for both
+// packaged builds (`<app> [args...]`) and unpackaged developer checkouts
+// (`electron <app-path> [args...]`).
+function extractAppCommandLineArguments(argv, isPackaged) {
+
+    if (!Array.isArray(argv) || argv.length <= 1)
+        return [];
+
+    if (!isPackaged &&
+        argv.length >= 2 &&
+        typeof argv[1] === "string" &&
+        !argv[1].startsWith("-"))
+    {
+        return argv.slice(2);
+    }
+
+    return argv.slice(1);
+
+}
+
+// Resolve absolute paths to the packaged executable and app.asar archive using
+// Electron's runtime paths rather than CWD-relative or hardcoded OS paths.
+function resolveApplicationHashPaths({ isPackaged, execPath, resourcesPath } = {}) {
+
+    if (!isPackaged ||
+        typeof execPath !== "string"      || execPath.trim() === "" ||
+        typeof resourcesPath !== "string" || resourcesPath.trim() === "")
+    {
+        return {
+            applicationFileName: "",
+            appAsarFileName:     ""
+        };
+    }
+
+    return {
+        applicationFileName: path.resolve(execPath),
+        appAsarFileName:     path.join(path.resolve(resourcesPath), "app.asar")
+    };
+
+}
+
+// True only when targetUrl resolves to the exact local application HTML page.
+function isAppPageUrl(targetUrl, appHtmlPath) {
+
+    if (typeof targetUrl !== "string" || typeof appHtmlPath !== "string" || appHtmlPath.trim() === "")
+        return false;
+
+    try {
+        return new URL(targetUrl).href === pathToFileURL(path.resolve(appHtmlPath)).href;
+    }
+    catch {
+        return false;
+    }
+
+}
+
 module.exports = {
     normalizePath,
     isAllowedWebUrl,
     createPathAllowList,
-    isVideoOnlyMediaPermission
+    isVideoOnlyMediaPermission,
+    extractAppCommandLineArguments,
+    resolveApplicationHashPaths,
+    isAppPageUrl
 };
