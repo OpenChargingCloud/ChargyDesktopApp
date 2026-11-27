@@ -53,33 +53,33 @@
 
         <div id="app">
 
-            <div id="headline">
+            <div id="headline" role="banner">
                 <div id="logo"><span data-i18n-key="appHeadline">Chargy - Transparenzsoftware für die Elektromobilität</span></div>
-                <div id="windowButtons">
+                <div id="windowButtons" role="toolbar" data-i18n-aria-label-key="mainNavigationLabel" aria-label="Anwendungssteuerung">
                     <div id="languageSelector">
-                        <button id="languageButton" aria-haspopup="true" aria-expanded="false" title="Sprache auswählen">
+                        <button type="button" id="languageButton" aria-haspopup="true" aria-expanded="false" title="Sprache auswählen">
                             <img id="languageFlag" class="languageFlag" src="images/flags/en.svg" alt="" aria-hidden="true">
                         </button>
                         <div id="languageMenu" role="menu">
-                            <button data-language="de" role="menuitem">
+                            <button type="button" data-language="de" role="menuitem">
                                 <img class="languageFlag" src="images/flags/de.svg" alt="" aria-hidden="true">
                                 <span>Deutsch</span>
                             </button>
-                            <button data-language="en" role="menuitem">
+                            <button type="button" data-language="en" role="menuitem">
                                 <img class="languageFlag" src="images/flags/en.svg" alt="" aria-hidden="true">
                                 <span>English</span>
                             </button>
                         </div>
                     </div>
-                    <button id="updateAvailableButton"><i class="fas fa-exclamation-circle"></i></button>
-                    <button id="settingsButton"       title="Einstellungen"><i class="fas fa-cog"></i></button>
-                    <button id="aboutButton"          ><i class="far fa-question-circle"   ></i></button>
-                    <button id="fullScreenButton"     ><i class="fas fa-expand"            ></i></button>
-                    <button id="appQuitButton"        ><i class="fas fa-times"             ></i></button>
+                    <button type="button" id="updateAvailableButton" data-i18n-title-key="updateAvailableButtonTitle" data-i18n-aria-label-key="updateAvailableButtonTitle" title="Update verfügbar" aria-label="Update verfügbar"><i class="fas fa-exclamation-circle" aria-hidden="true"></i></button>
+                    <button type="button" id="settingsButton"        data-i18n-title-key="settingsLabel"              data-i18n-aria-label-key="settingsLabel"              title="Einstellungen"    aria-label="Einstellungen"><i class="fas fa-cog" aria-hidden="true"></i></button>
+                    <button type="button" id="aboutButton"           data-i18n-title-key="aboutButtonTitle"           data-i18n-aria-label-key="aboutButtonTitle"           title="Über Chargy"      aria-label="Über Chargy"><i class="far fa-question-circle" aria-hidden="true"></i></button>
+                    <button type="button" id="fullScreenButton"      data-i18n-title-key="fullScreenEnterTitle"       data-i18n-aria-label-key="fullScreenEnterTitle"       title="Vollbild aktivieren" aria-label="Vollbild aktivieren" aria-pressed="false"><i class="fas fa-expand" aria-hidden="true"></i></button>
+                    <button type="button" id="appQuitButton"         data-i18n-title-key="appQuitButtonTitle"         data-i18n-aria-label-key="appQuitButtonTitle"         title="Anwendung beenden" aria-label="Anwendung beenden"><i class="fas fa-times" aria-hidden="true"></i></button>
                 </div>
             </div>
 
-            <div id="verifyframe">
+            <div id="verifyframe" role="main">
 
                 <div id="leftbar">
 
@@ -87,18 +87,18 @@
 
                         <div id="inputInfos">
 
-                            <div id="text" data-i18n-key="inputHelp">Sie können einen oder mehrere Transparenzdatensätze und deren dazugehörige Public Keys
+                            <div class="text" id="inputHelpText" data-i18n-key="inputHelp">Sie können einen oder mehrere Transparenzdatensätze und deren dazugehörige Public Keys
                                         zu Ihren Ladevorgängen entweder aus einer Datei laden,
                                         über die Zwischenablage einfügen oder Drag'n'Drop verwenden...</div>
 
                             <div id="buttonsDiv">
-                                <button id="fileInputButton"><i class="far fa-folder-open"></i><br /><span data-i18n-key="recordsLabel">Datensätze</span><br /><span data-i18n-key="loadLabel">laden</span></button>
+                                <button type="button" id="fileInputButton"><i class="far fa-folder-open" aria-hidden="true"></i><br /><span data-i18n-key="recordsLabel">Datensätze</span><br /><span data-i18n-key="loadLabel">laden</span></button>
                                 <input id="fileInput" type="file" multiple accept=".chargy,.xml,.json,.pem,.txt,.pdf,.zip,.tar,.gz,.bz2,.png,.jpg,.jpeg,.gif,.webp,.bmp,.svg,application/xml,application/json,text/plain,application/pdf,application/zip,application/gzip,application/x-bzip2,application/x-tar,image/*" />
-                                <button id="qrScanButton" disabled><i class="fas fa-qrcode"></i><br /><span data-i18n-key="qrCodeLabel">QR-Code</span><br /><span data-i18n-key="scanLabel">scannen</span></button>
-                                <button id="pasteButton"><i class="fas fa-paste"></i><br /><span data-i18n-key="recordsLabel">Datensätze</span><br /><span data-i18n-key="pasteLabel">einfügen</span></button>
+                                <button type="button" id="qrScanButton" disabled><i class="fas fa-qrcode" aria-hidden="true"></i><br /><span data-i18n-key="qrCodeLabel">QR-Code</span><br /><span data-i18n-key="scanLabel">scannen</span></button>
+                                <button type="button" id="pasteButton"><i class="fas fa-paste" aria-hidden="true"></i><br /><span data-i18n-key="recordsLabel">Datensätze</span><br /><span data-i18n-key="pasteLabel">einfügen</span></button>
                             </div>
 
-                            <div id="loadingErrors">
+                            <div id="loadingErrors" role="alert" aria-live="assertive">
                                 <div id="errorText"></div>
                             </div>
 
@@ -123,181 +123,181 @@
 
                                 <div class="lib">
                                     <div class="name">Chargy <span id="chargyVersion"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/OpenChargingCloud/ChargyDesktopApp/blob/master/LICENSE">Copyright &copy; 2018-2026 GraphDefined GmbH<br />AGPL v3 License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/OpenChargingCloud/ChargyDesktopApp/blob/master/LICENSE">Copyright &copy; 2018-2026 GraphDefined GmbH<br />AGPL v3 License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">Electron <span id="electronVersion"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/electron/electron/blob/master/LICENSE">Copyright &copy; 2013-2020 GitHub Inc.<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/electron/electron/blob/master/LICENSE">Copyright &copy; 2013-2020 GitHub Inc.<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">Electron Builder <span id="electronBuilder"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/electron-userland/electron-builder/blob/master/LICENSE">Copyright &copy; 2015 Loopline Systems<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/electron-userland/electron-builder/blob/master/LICENSE">Copyright &copy; 2015 Loopline Systems<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">Electron Local Shortcut <span id="electronLocalShortcut"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/parro-it/electron-localshortcut/blob/master/license">Copyright &copy; 2017 Andrea Parodi<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/parro-it/electron-localshortcut/blob/master/license">Copyright &copy; 2017 Andrea Parodi<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">Chromium <span id="chromiumVersion"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/chromium/chromium/blob/master/LICENSE">Copyright &copy; 2015 The Chromium Authors<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/chromium/chromium/blob/master/LICENSE">Copyright &copy; 2015 The Chromium Authors<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">Node.js <span id="nodeVersion"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/nodejs/node/blob/master/LICENSE">Copyright &copy; Node.js contributors<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/nodejs/node/blob/master/LICENSE">Copyright &copy; Node.js contributors<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">OpenSSL <span id="opensslVersion"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/openssl/openssl/blob/master/LICENSE.txt">Copyright &copy; 1998-2018 The OpenSSL Project<br />Copyright &copy; 1995-1998 Eric A. Young, Tim J. Hudson<br />Apache License v2.0</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/openssl/openssl/blob/master/LICENSE.txt">Copyright &copy; 1998-2018 The OpenSSL Project<br />Copyright &copy; 1995-1998 Eric A. Young, Tim J. Hudson<br />Apache License v2.0</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">TypeScript <span id="typeScript"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/microsoft/TypeScript/blob/master/LICENSE.txt">Copyright &copy; Microsoft Corporation<br />Apache License v2.0</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/microsoft/TypeScript/blob/master/LICENSE.txt">Copyright &copy; Microsoft Corporation<br />Apache License v2.0</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">SASS <span id="SASS"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/sass/dart-sass/blob/main/LICENSE">Copyright &copy; 2016, Google Inc.<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/sass/dart-sass/blob/main/LICENSE">Copyright &copy; 2016, Google Inc.<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">@open-charging-cloud/chargy-core <span id="chargyCore"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/OpenChargingCloud/ChargyCore.TS/blob/main/LICENSE">Copyright &copy; GraphDefined GmbH<br />AGPL v3.0 License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/OpenChargingCloud/ChargyCore.TS/blob/main/LICENSE">Copyright &copy; GraphDefined GmbH<br />AGPL v3.0 License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">@open-charging-cloud/totp <span id="openChargingCloudTOTP"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/OpenChargingCloud/ChargyCore.TS/blob/main/LICENSE">Copyright &copy; GraphDefined GmbH<br />Apache v2.0 License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/OpenChargingCloud/ChargyCore.TS/blob/main/LICENSE">Copyright &copy; GraphDefined GmbH<br />Apache v2.0 License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">moment <span id="momentJS"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/moment/moment/blob/develop/LICENSE">Copyright &copy; JS Foundation and other contributors<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/moment/moment/blob/develop/LICENSE">Copyright &copy; JS Foundation and other contributors<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">elliptic <span id="elliptic"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/indutny/elliptic">Copyright &copy; Fedor Indutny, 2014<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/indutny/elliptic">Copyright &copy; Fedor Indutny, 2014<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">@noble/curves <span id="nobleCurves"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/paulmillr/noble-curves/blob/main/LICENSE">Copyright &copy; 2022 Paul Miller<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/paulmillr/noble-curves/blob/main/LICENSE">Copyright &copy; 2022 Paul Miller<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">@noble/hashes <span id="nobleHashes"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/paulmillr/noble-hashes/blob/main/LICENSE">Copyright &copy; 2022 Paul Miller<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/paulmillr/noble-hashes/blob/main/LICENSE">Copyright &copy; 2022 Paul Miller<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">@noble/post-quantum <span id="noblePostQuantum"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/paulmillr/noble-post-quantum/blob/main/LICENSE">Copyright &copy; 2024 Paul Miller<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/paulmillr/noble-post-quantum/blob/main/LICENSE">Copyright &copy; 2024 Paul Miller<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">@vanaheimr/cose <span id="vanaheimrCOSE"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/Vanaheimr/COSE.TS">Copyright &copy; 2026 GraphDefined GmbH<br />Apache License v2.0</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/Vanaheimr/COSE.TS">Copyright &copy; 2026 GraphDefined GmbH<br />Apache License v2.0</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">@vanaheimr/metrological-cbor <span id="vanaheimrMetrologicalCBOR"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/Vanaheimr/MetrologicalCBOR.TS">Copyright &copy; 2026 GraphDefined GmbH<br />Apache License v2.0</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/Vanaheimr/MetrologicalCBOR.TS">Copyright &copy; 2026 GraphDefined GmbH<br />Apache License v2.0</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">secp224k1 1.0.0</div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/CraigglesO/elliptic-curve-signature-algo/blob/master/LICENSE">Copyright &copy; Craig OConnor, Achim Friedland<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/CraigglesO/elliptic-curve-signature-algo/blob/master/LICENSE">Copyright &copy; Craig OConnor, Achim Friedland<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">pdfjs-dist <span id="pdfjsdist"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/mozilla/pdfjs-dist/blob/master/LICENSE">Copyright &copy; Mozilla<br />Apache v2.0 License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/mozilla/pdfjs-dist/blob/master/LICENSE">Copyright &copy; Mozilla<br />Apache v2.0 License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">seek-bzip <span id="seekBzip"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/cscott/seek-bzip/blob/master/LICENSE">Copyright &copy; C. Scott Ananian<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/cscott/seek-bzip/blob/master/LICENSE">Copyright &copy; C. Scott Ananian<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">File Type <span id="fileType"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/sindresorhus/file-type/blob/main/license">Copyright &copy; Sindre Sorhus<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/sindresorhus/file-type/blob/main/license">Copyright &copy; Sindre Sorhus<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">is-url-superb <span id="isURLSuperb"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/sindresorhus/is-url-superb/blob/main/license">Copyright &copy; Sindre Sorhus<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/sindresorhus/is-url-superb/blob/main/license">Copyright &copy; Sindre Sorhus<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">jsQR <span id="jsQR"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/cozmo/jsQR/blob/master/LICENSE">Copyright &copy; Cosmo Wolfe<br />Apache v2.0 License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/cozmo/jsQR/blob/master/LICENSE">Copyright &copy; Cosmo Wolfe<br />Apache v2.0 License</button></div>
                                 </div>
                                 <div class="lib">
-                                    <div class="name">buffer <span id="buffer"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/feross/buffer/blob/master/LICENSE">Copyright &copy; Feross Aboukhadijeh and contributors<br />MIT License</button></div>
+                                    <div class="name">buffer <span id="bufferLib"></span></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/feross/buffer/blob/master/LICENSE">Copyright &copy; Feross Aboukhadijeh and contributors<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">asn1.js <span id="asn1JS"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/PeculiarVentures/ASN1.js/blob/master/LICENSE">Copyright &copy; 2015-2019, Peculiar Ventures<br />BSD License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/PeculiarVentures/ASN1.js/blob/master/LICENSE">Copyright &copy; 2015-2019, Peculiar Ventures<br />BSD License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">base32-decode <span id="base32Decode"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/LinusU/base32-decode">Copyright &copy; Linus Unnebäck<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/LinusU/base32-decode">Copyright &copy; Linus Unnebäck<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">safe-stable-stringify <span id="safeStableStringify"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/BridgeAR/safe-stable-stringify/blob/main/LICENSE">Copyright &copy; 2018 Ruben Bridgewater<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/BridgeAR/safe-stable-stringify/blob/main/LICENSE">Copyright &copy; 2018 Ruben Bridgewater<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">leaflet <span id="leafletJS"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/Leaflet/Leaflet/blob/master/LICENSE">Copyright &copy; 2010-2022, Vladimir Agafonkin<br />Copyright &copy; 2010-2011, CloudMade<br />BSD 2-Clause License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/Leaflet/Leaflet/blob/master/LICENSE">Copyright &copy; 2010-2022, Vladimir Agafonkin<br />Copyright &copy; 2010-2011, CloudMade<br />BSD 2-Clause License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">leaflet Awesome Markers <span id="leafletAwesomeMarkers"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/lennardv2/Leaflet.awesome-markers/blob/2.0/develop/LICENSE">Copyright &copy; 2013 L. Voogdt<br />BSD 2-Clause License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/lennardv2/Leaflet.awesome-markers/blob/2.0/develop/LICENSE">Copyright &copy; 2013 L. Voogdt<br />BSD 2-Clause License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">decimal.js <span id="decimalJS"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/MikeMcl/decimal.js/blob/master/LICENCE.md">Copyright &copy; 2022 Michael Mclaughlin<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/MikeMcl/decimal.js/blob/master/LICENCE.md">Copyright &copy; 2022 Michael Mclaughlin<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">Chart.js <span id="chartJS"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/chartjs/Chart.js/blob/master/LICENSE.md">Copyright &copy; 2014-2024 Chart.js Contributors<br />MIT License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/chartjs/Chart.js/blob/master/LICENSE.md">Copyright &copy; 2014-2024 Chart.js Contributors<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">FontAwesome <span id="fontAwesome"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://fontawesome.com/license/free">Copyright &copy; 2022 Fonticons, Inc.<br />Font Awesome Free License</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://fontawesome.com/license/free">Copyright &copy; 2022 Fonticons, Inc.<br />Font Awesome Free License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">Webpack <span id="webpack"></span></div>
-                                    <div class="license"><button class="linkButton" href="https://github.com/webpack/webpack/blob/main/LICENSE">Copyright JS Foundation and other contributors</button></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/webpack/webpack/blob/main/LICENSE">Copyright JS Foundation and other contributors</button></div>
                                 </div>
 
                             </div>
 
                             <p data-i18n-key="aboutCryptoAPI">
-                                Die SHA256/512-Hash-Funktionen werden durch die <button class="linkButton" href="https://nodejs.org/api/crypto.html">Node.js Crypto API</button> realisiert. Diese nutzen intern die <button class="linkButton" href="https://github.com/openssl/openssl">OpenSSL-Bibliothek</button> des jeweils aktuellen Node.js-Frameworks.
+                                Die SHA256/512-Hash-Funktionen werden durch die <button type="button" class="linkButton" data-external-url="https://nodejs.org/api/crypto.html">Node.js Crypto API</button> realisiert. Diese nutzen intern die <button type="button" class="linkButton" data-external-url="https://github.com/openssl/openssl">OpenSSL-Bibliothek</button> des jeweils aktuellen Node.js-Frameworks.
                             </p>
                             <p>
-                                <span data-i18n-key="aboutECCIntro">Elliptische Kurven Kryptographie wird durch</span> <button class="linkButton" href="https://github.com/indutny/elliptic">elliptic</button> <span data-i18n-key="aboutECCAnd">und einer angepassten Implementierung der</span> <button class="linkButton" href="https://github.com/CraigglesO/elliptic-curve-signature-algo">secp224k1-Kurve</button> <span data-i18n-key="aboutECCOutro">realisiert.
+                                <span data-i18n-key="aboutECCIntro">Elliptische Kurven Kryptographie wird durch</span> <button type="button" class="linkButton" data-external-url="https://github.com/indutny/elliptic">elliptic</button> <span data-i18n-key="aboutECCAnd">und einer angepassten Implementierung der</span> <button type="button" class="linkButton" data-external-url="https://github.com/CraigglesO/elliptic-curve-signature-algo">secp224k1-Kurve</button> <span data-i18n-key="aboutECCOutro">realisiert.
                                 Hierbei kommen je nach Verfahren und Ladestations- bzw. Smart-Meter-Hersteller unterschiedliche elliptische Kurven zum Einsatz.</span>
                             </p>
                             <p>
-                                <span data-i18n-key="aboutDocumentation">Weitere Details zu den internen Datenstrukturen und Abläufen von Chargy gibt es auf</span> <button class="linkButton" href="https://github.com/OpenChargingCloud/ChargyDesktopApp/tree/master/documentation">GitHub</button>.
+                                <span data-i18n-key="aboutDocumentation">Weitere Details zu den internen Datenstrukturen und Abläufen von Chargy gibt es auf</span> <button type="button" class="linkButton" data-external-url="https://github.com/OpenChargingCloud/ChargyDesktopApp/tree/master/documentation">GitHub</button>.
                             </p>
 
                             <div id="applicationHash">
-                                <div id="text" data-i18n-key="applicationHashLabel">SHA-512 Hashwert dieser Software:</div>
-                                <div id="value"><span style="font-style: italic" data-i18n-key="isBeingCalculated">Wird berechnet...</span></div>
+                                <div class="text" data-i18n-key="applicationHashLabel">SHA-512 Hashwert dieser Software:</div>
+                                <div class="value"><span style="font-style: italic" data-i18n-key="isBeingCalculated">Wird berechnet...</span></div>
                                 <div id="sigHead"></div>
                                 <div id="signatures"></div>
                             </div>
 
                             <div id="chargyCoreHash">
-                                <div id="text" data-i18n-key="chargyCoreHashLabel">SHA-512 Hashwert der Chargy Core v<span id="version"></span>:</div>
-                                <div id="value"></div>
+                                <div class="text" data-i18n-key="chargyCoreHashLabel">SHA-512 Hashwert der Chargy Core v<span id="version"></span>:</div>
+                                <div class="value"></div>
                             </div>
 
                             <div id="applicationSignatures">
-                                <div id="text" data-i18n-key="applicationSignaturesLabel">Digitale Signaturen dieser Software:</div>
-                                <div id="value"><span style="font-style: italic" data-i18n-key="areBeingCalculated">Werden berechnet...</span></div>
+                                <div class="text" data-i18n-key="applicationSignaturesLabel">Digitale Signaturen dieser Software:</div>
+                                <div class="value"><span style="font-style: italic" data-i18n-key="areBeingCalculated">Werden berechnet...</span></div>
                             </div>
 
                             <div id="funding">
                                 <p>
                                     <span data-i18n-key="fundingIntro">Dieses Open-Source-Projekt wird teilweise durch den</span>
-                                    <button class="linkButton" href="https://nlnet.nl/commonsfund/">NGI Zero Commons Fund</button>
+                                    <button type="button" class="linkButton" data-external-url="https://nlnet.nl/commonsfund/">NGI Zero Commons Fund</button>
                                     <span data-i18n-key="fundingAsPartOf">im Rahmen unseres</span>
-                                    <button class="linkButton" href="https://nlnet.nl/project/EVQI/" data-i18n-key="fundingEVQIProjectLabel">EVQI-Projekts</button><span data-i18n-key="fundingProjectOutro"> gefördert</span>.
+                                    <button type="button" class="linkButton" data-external-url="https://nlnet.nl/project/EVQI/" data-i18n-key="fundingEVQIProjectLabel">EVQI-Projekts</button><span data-i18n-key="fundingProjectOutro"> gefördert</span>.
                                 </p>
                                 <p>
                                     <span data-i18n-key="fundingSupportIntro">Wir schätzen auch jede zusätzliche Finanzierung und langfristige Unterstützung für die Chargy-Familie, zum Beispiel über</span>
-                                    <button class="linkButton" href="https://github.com/sponsors/GraphDefined">GitHub Sponsors</button>,
+                                    <button type="button" class="linkButton" data-external-url="https://github.com/sponsors/GraphDefined">GitHub Sponsors</button>,
                                     <span data-i18n-key="fundingSupportOutro">da es uns hilft, das Projekt nachhaltig, unabhängig und nützlich für die gesamte E-Mobilitäts-Community weiterzuentwickeln.</span>
                                 </p>
                                 <div style="text-align: center">
@@ -325,28 +325,28 @@
                             <h1 data-i18n-key="settingsLabel">Einstellungen</h1>
 
                             <div id="settingsMenu">
-                                <button id="settingsTrustManagementEntry" class="settingsEntry">
-                                    <i class="fas fa-shield-halved"></i>
+                                <button type="button" id="settingsTrustManagementEntry" class="settingsEntry">
+                                    <i class="fas fa-shield-halved" aria-hidden="true"></i>
                                     <div class="text">
                                         <div class="title" data-i18n-key="trustManagementTitle">Trust Management</div>
                                         <div class="description" data-i18n-key="trustManagementDescription">Trust Anchors und mitgelieferte Public Keys verwalten.</div>
                                     </div>
-                                    <i class="fas fa-chevron-right"></i>
+                                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
                                 </button>
-                                <button id="settingsTrustedOriginsEntry" class="settingsEntry">
-                                    <i class="fas fa-satellite-dish"></i>
+                                <button type="button" id="settingsTrustedOriginsEntry" class="settingsEntry">
+                                    <i class="fas fa-satellite-dish" aria-hidden="true"></i>
                                     <div class="text">
                                         <div class="title" data-i18n-key="settingsTrustedOriginsTitle">Server für Live-Daten</div>
                                         <div class="description" data-i18n-key="settingsTrustedOriginsDescription">Welchen Servern das Nachladen laufender Ladevorgänge erlaubt oder verboten wurde.</div>
                                     </div>
-                                    <i class="fas fa-chevron-right"></i>
+                                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
                                 </button>
                             </div>
 
                             <div id="settingsTrustManagement" class="trustManagement" hidden></div>
 
                             <div id="settingsTrustedOrigins">
-                                <div id="text" data-i18n-key="trustedOriginsLabel">Für das Nachladen von Live-Daten gemerkte Entscheidungen:</div>
+                                <div class="text" data-i18n-key="trustedOriginsLabel">Für das Nachladen von Live-Daten gemerkte Entscheidungen:</div>
                                 <div id="trustedOriginsList"></div>
                                 <div id="noTrustedOrigins" data-i18n-key="noTrustedOriginsLabel">Bisher wurde keine Entscheidung gemerkt.</div>
                                 <div id="trustRetention">
@@ -354,7 +354,7 @@
                                         <input type="checkbox" id="trustRetentionEnabled">
                                         <span data-i18n-key="trustRetentionTitle">Ungenutzte Entscheidungen vergessen nach</span>
                                     </label>
-                                    <input type="number" id="trustRetentionMonths" min="1" max="120" step="1" value="6">
+                                    <input type="number" id="trustRetentionMonths" min="1" max="120" step="1" value="6" data-i18n-aria-label-key="trustRetentionMonthsAriaLabel" aria-label="Anzahl Monate bis zum Verfall ungenutzter Entscheidungen">
                                     <span data-i18n-key="trustRetentionMonthsLabel">Monaten</span>
                                     <div class="description" data-i18n-key="trustRetentionDescription">Jede Nutzung verlängert die Frist – nur Entscheidungen, die so lange nicht gebraucht wurden, verfallen und werden beim nächsten Mal erneut erfragt.</div>
                                 </div>
@@ -364,8 +364,8 @@
 
                         <div id="updateAvailableScreen">
 
-                            <p>
-                                Ein Update für diese Software ist verfügbar...
+                            <p data-i18n-key="updateAvailableIntro">
+                                Ein Update für diese Software ist verfügbar…
                             </p>
 
                             <div id="versions"></div>
@@ -377,9 +377,9 @@
                         <div id="invalidDataSetsScreen"></div>
 
                         <div id="inputButtons">
-                            <button id="backButton"><i class="fas fa-arrow-alt-circle-left"></i></button>
+                            <button type="button" id="backButton" data-i18n-title-key="backButtonTitle" data-i18n-aria-label-key="backButtonTitle" title="Zurück" aria-label="Zurück"><i class="fas fa-arrow-alt-circle-left" aria-hidden="true"></i></button>
                             <div id="exportButtonDiv">
-                                <button id="exportButton"><i class="fas fa-download"></i> <span data-i18n-key="exportLabel">Exportieren</span></button>
+                                <button type="button" id="exportButton"><i class="fas fa-download" aria-hidden="true"></i> <span data-i18n-key="exportLabel">Exportieren</span></button>
                             </div>
                         </div>
 
@@ -389,7 +389,7 @@
 
                 <div id="rightbar">
 
-                    <div id="map"></div>
+                    <div id="map" role="region" data-i18n-aria-label-key="mapRegionLabel" aria-label="Karte der Ladestationen"></div>
 
                     <div id="detailedInfos">
                     </div>
@@ -398,9 +398,9 @@
                         <span data-i18n-key="feedbackQuestion">Falsche Daten, falsche Signaturen oder sonstige Fragen?</span><br />
                         <span data-i18n-key="feedbackContact">Treten Sie mit uns in Kontakt:</span>
                         <div id="feedbackMethods">
-                            <button id="showIssueTracker"><i class="far fa-comments"></i><span data-i18n-key="reportIssueLabel">Mängel melden</span></button>
-                            <a      id="eMail"   href="mailto:..."><i class="far fa-envelope"></i></a>
-                            <a      id="hotline" href="tel:..."><i class="fas fa-phone fa-rotate-90"></i></a>
+                            <button type="button" id="showIssueTracker"><i class="far fa-comments" aria-hidden="true"></i><span data-i18n-key="reportIssueLabel">Mängel melden</span></button>
+                            <a      id="eMail"   href="mailto:..." data-i18n-title-key="feedbackEmailLabel"   data-i18n-aria-label-key="feedbackEmailLabel"   title="E-Mail senden"   aria-label="E-Mail senden"><i class="far fa-envelope" aria-hidden="true"></i></a>
+                            <a      id="hotline" href="tel:..."    data-i18n-title-key="feedbackHotlineLabel" data-i18n-aria-label-key="feedbackHotlineLabel" title="Hotline anrufen" aria-label="Hotline anrufen"><i class="fas fa-phone fa-rotate-90" aria-hidden="true"></i></a>
                         </div>
                     </div>
 
@@ -410,14 +410,14 @@
 
             </div>
 
-            <div id="chargingTariffDetails" class="overlay">
+            <div id="chargingTariffDetails" class="overlay" role="dialog" aria-modal="true" aria-labelledby="chargingTariffDetailsTitle">
                 <div class="overlayText">
 
                     <div class="headline">
 
-                        <div class="error"></div>
+                        <div class="error" role="alert"></div>
 
-                        <div class="intro">
+                        <div class="intro" id="chargingTariffDetailsTitle">
                             <span data-i18n-key="tariffInformations">Tariff informations:</span>
                         </div>
 
@@ -430,25 +430,25 @@
 
                     <div class="footer">
 
-                        <button class="overlayLeftButton"><i class="fas fa-arrow-alt-circle-left"></i></button>
+                        <button type="button" class="overlayLeftButton" data-i18n-title-key="closeDialogLabel" data-i18n-aria-label-key="closeDialogLabel" title="Dialog schließen" aria-label="Dialog schließen"><i class="fas fa-arrow-alt-circle-left" aria-hidden="true"></i></button>
 
-                        <div id="signatureCheck"></div>
+                        <div class="signatureCheck"></div>
 
-                        <button class="overlayRightButton"><i class="fas fa-arrow-alt-circle-right"></i></button>
+                        <button type="button" class="overlayRightButton" data-i18n-title-key="nextItemLabel" data-i18n-aria-label-key="nextItemLabel" title="Weiter" aria-label="Weiter"><i class="fas fa-arrow-alt-circle-right" aria-hidden="true"></i></button>
 
                     </div>
 
                 </div>
             </div>
 
-            <div id="chargingPeriodDetails" class="overlay">
+            <div id="chargingPeriodDetails" class="overlay" role="dialog" aria-modal="true" aria-labelledby="chargingPeriodDetailsTitle">
                 <div class="overlayText">
 
                     <div class="headline">
 
-                        <div class="error"></div>
+                        <div class="error" role="alert"></div>
 
-                        <div class="intro">
+                        <div class="intro" id="chargingPeriodDetailsTitle">
                             <span data-i18n-key="chargingPeriod">Charging Period</span>
                         </div>
 
@@ -461,26 +461,26 @@
 
                     <div class="footer">
 
-                        <button class="overlayLeftButton"><i class="fas fa-arrow-alt-circle-left"></i></button>
+                        <button type="button" class="overlayLeftButton" data-i18n-title-key="closeDialogLabel" data-i18n-aria-label-key="closeDialogLabel" title="Dialog schließen" aria-label="Dialog schließen"><i class="fas fa-arrow-alt-circle-left" aria-hidden="true"></i></button>
 
-                        <div id="signatureCheck"></div>
+                        <div class="signatureCheck"></div>
 
-                        <button class="overlayRightButton"><i class="fas fa-arrow-alt-circle-right"></i></button>
+                        <button type="button" class="overlayRightButton" data-i18n-title-key="nextItemLabel" data-i18n-aria-label-key="nextItemLabel" title="Weiter" aria-label="Weiter"><i class="fas fa-arrow-alt-circle-right" aria-hidden="true"></i></button>
 
                     </div>
 
                 </div>
             </div>
 
-            <div id="measurementsDetails"   class="overlay">
+            <div id="measurementsDetails"   class="overlay" role="dialog" aria-modal="true" aria-labelledby="measurementsDetailsTitle">
                 <div class="overlayText">
 
 
                     <div class="headline">
 
-                        <div class="error"></div>
+                        <div class="error" role="alert"></div>
 
-                        <div class="intro">
+                        <div class="intro" id="measurementsDetailsTitle">
                             <span data-i18n-key="signatureRelevantDataIntro">Folgende Daten des Ladevorgangs sind <span class="important">mess- und eichrechtsrelevant</span> und damit gemäß</span> <span id="cryptoAlgorithm"></span> <span data-i18n-key="signatureRelevantDataOutro">Teil der digitalen Signatur:</span>
                         </div>
 
@@ -491,29 +491,29 @@
                         <div id="cryptoData"></div>
 
                         <div id="buffer" class="infoblock">
-                            <div class="description">Puffer</div>
+                            <div class="description" data-i18n-key="bufferLabel">Puffer</div>
                             <div class="value">0x0000000000000000000000000000000000000000000000000000000000000000</div>
                         </div>
 
                         <div id="hashedBuffer" class="infoblock">
-                            <div class="description">Hashed Puffer (SHA512)</div>
+                            <div class="description" data-i18n-key="hashedBufferLabel">Hashed Puffer (SHA512)</div>
                             <div class="value">0x0000000000000000000000000000000000000000000000000000000000000000</div>
                         </div>
 
                         <div id="publicKey" class="infoblock">
-                            <div class="description">Public Key</div>
+                            <div class="description" data-i18n-key="publicKeyFieldLabel">Public Key</div>
                             <div class="value"><span style="color: rgb(171, 30, 30)">0x0000000000000000000000000000000000000000000000000000000000000000</span></div>
                             <div class="sigHead"></div>
                             <div class="signatures"></div>
                         </div>
 
                         <div id="signatureExpected" class="infoblock">
-                            <div class="description">Erwartete Signatur</div>
+                            <div class="description" data-i18n-key="expectedSignatureLabel">Erwartete Signatur</div>
                             <div class="value">0x0000000000000000000000000000000000000000000000000000000000000000</div>
                         </div>
 
                         <div id="invalidSignature" class="infoblock errorblock">
-                            <div class="description">Ungültige Signatur</div>
+                            <div class="description" data-i18n-key="invalidSignatureLabel">Ungültige Signatur</div>
                             <div class="value">0x0000000000000000000000000000000000000000000000000000000000000000</div>
                         </div>
 
@@ -523,74 +523,77 @@
 
                     <div class="footer">
 
-                        <button class="overlayLeftButton"><i class="fas fa-arrow-alt-circle-left"></i></button>
+                        <button type="button" class="overlayLeftButton" data-i18n-title-key="closeDialogLabel" data-i18n-aria-label-key="closeDialogLabel" title="Dialog schließen" aria-label="Dialog schließen"><i class="fas fa-arrow-alt-circle-left" aria-hidden="true"></i></button>
 
-                        <div id="signatureCheck"></div>
+                        <div class="signatureCheck"></div>
 
-                        <button class="overlayRightButton"><i class="fas fa-arrow-alt-circle-right"></i></button>
+                        <button type="button" class="overlayRightButton" data-i18n-title-key="nextItemLabel" data-i18n-aria-label-key="nextItemLabel" title="Weiter" aria-label="Weiter"><i class="fas fa-arrow-alt-circle-right" aria-hidden="true"></i></button>
 
                     </div>
 
                 </div>
             </div>
 
-            <div id="issueTracker" class="overlay">
+            <div id="issueTracker" class="overlay" role="dialog" aria-modal="true" aria-labelledby="issueTrackerHeadline">
                 <div class="overlayText">
 
-                    <div id="headline" data-i18n-key="issueTrackerHeadline">
+                    <div class="headline" id="issueTrackerHeadline" data-i18n-key="issueTrackerHeadline">
                         Sie wollen einen oder mehrere Mängel melden?
                     </div>
 
                     <form id="newIssueForm">
 
                         <div class="label" data-i18n-key="issueCategoriesLabel">Bitte wählen sie eine oder mehrere Kategorien...</div>
-                        <input type="checkbox" id="invalidCTR"                value="invalidCTR"> <span data-i18n-key="issueInvalidCTR">Transparenzdatensatz konnte nicht geladen werden</span><br>
-                        <input type="checkbox" id="InvalidStationData"        value="InvalidStationData"> <span data-i18n-key="issueInvalidStationData">Falsche Daten zu einer Ladestation</span><br>
-                        <input type="checkbox" id="invalidSignatures"         value="invalidSignatures"> <span data-i18n-key="issueInvalidSignatures">Signatur(en) im Transparenzdatensatz sind ungültig</span><br>
-                        <input type="checkbox" id="invalidCertificates"       value="invalidCertificates"> <span data-i18n-key="issueInvalidCertificates">Fehler bei der Überprüfung von digitalen Zertifikaten</span><br>
-                        <input type="checkbox" id="transparencenySoftwareBug" value="transparencenySoftwareBug"> <span data-i18n-key="issueSoftwareBug">Allgemeiner Fehler in der Transparenzsoftware</span><br>
-                        <input type="checkbox" id="DSGVO"                     value="DSGVO"> <span data-i18n-key="issueDSGVO">Anfrage nach der Datenschutz-Grundverordnung (DSGVO)</span><br>
-                        <input type="checkbox" id="BITV"                      value="BITV"> <span data-i18n-key="issueBITV">Anfrage bezüglich barrierefreier Informationstechnik (BITV 2.0, EU Direktive 2016/2102)</span><br>
+                        <label class="issueCheckboxRow" for="invalidCTR"><input type="checkbox" id="invalidCTR" value="invalidCTR"> <span data-i18n-key="issueInvalidCTR">Transparenzdatensatz konnte nicht geladen werden</span></label>
+                        <label class="issueCheckboxRow" for="InvalidStationData"><input type="checkbox" id="InvalidStationData" value="InvalidStationData"> <span data-i18n-key="issueInvalidStationData">Falsche Daten zu einer Ladestation</span></label>
+                        <label class="issueCheckboxRow" for="invalidSignatures"><input type="checkbox" id="invalidSignatures" value="invalidSignatures"> <span data-i18n-key="issueInvalidSignatures">Signatur(en) im Transparenzdatensatz sind ungültig</span></label>
+                        <label class="issueCheckboxRow" for="invalidCertificates"><input type="checkbox" id="invalidCertificates" value="invalidCertificates"> <span data-i18n-key="issueInvalidCertificates">Fehler bei der Überprüfung von digitalen Zertifikaten</span></label>
+                        <label class="issueCheckboxRow" for="transparencenySoftwareBug"><input type="checkbox" id="transparencenySoftwareBug" value="transparencenySoftwareBug"> <span data-i18n-key="issueSoftwareBug">Allgemeiner Fehler in der Transparenzsoftware</span></label>
+                        <label class="issueCheckboxRow" for="DSGVO"><input type="checkbox" id="DSGVO" value="DSGVO"> <span data-i18n-key="issueDSGVO">Anfrage nach der Datenschutz-Grundverordnung (DSGVO)</span></label>
+                        <label class="issueCheckboxRow" for="BITV"><input type="checkbox" id="BITV" value="BITV"> <span data-i18n-key="issueBITV">Anfrage bezüglich barrierefreier Informationstechnik (BITV 2.0, EU Direktive 2016/2102)</span></label>
 
-                        <div class="label" data-i18n-key="issueDescriptionLabel">Bitte beschreiben Sie die aufgetretenen Fehler oder Probleme ein wenig genauer...</div>
+                        <label class="label" for="issueDescription" data-i18n-key="issueDescriptionLabel">Bitte beschreiben Sie die aufgetretenen Fehler oder Probleme ein wenig genauer...</label>
                         <textarea id="issueDescription"></textarea>
 
-                        <div class="label" data-i18n-key="issueIncludeCTRLabel">Sollen die Daten Ihres Ladevorgangs zur einfacheren Klärung des Problems mit übermittelt werden?</div>
+                        <label class="label" for="includeCTR" data-i18n-key="issueIncludeCTRLabel">Sollen die Daten Ihres Ladevorgangs zur einfacheren Klärung des Problems mit übermittelt werden?</label>
                         <select id="includeCTR">
                             <option value="yes" data-i18n-key="yesLabel">ja</option>
                             <option value="no" selected data-i18n-key="noLabel">nein</option>
                         </select>
 
                         <div class="label" data-i18n-key="issueContactLabel">Ihre Kontaktdaten, falls Rückfragen notwendig sein sollten...</div>
+                        <label class="sr-only" for="issueName" data-i18n-key="issueContactNameLabel">Name</label>
                         <input type="text" id="issueName"  placeholder="Ihr Name" data-i18n-placeholder-key="issueNamePlaceholder"><br />
+                        <label class="sr-only" for="issuePhone" data-i18n-key="issueContactPhoneLabel">Telefonnummer</label>
                         <input type="text" id="issuePhone" placeholder="Ihre Telefonnummer" data-i18n-placeholder-key="issuePhonePlaceholder"><br />
+                        <label class="sr-only" for="issueEMail" data-i18n-key="issueContactEmailLabel">E-Mail-Adresse</label>
                         <input type="text" id="issueEMail" placeholder="Ihre E-Mail Adresse" data-i18n-placeholder-key="issueEMailPlaceholder"><br />
 
                         <div id="privacyStatement">
-                            <h1>Datenschutzerklärung für diesen Mängelmelder</h1>
-                            <p>
-                                Wenn Sie unsere Mängelmelder nutzen, werden auf unserem Webserver temporär sogenannte Nutzungsdaten zu statistischen
+                            <h1 data-i18n-key="privacyStatementTitle">Datenschutzerklärung für diesen Mängelmelder</h1>
+                            <p data-i18n-key="privacyStatementParagraph1">
+                                Wenn Sie unseren Mängelmelder nutzen, werden auf unserem Webserver temporär sogenannte Nutzungsdaten zu statistischen
                                 Zwecken und zur Fehleranalyse in Protokolldateien gespeichert. Persönliche Angaben, die Sie uns übermitteln, behandeln
                                 wir selbstverständlich vertraulich. Wir verwenden Ihre Daten ausschließlich zweckgebunden, um Ihre Anfrage zu bearbeiten.
                                 Rechtsgrundlage für die Datenverarbeitung ist Art. 6 Abs. 1 f) DSGVO. Das berechtigte Interesse seitens unseres
                                 Unternehmens ergibt sich hierbei aus dem Interesse, Anfragen unserer Kunden, Geschäftspartner und Interessenten zu
                                 beantworten und somit die Kundenzufriedenheit zu erhalten und zu fördern.
                             </p>
-                            <p>
+                            <p data-i18n-key="privacyStatementParagraph2">
                                 Eine Weitergabe der Daten an Dritte schließen wir grundsätzlich aus.
                                 Ausnahmsweise werden Daten in unserem Auftrag von Auftragsverarbeitern verarbeitet. Diese sind jeweils sorgfältig
                                 ausgesucht, werden von uns zudem auditiert und vertraglich nach Art. 28 DSGVO verpflichtet. Sollten Sie kein
                                 direkter Kunde von uns, sondern ein Roamingkunde sein, so zählen zu den Auftragsverarbeitern auch Roaminganbieter
-                                wie beispielsweise Hubject, Gireve oder e-clearing.net und ihr eigener E-Mobility Provider.
+                                wie beispielsweise Hubject, Gireve oder e-clearing.net und Ihr eigener E-Mobility Provider.
                             </p>
-                            <p>
+                            <p data-i18n-key="privacyStatementParagraph3">
                                 Alle personenbezogenen Angaben, die Sie uns gegenüber bei Anfragen zukommen lassen, werden von uns spätestens 6
-                                Monate nach der erteilten finalen Rückantwort an Sie gelöscht, bzw. sicher anonymisiert. Die Aufbewahrung von 6
+                                Monate nach der erteilten finalen Rückantwort an Sie gelöscht bzw. sicher anonymisiert. Die Aufbewahrung von 6
                                 Monaten erklärt sich aus dem Umstand, dass es vereinzelt vorkommen kann, dass Sie uns nach einer Antwort nochmals
                                 zu der gleichen Sache kontaktieren und wir dann auf die Vorkorrespondenz beziehen können müssen. Die Erfahrung hat
                                 gezeigt, dass in der Regel nach 6 Monaten Rückfragen zu unseren Antworten nicht mehr vorkommen.
                             </p>
-                            <p>
+                            <p data-i18n-key="privacyStatementParagraph4">
                                 Sie haben das Recht, nach Art. 15 DSGVO auf Antrag unentgeltlich Auskunft über die bei uns zu Ihrer Person
                                 gespeicherten personenbezogenen Daten zu erhalten. Zusätzlich haben Sie bei Vorliegen der gesetzlichen
                                 Voraussetzungen ein Recht auf Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO) und Einschränkung der
@@ -600,37 +603,36 @@
                                 Datenschutz-Aufsichtsbehörde des Bundeslandes, in dem Sie wohnen oder in dem der Verantwortliche seinen Sitz hat.
                             </p>
                             <p>
-                                Unser Datenschutzbeauftragter steht Ihnen gerne für Auskünfte oder Anregungen zum Thema Datenschutz zur Verfügung:<br />
+                                <span data-i18n-key="privacyStatementOfficerIntro">Unser Datenschutzbeauftragter steht Ihnen gerne für Auskünfte oder Anregungen zum Thema Datenschutz zur Verfügung:</span><br />
                                 <br />
                                 GraphDefined GmbH<br />
                                 Biberweg 18<br />
                                 07749 Jena<br />
                                 <br />
                                 E-Mail: <a href="mailto:datenschutz@graphdefined.com">datenschutz@graphdefined.com</a>
-
                             </p>
                         </div>
 
                         <div id="sendIssueBox">
-                            <input id="privacyStatementAccepted" type="checkbox" name="privacyStatementAccepted"><button id="showPrivacyStatement" data-i18n-key="privacyStatementLabel">Datenschutzerklärung</button> <span data-i18n-key="privacyStatementAcceptedLabel">gelesen und akzeptiert?</span><br />
-                            <button id="sendIssueButton" disabled data-i18n-key="reportIssueLabel">Mängel melden</button>
+                            <input id="privacyStatementAccepted" type="checkbox" name="privacyStatementAccepted"><button type="button" id="showPrivacyStatement" data-i18n-key="privacyStatementLabel">Datenschutzerklärung</button> <label for="privacyStatementAccepted" data-i18n-key="privacyStatementAcceptedLabel">gelesen und akzeptiert?</label><br />
+                            <button type="submit" id="sendIssueButton" disabled data-i18n-key="reportIssueLabel">Mängel melden</button>
                         </div>
 
                     </form>
 
                     <div class="footer">
-                        <button class="overlayLeftButton"><i class="fas fa-arrow-alt-circle-left"></i></button>
+                        <button type="button" class="overlayLeftButton" data-i18n-title-key="closeDialogLabel" data-i18n-aria-label-key="closeDialogLabel" title="Dialog schließen" aria-label="Dialog schließen"><i class="fas fa-arrow-alt-circle-left" aria-hidden="true"></i></button>
                     </div>
 
                 </div>
             </div>
 
-            <div id="qrCodeScanner" class="overlay">
+            <div id="qrCodeScanner" class="overlay" role="dialog" aria-modal="true" aria-labelledby="qrCodeScannerTitle">
                 <div class="overlayText">
 
                     <div class="headline">
-                        <div class="error"></div>
-                        <div class="intro" data-i18n-key="scanQRCodeLabel">QR-Code scannen</div>
+                        <div class="error" role="alert"></div>
+                        <div class="intro" id="qrCodeScannerTitle" data-i18n-key="scanQRCodeLabel">QR-Code scannen</div>
                     </div>
 
                     <div class="data">
@@ -640,7 +642,7 @@
                             <div id="scannerFrame"></div>
                         </div>
 
-                        <div id="qrCodeScannerStatus" data-i18n-key="cameraStarting">Kamera wird gestartet...</div>
+                        <div id="qrCodeScannerStatus" role="status" aria-live="polite" data-i18n-key="cameraStarting">Kamera wird gestartet...</div>
 
                         <div id="qrCodeScannerResult">
                             <div id="qrCodeScannerTrustAnchorPreview" hidden></div>
@@ -649,9 +651,9 @@
                                 <pre id="qrCodeScannerResultText"></pre>
                             </div>
                             <div id="qrCodeScannerURLActions">
-                                <button id="qrCodeScannerOpenURLButton"><i class="fas fa-external-link-alt"></i> <span data-i18n-key="openURLLabel">URL öffnen</span></button>
+                                <button type="button" id="qrCodeScannerOpenURLButton"><i class="fas fa-external-link-alt" aria-hidden="true"></i> <span data-i18n-key="openURLLabel">URL öffnen</span></button>
                             </div>
-                            <button id="qrCodeScannerRescanButton"><i class="fas fa-rotate-right"></i> <span data-i18n-key="rescanLabel">Erneut scannen</span></button>
+                            <button type="button" id="qrCodeScannerRescanButton"><i class="fas fa-rotate-right" aria-hidden="true"></i> <span data-i18n-key="rescanLabel">Erneut scannen</span></button>
                         </div>
                     </div>
 
@@ -659,17 +661,17 @@
 
                     <div class="footer">
                         <div id="qrCodeScannerTrustAnchorActions" hidden></div>
-                        <button class="overlayLeftButton"><i class="fas fa-arrow-alt-circle-left"></i></button>
+                        <button type="button" class="overlayLeftButton" data-i18n-title-key="closeDialogLabel" data-i18n-aria-label-key="closeDialogLabel" title="Dialog schließen" aria-label="Dialog schließen"><i class="fas fa-arrow-alt-circle-left" aria-hidden="true"></i></button>
                     </div>
 
                 </div>
             </div>
 
-            <div id="liveLinkTrustDialog" class="overlay">
+            <div id="liveLinkTrustDialog" class="overlay" role="dialog" aria-modal="true" aria-labelledby="liveLinkTrustTitleHeading">
                 <div class="overlayText">
                     <div class="headline">
-                        <div class="error"></div>
-                        <div class="intro" data-i18n-key="liveLinkTrustTitle">Live-Daten laden?</div>
+                        <div class="error" role="alert"></div>
+                        <div class="intro" id="liveLinkTrustTitleHeading" data-i18n-key="liveLinkTrustTitle">Live-Daten laden?</div>
                     </div>
                     <div class="data">
                         <div id="liveLinkTrustDocument"></div>
@@ -679,19 +681,19 @@
                     </div>
                     <div class="spacer"></div>
                     <div class="footer">
-                        <button class="overlayLeftButton"><i class="fas fa-arrow-alt-circle-left"></i></button>
+                        <button type="button" class="overlayLeftButton" data-i18n-title-key="closeDialogLabel" data-i18n-aria-label-key="closeDialogLabel" title="Dialog schließen" aria-label="Dialog schließen"><i class="fas fa-arrow-alt-circle-left" aria-hidden="true"></i></button>
                     </div>
                 </div>
             </div>
 
-            <div id="pkiDetails" class="overlay">
+            <div id="pkiDetails" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pkiDetailsTitle">
                 <div class="overlayText">
 
                     <div class="headline">
 
-                        <div class="error"></div>
+                        <div class="error" role="alert"></div>
 
-                        <div class="intro">
+                        <div class="intro" id="pkiDetailsTitle" data-i18n-key="pkiDetailsTitle">
                             Public Key Infrastructure
                         </div>
 
@@ -706,11 +708,11 @@
 
                     <div class="footer">
 
-                        <button class="overlayLeftButton"><i class="fas fa-arrow-alt-circle-left"></i></button>
+                        <button type="button" class="overlayLeftButton" data-i18n-title-key="closeDialogLabel" data-i18n-aria-label-key="closeDialogLabel" title="Dialog schließen" aria-label="Dialog schließen"><i class="fas fa-arrow-alt-circle-left" aria-hidden="true"></i></button>
 
-                        <div id="signatureCheck"></div>
+                        <div class="signatureCheck"></div>
 
-                        <button class="overlayRightButton"><i class="fas fa-arrow-alt-circle-right"></i></button>
+                        <button type="button" class="overlayRightButton" data-i18n-title-key="nextItemLabel" data-i18n-aria-label-key="nextItemLabel" title="Weiter" aria-label="Weiter"><i class="fas fa-arrow-alt-circle-right" aria-hidden="true"></i></button>
 
                     </div>
 

@@ -303,7 +303,7 @@ body {
                         justify-content:    space-evenly;
                         width:              100%;
 
-                        #text {
+                        .text {
                             text-align:         center;
                             font-size:          110%;
                             line-height:        130%;
@@ -453,7 +453,7 @@ body {
 
                             margin:             1em 0 1em 0;
 
-                            #value {
+                            .value {
                                 font-family:        monospace;
                                 font-size:          110%;
                                 margin-top:         3px;
@@ -491,7 +491,7 @@ body {
                             display:            none;
                             margin:             1em 0 1em 0;
 
-                            #value {
+                            .value {
                                 font-family:        monospace;
                                 font-size:          110%;
                                 margin-top:         3px;
@@ -660,7 +660,7 @@ body {
 
                             display:            none;
 
-                            #text {
+                            .text {
                                 margin-bottom:      10px;
                             }
 
@@ -2828,7 +2828,7 @@ body {
 
                 .footer {
 
-                    #signatureCheck {
+                    .signatureCheck {
 
                         margin:         4vh 0 2vh 0;
                         text-align:     center;
@@ -2863,7 +2863,7 @@ body {
 
                 .footer {
 
-                    #signatureCheck {
+                    .signatureCheck {
 
                         margin:         4vh 0 2vh 0;
                         text-align:     center;
@@ -3079,7 +3079,7 @@ body {
 
                 .footer {
 
-                    #signatureCheck {
+                    .signatureCheck {
 
                         margin:         4vh 0 2vh 0;
                         text-align:     center;
@@ -3112,7 +3112,7 @@ body {
 
             .overlayText {
 
-                #headline {
+                .headline {
                     padding:                8px 8px 0px 8px;
                 }
 
@@ -3122,7 +3122,13 @@ body {
                     padding:            5px 20px 20px 20px;
 
                     .label {
+                        display:            block;
                         margin:             15px 0px 5px 0px;
+                    }
+
+                    .issueCheckboxRow {
+                        display:            block;
+                        cursor:             pointer;
                     }
 
                     input[type="checkbox"] {
@@ -3585,4 +3591,26 @@ body {
     .poiPublicationReceipt { border-top: 1px solid #c4d4df; margin-top: 10px; padding-top: 6px; }
     .poiPublicationReceipts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
     .securityFingerprint { max-width: 220px; }
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex="0"]:focus-visible {
+    outline: 2px solid #005fcc !important;
+    outline-offset: 2px;
 }

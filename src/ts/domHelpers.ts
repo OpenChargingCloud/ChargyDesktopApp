@@ -34,7 +34,19 @@ function replaceContent(element: Element, ...nodes: Node[]): void {
 export function createIcon(iconClass: string, doc: Document = document): HTMLElement {
     const icon     = doc.createElement("i");
     icon.className = iconClass;
+    icon.setAttribute("aria-hidden", "true");
     return icon;
+}
+
+export function makeKeyboardActivatable(element: HTMLElement, onActivate: () => void): void {
+    element.tabIndex = 0;
+    element.setAttribute("role", "button");
+    element.addEventListener("keydown", (event: KeyboardEvent) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            onActivate();
+        }
+    });
 }
 
 export function setIcon(element: Element, iconClass: string): void {

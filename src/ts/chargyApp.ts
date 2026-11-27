@@ -140,12 +140,14 @@ import {
     clearElement,
     createDiv,
     createKeyValueDiv,
+    makeKeyboardActivatable,
     setIcon,
     setIconAndText,
     setLocalizedContent,
     setSpanText,
     setTwoLineText
 }                                      from './domHelpers';
+import { formatLocalizedDuration }     from './i18nFormatting';
 // import {
 //     normalizePublicKeys,
 //     tryParseStandalonePublicKeys
@@ -902,7 +904,7 @@ export class ChargyApp {
         this.errorTextDiv                             = document.getElementById('errorText')                                as HTMLDivElement;
 
         this.applicationHashDiv                       = document.getElementById('applicationHash')                          as HTMLDivElement;
-        this.applicationHashValueDiv                  = this.applicationHashDiv.querySelector("#value")                     as HTMLDivElement;
+        this.applicationHashValueDiv                  = this.applicationHashDiv.querySelector(".value")                     as HTMLDivElement;
 
         this.feedbackDiv                              = document.getElementById('feedback')                                 as HTMLDivElement;
         this.feedbackMethodsDiv                       = this.feedbackDiv.       querySelector("#feedbackMethods")           as HTMLDivElement;
@@ -954,7 +956,7 @@ export class ChargyApp {
         this.openSourceLibsDiv                        = this.aboutScreenDiv.    querySelector("#openSourceLibs")            as HTMLDivElement;
         this.chargyCoreHashDiv                        = document.getElementById('chargyCoreHash')                          as HTMLDivElement;
         this.chargyCoreHashVersionSpan                = this.chargyCoreHashDiv.querySelector("#version")                    as HTMLSpanElement;
-        this.chargyCoreHashValueDiv                   = this.chargyCoreHashDiv.querySelector("#value")                      as HTMLDivElement;
+        this.chargyCoreHashValueDiv                   = this.chargyCoreHashDiv.querySelector(".value")                      as HTMLDivElement;
 
         this.languageButton                           = document.getElementById('languageButton')                           as HTMLButtonElement;
         this.languageMenuDiv                          = document.getElementById('languageMenu')                             as HTMLDivElement;
@@ -1080,7 +1082,7 @@ export class ChargyApp {
         this.chargyCoreHashVersionSpan.textContent = corePackageJson.version;
         this.chargyCoreHashValueDiv.textContent    = chargyCoreHashValue !== ""
                                                         ? formatHashValue(chargyCoreHashValue)
-                                                        : "Kann nicht berechnet werden!";
+                                                        : this.chargy.GetLocalizedMessage("hashCannotBeCalculated");
 
         (this.openSourceLibsDiv.querySelector("#chargyVersion")          as HTMLSpanElement).textContent = this.packageJson.version;
         (this.openSourceLibsDiv.querySelector("#electronVersion")        as HTMLSpanElement).textContent = this.appContext.versions.electron ?? "";
@@ -1113,7 +1115,7 @@ export class ChargyApp {
             (this.openSourceLibsDiv.querySelector("#fileType")               as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "file-type");
             (this.openSourceLibsDiv.querySelector("#isURLSuperb")            as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "is-url-superb");
             (this.openSourceLibsDiv.querySelector("#jsQR")                   as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "jsqr");
-            (this.openSourceLibsDiv.querySelector("#buffer")                 as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "buffer");
+            (this.openSourceLibsDiv.querySelector("#bufferLib")              as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "buffer");
             (this.openSourceLibsDiv.querySelector("#fontAwesome")            as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@fortawesome/fontawesome-free");
             (this.openSourceLibsDiv.querySelector("#asn1JS")                 as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "asn1.js");
             (this.openSourceLibsDiv.querySelector("#base32Decode")           as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "base32-decode");
@@ -1289,7 +1291,7 @@ export class ChargyApp {
                     this.applicationHashValueDiv.textContent      = formatHashValue(applicationHash);
                 }
                 else
-                    this.applicationHashValueDiv.textContent      = "Kann nicht berechnet werden!";
+                    this.applicationHashValueDiv.textContent      = this.chargy.GetLocalizedMessage("hashCannotBeCalculated");
             })
             .catch((error: unknown) => {
                 this.applicationHashValueDiv.style.fontStyle      = "italic";
@@ -1391,7 +1393,7 @@ export class ChargyApp {
 
                                             const versionnumberDiv = headlineDiv.appendChild(document.createElement('div'));
                                             versionnumberDiv.className   = "versionnumber";
-                                            versionnumberDiv.textContent = "Version " + version.version;
+                                            versionnumberDiv.textContent = this.chargy.GetLocalizedMessage("updateVersionLabel") + " " + version.version;
 
                                             const releaseDateDiv = headlineDiv.appendChild(document.createElement('div'));
                                             releaseDateDiv.className   = "releaseDate";
@@ -1399,7 +1401,7 @@ export class ChargyApp {
 
                                             const descriptionDiv = versionDiv.appendChild(document.createElement('div'));
                                             descriptionDiv.className   = "description";
-                                            descriptionDiv.textContent = version.description["de"] ?? "";
+                                            descriptionDiv.textContent = getTextFromMultilanguageText(version.description, this.UILanguage);
 
                                             const tagsDiv = versionDiv.appendChild(document.createElement('div'));
                                             tagsDiv.className = "tags";
@@ -1468,7 +1470,7 @@ export class ChargyApp {
 
                                                 const signaturesTextDiv = packageDiv.appendChild(document.createElement('div'));
                                                 signaturesTextDiv.className   = "signaturesText";
-                                                signaturesTextDiv.textContent = "Die Authentizität diese Software wurde durch folgende digitale Signaturen bestätigt";
+                                                signaturesTextDiv.textContent = this.chargy.GetLocalizedMessage("updateSignaturesText");
 
                                                 const signaturesDiv = packageDiv.appendChild(document.createElement('div'));
                                                 signaturesDiv.className = "signatures";
@@ -1494,7 +1496,7 @@ export class ChargyApp {
 
                                                     const downloadURLsTextDiv = packageDiv.appendChild(document.createElement('div'));
                                                     downloadURLsTextDiv.className   = "downloadURLsText";
-                                                    downloadURLsTextDiv.textContent = "Diese Software kann über folgende Weblinks runtergeladen werden";
+                                                    downloadURLsTextDiv.textContent = this.chargy.GetLocalizedMessage("updateDownloadURLsText");
 
                                                     const downloadURLsDiv = packageDiv.appendChild(document.createElement('div'));
                                                     downloadURLsDiv.className = "downloadURLs";
@@ -1730,12 +1732,14 @@ export class ChargyApp {
                 this.measurementsDetailsDiv.classList.remove("fullScreen");
                 chargyLib.closeFullscreen();
                 setIcon(this.fullScreenButton, "fas fa-expand");
+                this.updateFullScreenButtonAccessibility(false);
             }
             else
             {
                 this.measurementsDetailsDiv.classList.add("fullScreen");
                 chargyLib.openFullscreen();
                 setIcon(this.fullScreenButton, "fas fa-compress");
+                this.updateFullScreenButtonAccessibility(true);
             }
         }
 
@@ -1826,7 +1830,7 @@ export class ChargyApp {
         for (const linkButton of linkButtons) {
             linkButton.onclick = (ev: MouseEvent): void => {
                 ev.preventDefault();
-                const link = linkButton.getAttribute("href") ?? "";
+                const link = linkButton.getAttribute("data-external-url") ?? linkButton.getAttribute("href") ?? "";
                 if (link.startsWith("https://"))
                     void this.electron.openExternal(link);
             }
@@ -1924,6 +1928,11 @@ export class ChargyApp {
         };
 
         window.addEventListener('keydown', (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                if (this.closeTopmostDialogOrMenu())
+                    event.preventDefault();
+                return;
+            }
             if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'v') {
                 if (isEditableTarget(event.target) || isEditableTarget(document.activeElement))
                     return;
@@ -2059,6 +2068,43 @@ export class ChargyApp {
 
     }
 
+    private updateFullScreenButtonAccessibility(isFullScreen: boolean): void {
+        const label = this.chargy.GetLocalizedMessage(isFullScreen ? "fullScreenExitTitle" : "fullScreenEnterTitle");
+        this.fullScreenButton.title = label;
+        this.fullScreenButton.setAttribute("aria-label", label);
+        this.fullScreenButton.setAttribute("aria-pressed", isFullScreen ? "true" : "false");
+    }
+
+    private closeTopmostDialogOrMenu(): boolean {
+        if (this.languageMenuDiv.classList.contains("open")) {
+            this.languageMenuDiv.classList.remove("open");
+            this.languageButton.setAttribute("aria-expanded", "false");
+            this.languageButton.focus();
+            return true;
+        }
+        if (this.liveLinkTrustDialogDiv.style.display === "block") {
+            this.resolveLiveLinkTrust();
+            return true;
+        }
+        if (this.qrCodeScannerDiv.style.display === "block") {
+            this.closeQRCodeScanner();
+            return true;
+        }
+        for (const overlay of [
+            this.pkiDetailsDiv,
+            this.measurementsDetailsDiv,
+            this.chargingPeriodDetailsDiv,
+            this.chargingTariffDetailsDiv,
+            this.issueTrackerDiv
+        ]) {
+            if (overlay.style.display === "block") {
+                overlay.style.display = "none";
+                return true;
+            }
+        }
+        return false;
+    }
+
     private isSupportedLanguage(language: string|null|undefined): language is SupportedLanguage {
 
         return supportedLanguages.includes(language as SupportedLanguage);
@@ -2187,6 +2233,13 @@ export class ChargyApp {
                 element.title = this.chargy.GetLocalizedMessage(key);
         }
 
+        for (const element of Array.from(document.querySelectorAll<HTMLElement>("[data-i18n-aria-label-key]")))
+        {
+            const key = element.dataset["i18nAriaLabelKey"];
+            if (key != null)
+                element.setAttribute("aria-label", this.chargy.GetLocalizedMessage(key));
+        }
+
         for (const element of Array.from(document.querySelectorAll<HTMLInputElement>("[data-i18n-placeholder-key]")))
         {
             const key = element.dataset["i18nPlaceholderKey"];
@@ -2194,6 +2247,7 @@ export class ChargyApp {
                 element.placeholder = this.chargy.GetLocalizedMessage(key);
         }
 
+        this.updateFullScreenButtonAccessibility(document.fullscreenElement !== null);
         this.languageButton.title = this.chargy.GetLocalizedMessage("languageButtonTitle");
         this.languageButton.setAttribute("aria-label", this.languageButton.title);
         this.languageMenuDiv.classList.remove("open");
@@ -3304,7 +3358,7 @@ export class ChargyApp {
     {
 
         if (app == null || version == null || _package == null || signature == null)
-            return { valid: false, label: "Ungültige Signatur!" };
+            return { valid: false, label: this.chargy.GetLocalizedMessage("Invalid signature") };
 
         try {
 
@@ -4032,7 +4086,7 @@ export class ChargyApp {
                 "fas fa-chart-pie",
                 [
                     elapsed > 0
-                        ? "Ladedauer " + this.formatChargingDuration(elapsed)
+                        ? this.chargy.GetLocalizedMessage("chargingDurationLabel") + " " + this.formatChargingDuration(elapsed)
                         : "",
                     chargyLib.measurementName2human(measurement.name) + " " +
                         parseFloat(energy.toFixed(10)).toString() + " kWh"
@@ -5088,9 +5142,11 @@ export class ChargyApp {
                           expiry.toLocaleDateString(this.UILanguage));
 
             const deleteButton      = rowDiv.appendChild(document.createElement('button'));
+            deleteButton.type       = "button";
             deleteButton.className  = "delete";
             setIcon(deleteButton, "fas fa-trash-alt");
             deleteButton.title      = this.chargy.GetLocalizedMessage("deleteLabel");
+            deleteButton.setAttribute("aria-label", deleteButton.title);
             deleteButton.onclick    = (): void => {
 
                 // Salt and hash identify the entry; a plain origin to delete by
@@ -5721,23 +5777,19 @@ export class ChargyApp {
                 const chargingSessionDiv    = createDiv(chargingSessionsDiv, "chargingSession");
                 chargingSession.ctr         = CTR;
                 chargingSession.GUI         = chargingSessionDiv;
-                chargingSessionDiv.onclick  = (ev: MouseEvent): void => {
-
-                    //#region Highlight the selected charging session...
+                const selectChargingSession = (): void => {
 
                     const AllChargingSessionsDivs = document.getElementsByClassName("chargingSession");
 
-                    for (const chargingSessionsDiv of AllChargingSessionsDivs)
-                        chargingSessionsDiv.classList.remove("activated");
+                    for (const singleChargingSessionDiv of AllChargingSessionsDivs)
+                        singleChargingSessionDiv.classList.remove("activated");
 
-                    //(this as HTMLDivElement)?.classList.add("activated");
-                    (ev.currentTarget as HTMLDivElement).classList.add("activated");
-
-                    //#endregion
-
+                    chargingSessionDiv.classList.add("activated");
                     this.showChargingSessionDetails(chargingSession);
 
                 };
+                chargingSessionDiv.onclick = selectChargingSession;
+                makeKeyboardActivatable(chargingSessionDiv, selectChargingSession);
 
                 //#region Show session time infos
 
@@ -5760,7 +5812,7 @@ export class ChargyApp {
                             dateText += " - " +
                                         (Math.floor(duration.asDays()) > 0 ? endUTC.format("dddd") + " " : "") +
                                         endUTC.format('HH:mm:ss') +
-                                        " Uhr";
+                                        this.chargy.GetLocalizedMessage("timeSuffix");
 
                         }
 
@@ -5799,14 +5851,8 @@ export class ChargyApp {
                     if (chargingSession.begin !== undefined && chargingSession.end !== undefined)
                     {
 
-                        const duration = this.moment.duration(chargyLib.parseUTC(chargingSession.end).valueOf() - chargyLib.parseUTC(chargingSession.begin).valueOf());
-
-                        let durationText = "Ladedauer ";
-                        if      (Math.floor(duration.asDays())    > 1) durationText += duration.days().toString()    + " Tage "    + duration.hours().toString()   + " Std. " + duration.minutes().toString() + " Min. " + duration.seconds().toString() + " Sek.";
-                        else if (Math.floor(duration.asDays())    > 0) durationText += duration.days().toString()    + " Tag "     + duration.hours().toString()   + " Std. " + duration.minutes().toString() + " Min. " + duration.seconds().toString() + " Sek.";
-                        else if (Math.floor(duration.asHours())   > 0) durationText += duration.hours().toString()   + " Std. "    + duration.minutes().toString() + " Min. " + duration.seconds().toString() + " Sek.";
-                        else if (Math.floor(duration.asMinutes()) > 0) durationText += duration.minutes().toString() + " Minuten " + duration.seconds().toString() + " Sekunden";
-                        else if (Math.floor(duration.asSeconds()) > 0) durationText += duration.seconds().toString() + " Sekunden";
+                        const durationMs   = chargyLib.parseUTC(chargingSession.end).valueOf() - chargyLib.parseUTC(chargingSession.begin).valueOf();
+                        const durationText = this.chargy.GetLocalizedMessage("chargingDurationLabel") + " " + this.formatChargingDuration(durationMs);
                         productDiv.append(document.createTextNode(durationText));
 
                         if (chargingSession.chargingProductRelevance?.time != undefined)
@@ -5820,7 +5866,7 @@ export class ChargyApp {
                                     break;
 
                                 case "Informative":
-                                    appendRelevanceSpan(productDiv, "informativ");
+                                    appendRelevanceSpan(productDiv, this.chargy.GetLocalizedMessage("informativeLabel"));
                                     break;
 
                                 default:
@@ -5885,7 +5931,7 @@ export class ChargyApp {
                                         break;
 
                                     case "Informative":
-                                        appendRelevanceSpan(productDiv, "informativ");
+                                        appendRelevanceSpan(productDiv, this.chargy.GetLocalizedMessage("informativeLabel"));
                                         break;
 
                                     default:
@@ -5932,14 +5978,9 @@ export class ChargyApp {
 
                             const parkingBegin = chargyLib.parseUTC(chargingSession.parking[0]?.begin ?? "-");
                             const parkingEnd   = chargyLib.parseUTC(lastParking.end);
-                            const duration     = this.moment.duration(parkingEnd.valueOf() - parkingBegin.valueOf());
-
-                            let parkingText = "Parkdauer ";
-                            if      (Math.floor(duration.asDays())    > 1) parkingText += duration.days().toString()    + " Tage " + duration.hours().toString()   + " Std. " + duration.minutes().toString() + " Min. " + duration.seconds().toString() + " Sek.";
-                            else if (Math.floor(duration.asDays())    > 0) parkingText += duration.days().toString()    + " Tag "  + duration.hours().toString()   + " Std. " + duration.minutes().toString() + " Min. " + duration.seconds().toString() + " Sek.";
-                            else if (Math.floor(duration.asHours())   > 0) parkingText += duration.hours().toString()   + " Std. " + duration.minutes().toString() + " Min. " + duration.seconds().toString() + " Sek.";
-                            else if (Math.floor(duration.asMinutes()) > 0) parkingText += duration.minutes().toString() + " Min. " + duration.seconds().toString() + " Sek.";
-                            else if (Math.floor(duration.asSeconds()) > 0) parkingText += duration.seconds().toString();
+                            const parkingMs    = parkingEnd.valueOf() - parkingBegin.valueOf();
+                            const parkingText  = this.chargy.GetLocalizedMessage("parkingDurationLabel") + " " +
+                                                 formatLocalizedDuration(parkingMs, key => this.chargy.GetLocalizedMessage(key), true);
                             parkingDiv.append(document.createTextNode(parkingText));
 
                             if (chargingSession.chargingProductRelevance?.parking != undefined)
@@ -5953,7 +5994,7 @@ export class ChargyApp {
                                         break;
 
                                     case "Informative":
-                                        appendRelevanceSpan(parkingDiv, "informativ");
+                                        appendRelevanceSpan(parkingDiv, this.chargy.GetLocalizedMessage("informativeLabel"));
                                         break;
 
                                     default:
@@ -6639,17 +6680,7 @@ export class ChargyApp {
 
     private formatChargingDuration(milliseconds: number): string
     {
-
-        const duration = this.moment.duration(milliseconds);
-
-        if (Math.floor(duration.asDays())    > 1) return `${duration.days()} Tage ${duration.hours()} Std. ${duration.minutes()} Min. ${duration.seconds()} Sek.`;
-        if (Math.floor(duration.asDays())    > 0) return `${duration.days()} Tag ${duration.hours()} Std. ${duration.minutes()} Min. ${duration.seconds()} Sek.`;
-        if (Math.floor(duration.asHours())   > 0) return `${duration.hours()} Std. ${duration.minutes()} Min. ${duration.seconds()} Sek.`;
-        if (Math.floor(duration.asMinutes()) > 0) return `${duration.minutes()} Minuten ${duration.seconds()} Sekunden`;
-        if (Math.floor(duration.asSeconds()) > 0) return `${duration.seconds()} Sekunden`;
-
-        return "";
-
+        return formatLocalizedDuration(milliseconds, key => this.chargy.GetLocalizedMessage(key));
     }
 
     private formatChargingProgressTimestamp(timestamp: number): string
@@ -7521,9 +7552,11 @@ export class ChargyApp {
 
                             const chargingPeriodRow    = tariffTableDiv.appendChild(document.createElement('div'));
                             chargingPeriodRow.classList.add("chargingTariffRow");
-                            chargingPeriodRow.onclick  = (): void => {
+                            const openTariffDetails = (): void => {
                                 this.showChargingTariffDetails(tariff);
                             };
+                            chargingPeriodRow.onclick = openTariffDetails;
+                            makeKeyboardActivatable(chargingPeriodRow, openTariffDetails);
 
                             const tariffShortName          = chargingPeriodRow.appendChild(document.createElement('div'));
                             tariffShortName.classList.add("shortName");
@@ -7592,9 +7625,11 @@ export class ChargyApp {
 
                                 const chargingPeriodRow      = chargingPeriodsTableDiv.appendChild(document.createElement('div'));
                                 chargingPeriodRow.classList.add("chargingPeriodRow");
-                                chargingPeriodRow.onclick    = (): void => {
+                                const openPeriodDetails = (): void => {
                                     this.showChargingPeriodDetails(chargingPeriod);
                                 };
+                                chargingPeriodRow.onclick = openPeriodDetails;
+                                makeKeyboardActivatable(chargingPeriodRow, openPeriodDetails);
 
                                 const startTimestmapDiv        = chargingPeriodRow.appendChild(document.createElement('div'));
                                 startTimestmapDiv.classList.add("startTimestamp");
@@ -7816,14 +7851,17 @@ export class ChargyApp {
                             measurementValue.measurement  = measurement;
 
                             const measurementValueDiv     = createDiv(measurementRowsDiv, "measurementValue");
-                            measurementValueDiv.onclick   = (): void => {
+                            const openMeasurementDetails  = (): void => {
                                 this.showMeasurementCryptoDetails(measurementValue);
                             };
+                            measurementValueDiv.onclick   = openMeasurementDetails;
+                            makeKeyboardActivatable(measurementValueDiv, openMeasurementDetails);
 
                             //#region Show the timestamp
 
                             createDiv(measurementValueDiv, "timestamp",
-                                      chargyLib.parseUTC(measurementValue.timestamp).format('HH:mm:ss') + " Uhr");
+                                      chargyLib.parseUTC(measurementValue.timestamp).format('HH:mm:ss') +
+                                      this.chargy.GetLocalizedMessage("timeSuffix"));
 
                             //#endregion
 
@@ -7993,7 +8031,7 @@ export class ChargyApp {
                             //#region Show signature status
 
                             const verificationStatusDiv = createDiv(measurementValueDiv, "verificationStatus");
-                            setIconAndText(verificationStatusDiv, "fas fa-times-circle", "Ungültige Signatur");
+                            setIconAndText(verificationStatusDiv, "fas fa-times-circle", this.chargy.GetLocalizedMessage("Invalid signature"));
 
                             if (measurementValue.result)
                                 switch (measurementValue.result.status)
@@ -8148,8 +8186,8 @@ export class ChargyApp {
 
         //#region Footer
 
-        const footerDiv                 = this.measurementsDetailsDiv.querySelector('.footer')                    as HTMLDivElement;
-        const signatureCheckDiv         = footerDiv.      querySelector('#signatureCheck')            as HTMLDivElement;
+        const footerDiv                 = this.chargingTariffDetailsDiv.querySelector('.footer')      as HTMLDivElement;
+        const signatureCheckDiv         = footerDiv.      querySelector('.signatureCheck')            as HTMLDivElement;
 
         clearElement(signatureCheckDiv);
 
@@ -8166,7 +8204,7 @@ export class ChargyApp {
 
         //#region Headline
 
-        const headlineDiv               = this.chargingTariffDetailsDiv.querySelector('.headline')  as HTMLDivElement;
+        const headlineDiv               = this.chargingPeriodDetailsDiv.querySelector('.headline')  as HTMLDivElement;
         const errorDiv                  = headlineDiv.    querySelector('.error')                   as HTMLDivElement;
         const introDiv                  = headlineDiv.    querySelector('.intro')                   as HTMLDivElement;
         clearElement(errorDiv);
@@ -8182,8 +8220,8 @@ export class ChargyApp {
 
         //#region Footer
 
-        const footerDiv                 = this.measurementsDetailsDiv.querySelector('.footer')                    as HTMLDivElement;
-        const signatureCheckDiv         = footerDiv.      querySelector('#signatureCheck')            as HTMLDivElement;
+        const footerDiv                 = this.chargingPeriodDetailsDiv.querySelector('.footer')      as HTMLDivElement;
+        const signatureCheckDiv         = footerDiv.      querySelector('.signatureCheck')            as HTMLDivElement;
 
         clearElement(signatureCheckDiv);
 
@@ -8244,7 +8282,7 @@ export class ChargyApp {
         //#region Footer
 
         const footerDiv                 = this.measurementsDetailsDiv.querySelector('.footer')                    as HTMLDivElement;
-        const signatureCheckDiv         = footerDiv.                  querySelector('#signatureCheck')            as HTMLDivElement;
+        const signatureCheckDiv         = footerDiv.                  querySelector('.signatureCheck')            as HTMLDivElement;
 
         clearElement(signatureCheckDiv);
 
