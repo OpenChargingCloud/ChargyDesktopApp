@@ -1093,7 +1093,6 @@ export class ChargyApp {
         if (this.packageJson.devDependencies)
         {
             (this.openSourceLibsDiv.querySelector("#electronBuilder")        as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.devDependencies, "electron-builder");
-            (this.openSourceLibsDiv.querySelector("#electronLocalShortcut")  as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.devDependencies, "electron-localshortcut");
             (this.openSourceLibsDiv.querySelector("#SASS")                   as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.devDependencies, "sass");
             (this.openSourceLibsDiv.querySelector("#typeScript")             as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.devDependencies, "typescript");
             (this.openSourceLibsDiv.querySelector("#webpack")                as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.devDependencies, "webpack");
@@ -5806,11 +5805,11 @@ export class ChargyApp {
                         if (typeof(chargingSession.end) === "string")
                         {
 
-                            const endUTC   = chargyLib.parseUTC(chargingSession.end);
-                            const duration = this.moment.duration(endUTC.valueOf() - chargyLib.parseUTC(chargingSession.begin).valueOf());
+                            const endUTC     = chargyLib.parseUTC(chargingSession.end);
+                            const durationMs = endUTC.valueOf() - chargyLib.parseUTC(chargingSession.begin).valueOf();
 
                             dateText += " - " +
-                                        (Math.floor(duration.asDays()) > 0 ? endUTC.format("dddd") + " " : "") +
+                                        (Math.floor(durationMs / 86_400_000) > 0 ? endUTC.format("dddd") + " " : "") +
                                         endUTC.format('HH:mm:ss') +
                                         this.chargy.GetLocalizedMessage("timeSuffix");
 
@@ -7635,18 +7634,19 @@ export class ChargyApp {
                                 startTimestmapDiv.classList.add("startTimestamp");
                                 startTimestmapDiv.textContent  = chargyLib.parseUTC(chargingPeriod.startTimestamp).format('DD.MM.YYYY HH:mm:ss');
 
-                                const duration = this.moment.duration(
-                                                      chargyLib.parseUTC(chargingPeriod.endTimestamp  ??
-                                                      chargingPeriod.stopTimestamp ??
-                                                      chargingSession.chargingPeriods[i+1]?.startTimestamp ??
-                                                      "").valueOf()
-                                                       -
-                                                      chargyLib.parseUTC(chargingPeriod.startTimestamp).valueOf()
-                                                  );
+                                const periodMs = chargyLib.parseUTC(chargingPeriod.endTimestamp  ??
+                                                                    chargingPeriod.stopTimestamp ??
+                                                                    chargingSession.chargingPeriods[i+1]?.startTimestamp ??
+                                                                    "").valueOf() -
+                                                 chargyLib.parseUTC(chargingPeriod.startTimestamp).valueOf();
+                                const periodSeconds = Number.isFinite(periodMs) && periodMs > 0 ? Math.floor(periodMs / 1000) : 0;
+                                const periodHours   = Math.floor((periodSeconds % 86400) / 3600);
+                                const periodMinutes = Math.floor((periodSeconds % 3600) / 60);
+                                const periodSecs    = periodSeconds % 60;
 
                                 const durationDiv              = chargingPeriodRow.appendChild(document.createElement('div'));
                                 durationDiv.classList.add("duration");
-                                durationDiv.textContent        = duration.hours().toString() + "h " + duration.minutes().toString() + "m" + duration.seconds().toString() + "s";
+                                durationDiv.textContent        = `${periodHours}h ${periodMinutes}m ${periodSecs}s`;
 
                             }
 

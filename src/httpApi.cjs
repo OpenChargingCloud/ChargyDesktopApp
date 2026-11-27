@@ -777,11 +777,9 @@ function createChargyHttpRequestHandler({
             return;
         }
 
-        let authentication = null;
-
         if (typeof apiKeyAuthenticator === "function")
         {
-            authentication = apiKeyAuthenticator(request.headers["authorization"]);
+            const authentication = apiKeyAuthenticator(request.headers["authorization"]);
 
             if (authentication == null || authentication.ok !== true)
             {

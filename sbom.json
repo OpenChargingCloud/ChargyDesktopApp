@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
-  "serialNumber": "urn:uuid:bd949663-412d-4fa1-a2bb-3e24e3087817",
+  "serialNumber": "urn:uuid:538adce9-8ab5-4243-9824-1416ee72cb71",
   "metadata": {
-    "timestamp": "2026-11-03T01:40:53.629Z",
+    "timestamp": "2026-11-27T01:48:54.322Z",
     "tools": {
       "components": [
         {
@@ -59,7 +59,7 @@
           "type": "library",
           "name": "cyclonedx-library",
           "group": "@cyclonedx",
-          "version": "10.3.0",
+          "version": "10.5.1",
           "author": "Jan Kowalleck",
           "description": "Core functionality of CycloneDX for JavaScript (Node.js or WebBrowser).",
           "licenses": [
@@ -829,8 +829,8 @@
     {
       "type": "library",
       "name": "electron-builder",
-      "version": "26.18.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|electron-builder@26.18.0",
+      "version": "26.18.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|electron-builder@26.18.1",
       "licenses": [
         {
           "license": {
@@ -839,15 +839,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/electron-builder@26.18.0",
+      "purl": "pkg:npm/electron-builder@26.18.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/electron-builder/-/electron-builder-26.18.0.tgz",
+          "url": "https://registry.npmjs.org/electron-builder/-/electron-builder-26.18.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "012808b909ceab846e0fc8cc852f612342d2dc43114f523f33947abadaa27c1fc11cdf3421c0a305db7e0c40fe36634fbe606012dae51315d98ad35d03b9173a"
+              "content": "b80dd3a3d5ff0f8a33c0ff24fe8fcc09f2a2ff1113c8f5741648536aa760213ebbf6e7b1b10f10144f8f845f31e8f63c5b58c826bc3dff269d4ee3964e99807b"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -861,44 +861,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/electron-builder"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "electron-localshortcut",
-      "version": "3.2.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|electron-localshortcut@3.2.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/electron-localshortcut@3.2.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/electron-localshortcut/-/electron-localshortcut-3.2.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "0d6be12afdfa1ac7572a76851611222bc919640fb6e3fc852e0b53c0924773b0058038cd44804967f8eaeb663f756bfd138ca9630ad558dd9b56b098c35bafed"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/electron-localshortcut"
         }
       ]
     },
@@ -1056,8 +1018,8 @@
     {
       "type": "library",
       "name": "eslint",
-      "version": "10.14.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|eslint@10.14.0",
+      "version": "10.15.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|eslint@10.15.0",
       "licenses": [
         {
           "license": {
@@ -1066,15 +1028,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/eslint@10.14.0",
+      "purl": "pkg:npm/eslint@10.15.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/eslint/-/eslint-10.14.0.tgz",
+          "url": "https://registry.npmjs.org/eslint/-/eslint-10.15.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "4f4a4db3191bf482a6b508e1a4adddee758ea45bfe607b8c6d326749532841b945d289ef5df12baeda785758c7b6c40f6a7edd29a1950f4ab55825e7ccc177d4"
+              "content": "fb95a0e29fb37b7b06d5612b62050eff71f521021f141ca6554034168fd74de04e2d2e9440851e929489f2c751927eceef08e1f386f9e70feba2a6af1f669272"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -1095,7 +1057,7 @@
           "type": "library",
           "name": "ajv",
           "version": "6.15.0",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|eslint@10.14.0|ajv@6.15.0",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|eslint@10.15.0|ajv@6.15.0",
           "licenses": [
             {
               "license": {
@@ -1131,9 +1093,47 @@
         },
         {
           "type": "library",
+          "name": "minimatch",
+          "version": "11.0.9",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|eslint@10.15.0|minimatch@11.0.9",
+          "licenses": [
+            {
+              "license": {
+                "id": "BlueOak-1.0.0",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/minimatch@11.0.9",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "2821647f28ea7ab3654acb6396120635720a64603fe8ee15e1196167e0ecafadb548f3f0d26ce5ca913d0fd64ea0f89579f1c80fe8fbfd7b8c325a9f0ff17ad1"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/eslint/node_modules/minimatch"
+            }
+          ]
+        },
+        {
+          "type": "library",
           "name": "json-schema-traverse",
           "version": "0.4.1",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|eslint@10.14.0|json-schema-traverse@0.4.1",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|eslint@10.15.0|json-schema-traverse@0.4.1",
           "licenses": [
             {
               "license": {
@@ -1467,40 +1467,6 @@
     },
     {
       "type": "library",
-      "name": "path-browserify",
-      "version": "1.0.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|path-browserify@1.0.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/path-browserify@1.0.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/path-browserify/-/path-browserify-1.0.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "6fbba8d9409439865c9c5ff7203d25ba53898bf6da7f16b5c4f7bb64fb1a9a6052a634964248cdc65b7adf96064b632247d1a3bee5c2b73d9e9abde36eccfdf2"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/path-browserify"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "safe-stable-stringify",
       "version": "3.0.0",
       "bom-ref": "chargytransparenzsoftware@1.4.7|safe-stable-stringify@3.0.0",
@@ -1649,74 +1615,6 @@
     },
     {
       "type": "library",
-      "name": "stream-browserify",
-      "version": "3.0.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|stream-browserify@3.0.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/stream-browserify@3.0.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/stream-browserify/-/stream-browserify-3.0.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "1fbdd1007b1505aa5b8a6d2d536270c0e897523f9f8a47e26a86002871775497c0d297b6042ce48401c194b1ba444cc4fb658d65cc4e5e32bb964b28fbd7ae2c"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/stream-browserify"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "stream-http",
-      "version": "3.2.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|stream-http@3.2.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/stream-http@3.2.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/stream-http/-/stream-http-3.2.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "3aad5b2ea8ac4f22b74d2097a4f6d3e2c75e60d766c9926fd4bc69126dafbb56612bcf64484e585f065cddc5a4d0c6a019a2ab88187d98215b546b4efaf636f4"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/stream-http"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "ts-loader",
       "version": "9.6.2",
       "bom-ref": "chargytransparenzsoftware@1.4.7|ts-loader@9.6.2",
@@ -1796,8 +1694,8 @@
     {
       "type": "library",
       "name": "typescript-eslint",
-      "version": "8.72.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|typescript-eslint@8.72.1",
+      "version": "8.74.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|typescript-eslint@8.74.0",
       "licenses": [
         {
           "license": {
@@ -1806,15 +1704,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/typescript-eslint@8.72.1",
+      "purl": "pkg:npm/typescript-eslint@8.74.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/typescript-eslint/-/typescript-eslint-8.72.1.tgz",
+          "url": "https://registry.npmjs.org/typescript-eslint/-/typescript-eslint-8.74.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "dcb8bd15f3e6429e399f112d143d590ab6052377182b9929c8db669b51fb94c6a09bcbbdb32e8f4e3cb7cadc1066ceca36e90ec8a147019eb3e868d815e69e5f"
+              "content": "3ac59096c79db756696577d964c34ade6e12a1038d145732e21fee4739ec09e45f56e122737821e0a194b36a49279a34263d09afb91e50740637536cf5a0f0ed"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -1871,110 +1769,6 @@
     },
     {
       "type": "library",
-      "name": "url",
-      "version": "0.11.4",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|url@0.11.4",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/url@0.11.4",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/url/-/url-0.11.4.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "a02c1d542ee64ee5a23f28cb533fc23b3e532e4eb0829d110ac37ec076761249de69cf70f2eb95d278dc6db89ed8c13e56cf9de9dbb0998b91dc78105ecd5f3a"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/url"
-        }
-      ],
-      "components": [
-        {
-          "type": "library",
-          "name": "punycode",
-          "version": "1.4.1",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|url@0.11.4|punycode@1.4.1",
-          "licenses": [
-            {
-              "license": {
-                "id": "MIT",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/punycode@1.4.1",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/punycode/-/punycode-1.4.1.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "8e660d1255bbcaf3bb4d5df70a34a6bd2884db2728ddb576733bbf3b30ca74c35565059fc426e55112e17fee3bb32411067b637cb75dfc7d1e82bcc81bea1a15"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/url/node_modules/punycode"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "uuid",
-      "version": "14.0.3",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|uuid@14.0.3",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/uuid@14.0.3",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/uuid/-/uuid-14.0.3.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "49ce6ed555659fddf2d579f3e11f82ba739973b47d2d47139a18fb45cec48371d571feeb567d853a86bcd767ded16f29de30fbc5ea064986dfa821861f607ac7"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/uuid"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "vitest",
       "version": "5.1.0",
       "bom-ref": "chargytransparenzsoftware@1.4.7|vitest@5.1.0",
@@ -2008,40 +1802,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/vitest"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "vm-browserify",
-      "version": "1.1.2",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|vm-browserify@1.1.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/vm-browserify@1.1.2",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/vm-browserify/-/vm-browserify-1.1.2.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "da16a6f173d64ce35a8ce474a2138a3875e49b7fa0681986baddd246ebbbe712ddfd145a63abea821f0d058624efe456deee40b733d0646f05d742c7925d2501"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/vm-browserify"
         }
       ]
     },
@@ -2203,8 +1963,8 @@
       "type": "library",
       "name": "cyclonedx-library",
       "group": "@cyclonedx",
-      "version": "10.3.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@cyclonedx/cyclonedx-library@10.3.0",
+      "version": "10.5.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@cyclonedx/cyclonedx-library@10.5.1",
       "licenses": [
         {
           "license": {
@@ -2213,15 +1973,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40cyclonedx/cyclonedx-library@10.3.0",
+      "purl": "pkg:npm/%40cyclonedx/cyclonedx-library@10.5.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@cyclonedx/cyclonedx-library/-/cyclonedx-library-10.3.0.tgz",
+          "url": "https://registry.npmjs.org/@cyclonedx/cyclonedx-library/-/cyclonedx-library-10.5.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "4484f6f2ca755343c21da69e177c8d47093a26283f5c9f14b1801538c61a1d0fb45553afb23729d0f4d64052d4a89145f1732e77e29daba1bec2d0c087e40914"
+              "content": "a88f523f7b343a611a45d35b75cbf02773ce297b4a5fc10925d994aa18a5d93ad4340df1376d1873cb0cef72dc9f34477e215c255118d163a67cd8fd664b5eb0"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -4211,8 +3971,8 @@
     {
       "type": "library",
       "name": "app-builder-lib",
-      "version": "26.18.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0",
+      "version": "26.18.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1",
       "licenses": [
         {
           "license": {
@@ -4221,15 +3981,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/app-builder-lib@26.18.0",
+      "purl": "pkg:npm/app-builder-lib@26.18.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/app-builder-lib/-/app-builder-lib-26.18.0.tgz",
+          "url": "https://registry.npmjs.org/app-builder-lib/-/app-builder-lib-26.18.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "971f8a92e09264771b1027f8477200702f55385934f9c314c258ceeb7b39cbccaa4b52f0d2c4469a33da5ac3f03f7cefde885961b32152f8d77a24175d98495c"
+              "content": "1f11dc490a32f119a21424b180acade4baf0c7c1c2511879f37e1345a1c48e40e4552db056ddd19e4403906d3369065f873dddf1642d17cceff75e314a6d19a4"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -4251,7 +4011,7 @@
           "name": "get",
           "group": "@electron",
           "version": "3.1.0",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|@electron/get@3.1.0",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|@electron/get@3.1.0",
           "licenses": [
             {
               "license": {
@@ -4289,7 +4049,7 @@
               "type": "library",
               "name": "fs-extra",
               "version": "8.1.0",
-              "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|@electron/get@3.1.0|fs-extra@8.1.0",
+              "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|@electron/get@3.1.0|fs-extra@8.1.0",
               "licenses": [
                 {
                   "license": {
@@ -4327,7 +4087,7 @@
               "type": "library",
               "name": "semver",
               "version": "6.3.2",
-              "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|@electron/get@3.1.0|semver@6.3.2",
+              "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|@electron/get@3.1.0|semver@6.3.2",
               "licenses": [
                 {
                   "license": {
@@ -4368,7 +4128,7 @@
           "name": "hashes",
           "group": "@noble",
           "version": "1.8.0",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|@noble/hashes@1.8.0",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|@noble/hashes@1.8.0",
           "licenses": [
             {
               "license": {
@@ -4406,7 +4166,7 @@
           "type": "library",
           "name": "ci-info",
           "version": "4.3.1",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|ci-info@4.3.1",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|ci-info@4.3.1",
           "licenses": [
             {
               "license": {
@@ -4444,7 +4204,7 @@
           "type": "library",
           "name": "semver",
           "version": "7.7.4",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|semver@7.7.4",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|semver@7.7.4",
           "licenses": [
             {
               "license": {
@@ -4482,7 +4242,7 @@
           "type": "library",
           "name": "env-paths",
           "version": "2.2.1",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|env-paths@2.2.1",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|env-paths@2.2.1",
           "licenses": [
             {
               "license": {
@@ -4520,7 +4280,7 @@
           "type": "library",
           "name": "jsonfile",
           "version": "4.0.0",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|jsonfile@4.0.0",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|jsonfile@4.0.0",
           "licenses": [
             {
               "license": {
@@ -4558,7 +4318,7 @@
           "type": "library",
           "name": "universalify",
           "version": "0.1.2",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|universalify@0.1.2",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|universalify@0.1.2",
           "licenses": [
             {
               "license": {
@@ -4597,8 +4357,8 @@
     {
       "type": "library",
       "name": "builder-util-runtime",
-      "version": "9.7.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|builder-util-runtime@9.7.0",
+      "version": "9.7.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|builder-util-runtime@9.7.1",
       "licenses": [
         {
           "license": {
@@ -4607,15 +4367,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/builder-util-runtime@9.7.0",
+      "purl": "pkg:npm/builder-util-runtime@9.7.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/builder-util-runtime/-/builder-util-runtime-9.7.0.tgz",
+          "url": "https://registry.npmjs.org/builder-util-runtime/-/builder-util-runtime-9.7.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "83f911e76d208801589125d3cdc985de4a90abbc22f05e8de92cde0e066ba9304df951dd9a058ec93743d720fb0004c321dff25cbbee3f7e02c56e3afc1c0277"
+              "content": "2cb027d0376acf4608cb2b02cac064835f2a11d0333004a20034999791bc829c6caaed5126b74502aa005bdb2ec20d061ca32aaf2708485483ffd46a4a6e5dea"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -4635,8 +4395,8 @@
     {
       "type": "library",
       "name": "builder-util",
-      "version": "26.16.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|builder-util@26.16.0",
+      "version": "26.18.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|builder-util@26.18.1",
       "licenses": [
         {
           "license": {
@@ -4645,15 +4405,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/builder-util@26.16.0",
+      "purl": "pkg:npm/builder-util@26.18.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/builder-util/-/builder-util-26.16.0.tgz",
+          "url": "https://registry.npmjs.org/builder-util/-/builder-util-26.18.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "44bc89841ed28b7624cca47db9b42c956b975b7561b370867b58be49e8b1059d2a4ddd669375c19acb2f636d93941e824b96e5ca4a3c1aed49ce9624f1491802"
+              "content": "b7ed579f38fc8d0d859c95ad40e2950aecefdd01a3bcd844e9eafbe7ba2694a172b107b176b09523d78cfeebb8fb7f4888c0ad33697fdf43b562baaa6ede0743"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -4749,8 +4509,8 @@
     {
       "type": "library",
       "name": "dmg-builder",
-      "version": "26.18.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|dmg-builder@26.18.0",
+      "version": "26.18.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|dmg-builder@26.18.1",
       "licenses": [
         {
           "license": {
@@ -4759,15 +4519,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/dmg-builder@26.18.0",
+      "purl": "pkg:npm/dmg-builder@26.18.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/dmg-builder/-/dmg-builder-26.18.0.tgz",
+          "url": "https://registry.npmjs.org/dmg-builder/-/dmg-builder-26.18.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "a330860b9e308b60b54644b6bfaf72f65431be84350a887e893f029968b263ccb566e38a56fb8db289f61ddf8710eb3df8464d36c3816f32a0419e1236a59dd3"
+              "content": "8a10400215d44223be7c84068ab6122ee29f8066bcd7322b2338124a46e6d5f3dc134717aa7c4d2ed510831607a5ecf158e69e5f19a1f40b8f7a638d66e30a6e"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -4933,154 +4693,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/yargs"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "debug",
-      "version": "4.4.3",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|debug@4.4.3",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/debug@4.4.3",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "446c305a7c10be455f6af295b76d8518bc3ec5849dcc04709b4aeee83853540dee994e6165cdbc57790ee2cb6062bcab4e52e9baf808f468a28e5b408cd6dca8"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/debug"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "electron-is-accelerator",
-      "version": "0.1.2",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|electron-is-accelerator@0.1.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/electron-is-accelerator@0.1.2",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/electron-is-accelerator/-/electron-is-accelerator-0.1.2.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "7cb1920235d9b5d9f5b1bb59c71e76fa4ade7e6b4db95c2724257680d895b7bdf9fc04546e8325f239cd0bd7d912a41d940bf666b1137e6054b2841c8b97af24"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/electron-is-accelerator"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "keyboardevent-from-electron-accelerator",
-      "version": "2.0.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|keyboardevent-from-electron-accelerator@2.0.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/keyboardevent-from-electron-accelerator@2.0.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/keyboardevent-from-electron-accelerator/-/keyboardevent-from-electron-accelerator-2.0.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "890726340d0ce044cc362d241bfab487fe37c1993bacc78a62b5cfeeca8a2096c791353c2a8a30833bfe89e47fbd625b3b0c71e670c2dd49ee759d1a2d2bb854"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/keyboardevent-from-electron-accelerator"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "keyboardevents-areequal",
-      "version": "0.2.2",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|keyboardevents-areequal@0.2.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/keyboardevents-areequal@0.2.2",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/keyboardevents-areequal/-/keyboardevents-areequal-0.2.2.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "36ff8aaf7dd3d26123c51e74d2af88e885a2b0e43494ad4618e9dc57491613a9f82859a972eed1517e7fd81d0452d5f9d426f41e367d549b12637bb87016b493"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/keyboardevents-areequal"
         }
       ]
     },
@@ -5420,8 +5032,8 @@
       "type": "library",
       "name": "config-array",
       "group": "@eslint",
-      "version": "0.23.5",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@eslint/config-array@0.23.5",
+      "version": "0.23.6",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@eslint/config-array@0.23.6",
       "licenses": [
         {
           "license": {
@@ -5430,15 +5042,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40eslint/config-array@0.23.5",
+      "purl": "pkg:npm/%40eslint/config-array@0.23.6",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.5.tgz",
+          "url": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.6.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "63790a2ef0b576f4ce4fea0696a350d572ea2ba0f51d4d985cf739d8d98094965b30c583cc66173223d127c4d80f7f66b83fce4e395998d27889beddbd2acc04"
+              "content": "5ab4c7ee78a823d40f6383591a7b32c2679cb3025d81eab804233beaaa24f558234cedbd66053352f72e24b54f61540ce2e0db68f054d0cdf747d0c8c48f17df"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -5452,6 +5064,46 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@eslint/config-array"
+        }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "name": "minimatch",
+          "version": "11.0.9",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|@eslint/config-array@0.23.6|minimatch@11.0.9",
+          "licenses": [
+            {
+              "license": {
+                "id": "BlueOak-1.0.0",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/minimatch@11.0.9",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "2821647f28ea7ab3654acb6396120635720a64603fe8ee15e1196167e0ecafadb548f3f0d26ce5ca913d0fd64ea0f89579f1c80fe8fbfd7b8c325a9f0ff17ad1"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/@eslint/config-array/node_modules/minimatch"
+            }
+          ]
         }
       ]
     },
@@ -5841,6 +5493,40 @@
               "value": "node_modules/cross-spawn/node_modules/isexe"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "debug",
+      "version": "4.4.3",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|debug@4.4.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/debug@4.4.3",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "446c305a7c10be455f6af295b76d8518bc3ec5849dcc04709b4aeee83853540dee994e6165cdbc57790ee2cb6062bcab4e52e9baf808f468a28e5b408cd6dca8"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/debug"
         }
       ]
     },
@@ -6411,44 +6097,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/json-stable-stringify-without-jsonify"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "minimatch",
-      "version": "10.2.6",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|minimatch@10.2.6",
-      "licenses": [
-        {
-          "license": {
-            "id": "BlueOak-1.0.0",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/minimatch@10.2.6",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "be92d012cf952c2af59d4d015d2d3b99a628170943007d209e042ebadb71230bad0c510c1ead9b957fbcbe98310dd2b72753f08c22627a9efb3a2b536782e5d4"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/minimatch"
         }
       ]
     },
@@ -7108,108 +6756,6 @@
     },
     {
       "type": "library",
-      "name": "readable-stream",
-      "version": "3.6.2",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|readable-stream@3.6.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/readable-stream@3.6.2",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "f6efec9e20ab6370f959db04447cc71381b66025eaa06e454c7522082e1221bafa5dc2d9058d39c9af442a361e93d3b9c4e0308c6abed497460404bb43d49ca0"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/readable-stream"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "builtin-status-codes",
-      "version": "3.0.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|builtin-status-codes@3.0.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/builtin-status-codes@3.0.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/builtin-status-codes/-/builtin-status-codes-3.0.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "1e9185c35f038055a59dc0df8d36b6adc4385bcf0ed660bc7bcc99d80bd06392836a4b524f0a3e2917fa9c72ba1512391724726ffe53ebe4d2c5f3fb4321ac99"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/builtin-status-codes"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "xtend",
-      "version": "4.0.2",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|xtend@4.0.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/xtend@4.0.2",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/xtend/-/xtend-4.0.2.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "2ca614d620172575200179fd5118e2bbe3168725171ecbdfa7b99cb989bd75250a2b4fc28edad4c050310fcdbf98259bb4bb068c521a774c08b28778ceb4c011"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/xtend"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "picomatch",
       "version": "4.0.7",
       "bom-ref": "chargytransparenzsoftware@1.4.7|picomatch@4.0.7",
@@ -7250,8 +6796,8 @@
       "type": "library",
       "name": "eslint-plugin",
       "group": "@typescript-eslint",
-      "version": "8.72.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/eslint-plugin@8.72.1",
+      "version": "8.74.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/eslint-plugin@8.74.0",
       "licenses": [
         {
           "license": {
@@ -7260,15 +6806,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/eslint-plugin@8.72.1",
+      "purl": "pkg:npm/%40typescript-eslint/eslint-plugin@8.74.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.72.1.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.74.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "e42a244d65e999bca57c569bb1bbc70b4080c375cb6869e86be9c5257e45479f7687f2e866c10d504ea9feb839c6f90aac5117cfaa589a0236f4081773637705"
+              "content": "cf7297935f959be77cd9946994ea02f3d868e117f575ae63bbab31f3fffdd869cde77d94eb60c63e31025e4915aad63322fd33a099693b7f525f667db64e8b57"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -7288,8 +6834,8 @@
         {
           "type": "library",
           "name": "ignore",
-          "version": "7.0.14",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/eslint-plugin@8.72.1|ignore@7.0.14",
+          "version": "7.0.17",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/eslint-plugin@8.74.0|ignore@7.0.17",
           "licenses": [
             {
               "license": {
@@ -7298,15 +6844,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/ignore@7.0.14",
+          "purl": "pkg:npm/ignore@7.0.17",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/ignore/-/ignore-7.0.14.tgz",
+              "url": "https://registry.npmjs.org/ignore/-/ignore-7.0.17.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "c0206267beeed6db9675ee86fe77ceb4b6824d87050d4e720b3011ccad74cbeacb8736282fb6bbc847a6728a5c736333a30ee064e2239d5db29b535899d88939"
+                  "content": "d1cdf37014655a670a85c21059c9339189dc251bf91c707c3b7db03bf15c58bf030d758326088417a497f5385b4efe61fde67ec492be56f0e38d0f9c409869dd"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -7329,8 +6875,8 @@
       "type": "library",
       "name": "parser",
       "group": "@typescript-eslint",
-      "version": "8.72.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/parser@8.72.1",
+      "version": "8.74.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/parser@8.74.0",
       "licenses": [
         {
           "license": {
@@ -7339,15 +6885,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/parser@8.72.1",
+      "purl": "pkg:npm/%40typescript-eslint/parser@8.74.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.72.1.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.74.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "646c193f83827f20340104e9100316cfeaed5f4d434614165b9841d2e70a0c4217e54ee37663d268cc7de2b41f68f010cc8633d818a63a028e26d8dfa51150f6"
+              "content": "79cafc01876283b6af564c5a1dd42fc479c827f98eca588ee06bffb9617cabaf6f05ec3fcf7b1ec6a0701d4657e55aa5f8db34c38b07ea004b9080866cebc990"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -7368,8 +6914,8 @@
       "type": "library",
       "name": "typescript-estree",
       "group": "@typescript-eslint",
-      "version": "8.72.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.72.1",
+      "version": "8.74.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.74.0",
       "licenses": [
         {
           "license": {
@@ -7378,15 +6924,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/typescript-estree@8.72.1",
+      "purl": "pkg:npm/%40typescript-eslint/typescript-estree@8.74.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-8.72.1.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-8.74.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "0c0954a1457dde122faed2102f009b999418559c0e32188726b39551421689c1596886234d1aa563723f3597af7e42e64aa90d1d1bb6a980dcabd96b9f5ea839"
+              "content": "c0bdf8f24ea5f760cd1be90f3f9ad5a4ac0d068cfb6b7c51672dd33ca735bb2990b6d77bbbb81c32fdde10d99cba1e028c2e263b71533340d8b2d1573320cbbb"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -7401,14 +6947,54 @@
           "name": "cdx:npm:package:path",
           "value": "node_modules/@typescript-eslint/typescript-estree"
         }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "name": "minimatch",
+          "version": "11.0.9",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.74.0|minimatch@11.0.9",
+          "licenses": [
+            {
+              "license": {
+                "id": "BlueOak-1.0.0",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/minimatch@11.0.9",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "2821647f28ea7ab3654acb6396120635720a64603fe8ee15e1196167e0ecafadb548f3f0d26ce5ca913d0fd64ea0f89579f1c80fe8fbfd7b8c325a9f0ff17ad1"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
+            }
+          ]
+        }
       ]
     },
     {
       "type": "library",
       "name": "utils",
       "group": "@typescript-eslint",
-      "version": "8.72.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/utils@8.72.1",
+      "version": "8.74.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/utils@8.74.0",
       "licenses": [
         {
           "license": {
@@ -7417,15 +7003,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/utils@8.72.1",
+      "purl": "pkg:npm/%40typescript-eslint/utils@8.74.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/utils/-/utils-8.72.1.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/utils/-/utils-8.74.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "e6fe658b2a6eac90451c204daa1fd18ecca6003f9559c134763b8663f054aa9e5f0b7427fa5b960c492c8ee4ed5a33e7ea2e7342552d9190911bf0981b4c8290"
+              "content": "2295973f15d7a26cf1c9372f8e16497b181dbed4d1d53a282c03e9bb1cda1aa43c047965d657f862ca7f05313f9745394c9fb1d63ec1e1b10cf292d1aef63e5c"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -7439,40 +7025,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@typescript-eslint/utils"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "qs",
-      "version": "6.17.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|qs@6.17.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/qs@6.17.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/qs/-/qs-6.17.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "8dddc23a468a5601945be647c841c21bd6c7ed1a1a6a25ae320cec2018d43158cb01a5865a9a14015c258d5bc11f146eff6a841e769d2c666b92eb585013d024"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/qs"
         }
       ]
     },
@@ -9967,6 +9519,44 @@
         },
         {
           "type": "library",
+          "name": "glob",
+          "version": "7.2.3",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|glob@7.2.3",
+          "licenses": [
+            {
+              "license": {
+                "id": "ISC",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/glob@7.2.3",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/glob/-/glob-7.2.3.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "9c5474ccba54d9809a471c28089bcbe94bc21f6245c85548bf04cbb087f6d40b8794cb240358614dd93e2e5609b4e958b7dbfa76fb330f604646a04bfa240af5"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/@electron/asar/node_modules/glob"
+            }
+          ]
+        },
+        {
+          "type": "library",
           "name": "minimatch",
           "version": "3.1.5",
           "bom-ref": "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|minimatch@3.1.5",
@@ -10006,8 +9596,8 @@
         {
           "type": "library",
           "name": "brace-expansion",
-          "version": "1.1.21",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|brace-expansion@1.1.21",
+          "version": "1.1.22",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|brace-expansion@1.1.22",
           "licenses": [
             {
               "license": {
@@ -10016,15 +9606,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/brace-expansion@1.1.21",
+          "purl": "pkg:npm/brace-expansion@1.1.22",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
+              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "f73780f8a2d934dce0945d933ca450103cb1e986f2edd68092ecbc3223f3a573ec6035a2fc344cf239b0503c689108d8a81a6fe4380f8b00f88786594b2d548f"
+                  "content": "08a2c34ee4ac374fabd5384cd16933cc123b7673c8eb11067dafc99d56082bd24d040d4dd4dc8fc17547a2bfff34a0ffcb7b03c69efae2c65d2e114aee91fc5d"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -10475,8 +10065,8 @@
         {
           "type": "library",
           "name": "brace-expansion",
-          "version": "2.1.7",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|brace-expansion@2.1.7",
+          "version": "2.1.8",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|brace-expansion@2.1.8",
           "licenses": [
             {
               "license": {
@@ -10485,15 +10075,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/brace-expansion@2.1.7",
+          "purl": "pkg:npm/brace-expansion@2.1.8",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.7.tgz",
+              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.8.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "b996dec3536a7663c34cc27c6a1d72f9bfbd40426b7e45c593745c4d0c375f48d6ff1454bc52ac83509f41d49819d4db5d9584c6d53727771cc6d9dfc35162d2"
+                  "content": "067943cc3610a29953b194af3e2f3a08dce66dc6f4ed7f2e7d1f1f935ce2bda8842655c9922ab5310c830959a559cb166e3e9a597a879ebc307af6eb9bf49a8a"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -10938,8 +10528,8 @@
     {
       "type": "library",
       "name": "electron-builder-squirrel-windows",
-      "version": "26.18.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|electron-builder-squirrel-windows@26.18.0",
+      "version": "26.18.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|electron-builder-squirrel-windows@26.18.1",
       "licenses": [
         {
           "license": {
@@ -10948,15 +10538,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/electron-builder-squirrel-windows@26.18.0",
+      "purl": "pkg:npm/electron-builder-squirrel-windows@26.18.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/electron-builder-squirrel-windows/-/electron-builder-squirrel-windows-26.18.0.tgz",
+          "url": "https://registry.npmjs.org/electron-builder-squirrel-windows/-/electron-builder-squirrel-windows-26.18.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "6b67a58138a96e85cd22cc6a4b51ce987306a783dddcb26021939d2054ceb240526b0bf12b265661643577b28a0380ad20d49c85809810ace1c51aa22997aff5"
+              "content": "1199820683b59c96edcd33d33dc6d012aa352068aeda21880ffa9e153419b09d444cf3dd5c7652c6fbbd89ed3e5e18e34166cae09c7363252d441feac3e95255"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -10976,8 +10566,8 @@
     {
       "type": "library",
       "name": "electron-publish",
-      "version": "26.18.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|electron-publish@26.18.0",
+      "version": "26.18.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|electron-publish@26.18.1",
       "licenses": [
         {
           "license": {
@@ -10986,15 +10576,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/electron-publish@26.18.0",
+      "purl": "pkg:npm/electron-publish@26.18.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/electron-publish/-/electron-publish-26.18.0.tgz",
+          "url": "https://registry.npmjs.org/electron-publish/-/electron-publish-26.18.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "31a827a9a65200b4968dc74abb91c4561614643ff60432f7abb5f3aea5b0b9bea07ff51f0f722d3209ad8550eff70e72f44d201f50b7256a8a697c1fe9fe113a"
+              "content": "565024331f6480f3ff4c69f9ab9b200926302ad3145c11a15d3d97c058b7a7794c2590e0088584ae291605a23ab4983c3db31e5d9eaf2b5791dbe0f3719b1be7"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -11084,6 +10674,44 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/isbinaryfile"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "minimatch",
+      "version": "10.2.6",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|minimatch@10.2.6",
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/minimatch@10.2.6",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "be92d012cf952c2af59d4d015d2d3b99a628170943007d209e042ebadb71230bad0c510c1ead9b957fbcbe98310dd2b72753f08c22627a9efb3a2b536782e5d4"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/minimatch"
         }
       ]
     },
@@ -11746,23 +11374,23 @@
     {
       "type": "library",
       "name": "sanitize-filename",
-      "version": "1.6.4",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|sanitize-filename@1.6.4",
+      "version": "1.6.5",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|sanitize-filename@1.6.5",
       "licenses": [
         {
           "expression": "WTFPL OR ISC",
           "acknowledgement": "declared"
         }
       ],
-      "purl": "pkg:npm/sanitize-filename@1.6.4",
+      "purl": "pkg:npm/sanitize-filename@1.6.5",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/sanitize-filename/-/sanitize-filename-1.6.4.tgz",
+          "url": "https://registry.npmjs.org/sanitize-filename/-/sanitize-filename-1.6.5.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "f59c88d3c3ecbdd425dabfdb0481ae6e955d477451f6c63a44389614fade036d42fc41654219a0a36d1466536364c31936e6eeb0b840428ce403439de49db512"
+              "content": "f9d540a6de3afe80055913f42814a760d2d1c35a5e63ba3f6f5dad9a99653cd1698dfc243ee66eb75f8388a683f73631e6bd921f073e5cc2d205a0e2c94270de"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -12275,40 +11903,6 @@
     },
     {
       "type": "library",
-      "name": "ms",
-      "version": "2.1.3",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|ms@2.1.3",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/ms@2.1.3",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "e85973b9b4cb646dc9d9afcd542025784863ceae68c601f268253dc985ef70bb2fa1568726afece715c8ebf5d73fab73ed1f7100eb479d23bfb57b45dd645394"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/ms"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "env-paths",
       "version": "3.0.0",
       "bom-ref": "chargytransparenzsoftware@1.4.7|env-paths@3.0.0",
@@ -12731,6 +12325,40 @@
     },
     {
       "type": "library",
+      "name": "ms",
+      "version": "2.1.3",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|ms@2.1.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/ms@2.1.3",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "e85973b9b4cb646dc9d9afcd542025784863ceae68c601f268253dc985ef70bb2fa1568726afece715c8ebf5d73fab73ed1f7100eb479d23bfb57b45dd645394"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/ms"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "esrecurse",
       "group": "@types",
       "version": "4.3.1",
@@ -13074,9 +12702,48 @@
     },
     {
       "type": "library",
+      "name": "nonrecursive-glob-match",
+      "group": "@isaacs",
+      "version": "1.1.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@isaacs/nonrecursive-glob-match@1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "18f9bf0dbbe4e512e68519f15c86bb9d3a4ad31b65e04d308f432c96cb8d889d45211394fb6fbd960502fdd805ec4cb84025a17c4b20c6294c44c09d1cf7c37f"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@isaacs/nonrecursive-glob-match"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "brace-expansion",
-      "version": "5.0.12",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|brace-expansion@5.0.12",
+      "version": "5.1.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|brace-expansion@5.1.0",
       "licenses": [
         {
           "license": {
@@ -13085,15 +12752,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/brace-expansion@5.0.12",
+      "purl": "pkg:npm/brace-expansion@5.1.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.12.tgz",
+          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "628bd0debce168b308ac38cd0cc90d4b4d6d79af77aa11211b9c72f1febe47497e770dca8bee6c0a822823de368ae2d94c75a881692d830543854d3d88d12299"
+              "content": "69ad750efe3dd462a762ac5aba5dda449d2ccdec3bc8c24c7d93e7a83e383631ab657a23eb6978d4e1030e97690b8784d8ff3cbc115f2ee4b2461a46f75354be"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -14088,78 +13755,10 @@
     },
     {
       "type": "library",
-      "name": "string_decoder",
-      "version": "1.3.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|string_decoder@1.3.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/string_decoder@1.3.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.3.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "864457f14d568c915df0bb03276c90ff0596c5aa2912c0015355df90cf00fa3d3ef392401a9a6dd7a72bd56860e8a21b6f8a2453a32a97a04e8febaea7fc0a78"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/string_decoder"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "util-deprecate",
-      "version": "1.0.2",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|util-deprecate@1.0.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/util-deprecate@1.0.2",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "10f0f9ab5b97c85c49a42acb9c27359c79eade039ae83641a1c008888d93692080ed5089d5424331a802cc891736c5187c3d5d68afff2d3110f318886eb1ed73"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/util-deprecate"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "scope-manager",
       "group": "@typescript-eslint",
-      "version": "8.72.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/scope-manager@8.72.1",
+      "version": "8.74.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/scope-manager@8.74.0",
       "licenses": [
         {
           "license": {
@@ -14168,15 +13767,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/scope-manager@8.72.1",
+      "purl": "pkg:npm/%40typescript-eslint/scope-manager@8.74.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.72.1.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.74.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "942fede9e30265940000a6446062fa443552b857a1a5d98c4fa87e9c922321aea8ca537f3f00e00d5b4421b07b3bdc457d962d64060ba0b94335628986d17eb9"
+              "content": "92939da6ee02a56379537f28c777fbdbb0f059106d500561c9426da930587b981fdb0628c5a73b3e028fd78b71af137b20256d72394b7738ea7d18294a70cabd"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -14197,8 +13796,8 @@
       "type": "library",
       "name": "type-utils",
       "group": "@typescript-eslint",
-      "version": "8.72.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/type-utils@8.72.1",
+      "version": "8.74.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/type-utils@8.74.0",
       "licenses": [
         {
           "license": {
@@ -14207,15 +13806,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/type-utils@8.72.1",
+      "purl": "pkg:npm/%40typescript-eslint/type-utils@8.74.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/type-utils/-/type-utils-8.72.1.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/type-utils/-/type-utils-8.74.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "898db0966cab5c99b1e32c5418fdda602145ddc03fe9285d74e2a62d4d9dc7b2e713291b00cf164e19716447ddd4d75da9c785e9e2666546b2c71f6828860d96"
+              "content": "095dd8de56bc97717d00d7f171fa604928908094dee0878b128655e0efe0716f3a520a7c5fa48a890d2f9be41e81769121b6c33289196521770350a0894fe43f"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -14236,8 +13835,8 @@
       "type": "library",
       "name": "visitor-keys",
       "group": "@typescript-eslint",
-      "version": "8.72.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/visitor-keys@8.72.1",
+      "version": "8.74.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/visitor-keys@8.74.0",
       "licenses": [
         {
           "license": {
@@ -14246,15 +13845,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/visitor-keys@8.72.1",
+      "purl": "pkg:npm/%40typescript-eslint/visitor-keys@8.74.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.72.1.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.74.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "481f31aa2a52cd91d478f0822cd798c6a9f1abcdd7eb5feaccd8634066d37e3c4664878e10feed0605985f4e5371de82804d3659d4c99e1e5bf2431927ff9b9d"
+              "content": "5d26663ad3146d608120cfb604ad77e05c8c1719a5975996da63cb93f3d2c18418cc620f320240a8bf76f54e2a5d58b32efed7ab96fbaf8d7fa3b3a66eec24d2"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -14313,8 +13912,8 @@
       "type": "library",
       "name": "types",
       "group": "@typescript-eslint",
-      "version": "8.72.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.72.1",
+      "version": "8.74.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.74.0",
       "licenses": [
         {
           "license": {
@@ -14323,15 +13922,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/types@8.72.1",
+      "purl": "pkg:npm/%40typescript-eslint/types@8.74.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/types/-/types-8.72.1.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/types/-/types-8.74.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "2e613922141eb75056396117a81ad5b413ec300390e8dce4df977e58b8779a4e04505df7b2a95fc638a8d4c758792bca486e6c91a72d28aba2c4120a5e12f847"
+              "content": "3299ccac90953693f58952fc3621e4419810a883011f97b00c650f061d69a905f016d3058ec975334dd07183d79afeacb42284885d0f37b0866d4d596d717310"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -14352,8 +13951,8 @@
       "type": "library",
       "name": "project-service",
       "group": "@typescript-eslint",
-      "version": "8.72.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/project-service@8.72.1",
+      "version": "8.74.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/project-service@8.74.0",
       "licenses": [
         {
           "license": {
@@ -14362,15 +13961,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/project-service@8.72.1",
+      "purl": "pkg:npm/%40typescript-eslint/project-service@8.74.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.72.1.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.74.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "7c0b95324c1d3bf86e23c9f2a3f58a9cd29fe866a0f774b9e918774ece6619c6afc1275a37cb51835802788197f0f17e9f3a7506319f3b8807846cd6d49ea34e"
+              "content": "cff9b29ae13e26511e48522fdcca3bd04be01b5673ef81e5d080df1317d7bad01100ff37e1bb7e329a530fb9950309993b419dc5d3808b48db4da9bbe3d787ea"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -14391,8 +13990,8 @@
       "type": "library",
       "name": "tsconfig-utils",
       "group": "@typescript-eslint",
-      "version": "8.72.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/tsconfig-utils@8.72.1",
+      "version": "8.74.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/tsconfig-utils@8.74.0",
       "licenses": [
         {
           "license": {
@@ -14401,15 +14000,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/tsconfig-utils@8.72.1",
+      "purl": "pkg:npm/%40typescript-eslint/tsconfig-utils@8.74.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/tsconfig-utils/-/tsconfig-utils-8.72.1.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/tsconfig-utils/-/tsconfig-utils-8.74.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "7b80f9479be978010f0714f6040cec1502f7b1bc3279e7a8e7e69cce035244ad55ef7e2313ba53a9a18553e7d76a95844309d96e915a4e7df6f99f03c12e8e4e"
+              "content": "a74ef002e692e818c26203925ca262e1886f4e701fedf886dfb7bd4c77299d869012dd908934d86562b05053607918b2c2232e75ace1ce075d022ad9d06807b5"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -14423,74 +14022,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@typescript-eslint/tsconfig-utils"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "es-define-property",
-      "version": "1.0.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|es-define-property@1.0.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/es-define-property@1.0.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "7b79d17e07d4678acd18bdb7da05205f4e90372c9ecf4e0a76316b17e2d34683979ab3a014a0e0e0109db235bc1274faf5ea9d606991a49c223d560dac2696de"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/es-define-property"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "side-channel",
-      "version": "1.1.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|side-channel@1.1.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/side-channel@1.1.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/side-channel/-/side-channel-1.1.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "eb1e9d2bacc97694f3178b1078d631c2dbc1cdfe848381ad95eb12f781cebd3b9d51ec8ad965c06887e60e0b32b2562b441785225b22e78018b05194ba19afad"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/side-channel"
         }
       ]
     },
@@ -16539,26 +16070,26 @@
     },
     {
       "type": "library",
-      "name": "glob",
-      "version": "7.2.3",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|glob@7.2.3",
+      "name": "util-deprecate",
+      "version": "1.0.2",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|util-deprecate@1.0.2",
       "licenses": [
         {
           "license": {
-            "id": "ISC",
+            "id": "MIT",
             "acknowledgement": "declared"
           }
         }
       ],
-      "purl": "pkg:npm/glob@7.2.3",
+      "purl": "pkg:npm/util-deprecate@1.0.2",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/glob/-/glob-7.2.3.tgz",
+          "url": "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "9c5474ccba54d9809a471c28089bcbe94bc21f6245c85548bf04cbb087f6d40b8794cb240358614dd93e2e5609b4e958b7dbfa76fb330f604646a04bfa240af5"
+              "content": "10f0f9ab5b97c85c49a42acb9c27359c79eade039ae83641a1c008888d93692080ed5089d5424331a802cc891736c5187c3d5d68afff2d3110f318886eb1ed73"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -16571,123 +16102,7 @@
         },
         {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/glob"
-        }
-      ],
-      "components": [
-        {
-          "type": "library",
-          "name": "minimatch",
-          "version": "3.1.5",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|glob@7.2.3|minimatch@3.1.5",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/minimatch@3.1.5",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "5608d652c9e74fa9fe35493a799abbef37857695b62d60f33facc51ab09b1d789836e9790f3aa4d871d0e6e147d83356e576e9f3e8d5cda78db7de2cb04125e3"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/glob/node_modules/minimatch"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "brace-expansion",
-          "version": "1.1.21",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|glob@7.2.3|brace-expansion@1.1.21",
-          "licenses": [
-            {
-              "license": {
-                "id": "MIT",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/brace-expansion@1.1.21",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "f73780f8a2d934dce0945d933ca450103cb1e986f2edd68092ecbc3223f3a573ec6035a2fc344cf239b0503c689108d8a81a6fe4380f8b00f88786594b2d548f"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/glob/node_modules/brace-expansion"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "balanced-match",
-          "version": "1.0.2",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|glob@7.2.3|balanced-match@1.0.2",
-          "licenses": [
-            {
-              "license": {
-                "id": "MIT",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/balanced-match@1.0.2",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "de849e50ed13315ebb84dd4099b5ec2b8c9aa94eed8e21e56f144364ea47d0a5bdf82797e1b440697d009f1b74b71d8cae94695b041a3f02252121098585393f"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/glob/node_modules/balanced-match"
-            }
-          ]
+          "value": "node_modules/util-deprecate"
         }
       ]
     },
@@ -16886,8 +16301,8 @@
     {
       "type": "library",
       "name": "node-abi",
-      "version": "4.40.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|node-abi@4.40.0",
+      "version": "4.43.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|node-abi@4.43.0",
       "licenses": [
         {
           "license": {
@@ -16896,15 +16311,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/node-abi@4.40.0",
+      "purl": "pkg:npm/node-abi@4.43.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/node-abi/-/node-abi-4.40.0.tgz",
+          "url": "https://registry.npmjs.org/node-abi/-/node-abi-4.43.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "1aebeabedace93e002dbb462741c41b0ccd5364c0d97b3e31e07383576e676f4952e02148e96aa706d458cd4589edd989fd62dabe2e7dfb5ec05a82551cb5eff"
+              "content": "b1ecb95cfa0627654109cc2d1e1bf049b30c918bd7caf6649fe1631eca058a3ddb7168c944de3edd9b7b1ac64e92067c27499a245096b18b6b6a564325542772"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -17268,8 +16683,8 @@
         {
           "type": "library",
           "name": "brace-expansion",
-          "version": "1.1.21",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|dir-compare@4.2.0|brace-expansion@1.1.21",
+          "version": "1.1.22",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|dir-compare@4.2.0|brace-expansion@1.1.22",
           "licenses": [
             {
               "license": {
@@ -17278,15 +16693,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/brace-expansion@1.1.21",
+          "purl": "pkg:npm/brace-expansion@1.1.22",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
+              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "f73780f8a2d934dce0945d933ca450103cb1e986f2edd68092ecbc3223f3a573ec6035a2fc344cf239b0503c689108d8a81a6fe4380f8b00f88786594b2d548f"
+                  "content": "08a2c34ee4ac374fabd5384cd16933cc123b7673c8eb11067dafc99d56082bd24d040d4dd4dc8fc17547a2bfff34a0ffcb7b03c69efae2c65d2e114aee91fc5d"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -19370,210 +18785,6 @@
     },
     {
       "type": "library",
-      "name": "safe-buffer",
-      "version": "5.2.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|safe-buffer@5.2.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/safe-buffer@5.2.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "ae9dd2a34eca71d9a629b1af81a37141226bedb1954959394bd12ad45fa9a5b468ef4f9879a0f1930e4377c34f37e183e9b8e7626d95b8fb825e6a6e62f9825d"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/safe-buffer"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "es-errors",
-      "version": "1.3.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|es-errors@1.3.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/es-errors@1.3.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "65fe47d8ac6ddb18d3bdb26f3f66562c4202c40ea3fa1026333225ca9cb8c5c060d6f2959f1f3d5b2d066d2fa47f9730095145cdd0858765d20853542d2e9cb3"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/es-errors"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "object-inspect",
-      "version": "1.13.4",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|object-inspect@1.13.4",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/object-inspect@1.13.4",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/object-inspect/-/object-inspect-1.13.4.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "5baee22e5e09d845c41936df78709f7eb8c37e2b6f2c0360d14957df01545124f1f762974457a0307515812a84fb0be101b8b85aa8c683d733cac4d5d84a5b7b"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/object-inspect"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "side-channel-list",
-      "version": "1.0.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|side-channel-list@1.0.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/side-channel-list@1.0.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/side-channel-list/-/side-channel-list-1.0.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "9a39ffd1b8bfa145118dce5797b21a5a2fce24926e9aea0915025f0c3c8ee3afa1056b1f69533ae53047ab67a864187397d11c8713a28e991b442f12541414d3"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/side-channel-list"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "side-channel-map",
-      "version": "1.0.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|side-channel-map@1.0.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/side-channel-map@1.0.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/side-channel-map/-/side-channel-map-1.0.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "5428c235f80cb1bcb7b53768d369db8ed33f7b0adaea33c79a94e17a7913621f291bdb9c67fd4ff12a38bb814605e93f063a4e56c0c23282c0fe2b8128815744"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/side-channel-map"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "side-channel-weakmap",
-      "version": "1.0.2",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|side-channel-weakmap@1.0.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/side-channel-weakmap@1.0.2",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/side-channel-weakmap/-/side-channel-weakmap-1.0.2.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "58f4bf1ef1d04d89c78ac2e8f4c72a0473899361641cefed969be5772ae77a6e1a790a7885a8b7832b61b3083aa74d684a84e5e7cadca621408c5d9baf6024d8"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/side-channel-weakmap"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "resolve-uri",
       "group": "@jridgewell",
       "version": "3.1.2",
@@ -21188,45 +20399,6 @@
       "components": [
         {
           "type": "library",
-          "name": "glob",
-          "version": "10.5.0",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|cacache@19.0.1|glob@10.5.0",
-          "scope": "optional",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/glob@10.5.0",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/glob/-/glob-10.5.0.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "0df5cdf037e127b347dce7bb7059aedcd0aed7029b911789f13a2bcd20056d22ab94d69048a7c8cea62a558f3395bb3634b05b5a9462539d865f63db68154d92"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/cacache/node_modules/glob"
-            }
-          ]
-        },
-        {
-          "type": "library",
           "name": "lru-cache",
           "version": "10.4.3",
           "bom-ref": "chargytransparenzsoftware@1.4.7|cacache@19.0.1|lru-cache@10.4.3",
@@ -21261,123 +20433,6 @@
             {
               "name": "cdx:npm:package:path",
               "value": "node_modules/cacache/node_modules/lru-cache"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "minimatch",
-          "version": "9.0.9",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|cacache@19.0.1|minimatch@9.0.9",
-          "scope": "optional",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/minimatch@9.0.9",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/minimatch/-/minimatch-9.0.9.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "381c0137d00be1daa61139694b6cdab31faf4de59c956ce46e57d993b2930398f78de38e373fed4429d9a26532bcd83cdf02f966ff52b3a1cc2570202fc47662"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/cacache/node_modules/minimatch"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "brace-expansion",
-          "version": "2.1.7",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|cacache@19.0.1|brace-expansion@2.1.7",
-          "scope": "optional",
-          "licenses": [
-            {
-              "license": {
-                "id": "MIT",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/brace-expansion@2.1.7",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.7.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "b996dec3536a7663c34cc27c6a1d72f9bfbd40426b7e45c593745c4d0c375f48d6ff1454bc52ac83509f41d49819d4db5d9584c6d53727771cc6d9dfc35162d2"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/cacache/node_modules/brace-expansion"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "balanced-match",
-          "version": "1.0.2",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|cacache@19.0.1|balanced-match@1.0.2",
-          "scope": "optional",
-          "licenses": [
-            {
-              "license": {
-                "id": "MIT",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/balanced-match@1.0.2",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "de849e50ed13315ebb84dd4099b5ec2b8c9aa94eed8e21e56f144364ea47d0a5bdf82797e1b440697d009f1b74b71d8cae94695b041a3f02252121098585393f"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/cacache/node_modules/balanced-match"
             }
           ]
         }
@@ -22004,6 +21059,45 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/tar-stream"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|safe-buffer@5.2.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/safe-buffer@5.2.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "ae9dd2a34eca71d9a629b1af81a37141226bedb1954959394bd12ad45fa9a5b468ef4f9879a0f1930e4377c34f37e183e9b8e7626d95b8fb825e6a6e62f9825d"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/safe-buffer"
         }
       ]
     },
@@ -23085,8 +22179,8 @@
         {
           "type": "library",
           "name": "brace-expansion",
-          "version": "2.1.7",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|filelist@1.0.6|brace-expansion@2.1.7",
+          "version": "2.1.8",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|filelist@1.0.6|brace-expansion@2.1.8",
           "licenses": [
             {
               "license": {
@@ -23095,15 +22189,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/brace-expansion@2.1.7",
+          "purl": "pkg:npm/brace-expansion@2.1.8",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.7.tgz",
+              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.8.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "b996dec3536a7663c34cc27c6a1d72f9bfbd40426b7e45c593745c4d0c375f48d6ff1454bc52ac83509f41d49819d4db5d9584c6d53727771cc6d9dfc35162d2"
+                  "content": "067943cc3610a29953b194af3e2f3a08dce66dc6f4ed7f2e7d1f1f935ce2bda8842655c9922ab5310c830959a559cb166e3e9a597a879ebc307af6eb9bf49a8a"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -23421,6 +22515,10 @@
         }
       ],
       "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/hasown"
@@ -23811,74 +22909,6 @@
     },
     {
       "type": "library",
-      "name": "call-bound",
-      "version": "1.0.4",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|call-bound@1.0.4",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/call-bound@1.0.4",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/call-bound/-/call-bound-1.0.4.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "fb2b3df7b53dea9a382b1fc0069042aa103d12ec49690583420ef6f791f8841a61bf72198346e804abb0629b78617a7a319e4099942753fb72313951a5a49e8e"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/call-bound"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "get-intrinsic",
-      "version": "1.3.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|get-intrinsic@1.3.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/get-intrinsic@1.3.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "f5f4a349aa2cfdf448548a7ec5226513a95fc21112ecb36d29a08121a987b23af69dad418800493e8d263a38f3f062435116ab9823c6a9a89583999f8dbf7c09"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/get-intrinsic"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "isobject",
       "version": "3.0.1",
       "bom-ref": "chargytransparenzsoftware@1.4.7|isobject@3.0.1",
@@ -24108,6 +23138,164 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/fs-minipass"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "glob",
+      "version": "10.5.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|glob@10.5.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/glob@10.5.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/glob/-/glob-10.5.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "0df5cdf037e127b347dce7bb7059aedcd0aed7029b911789f13a2bcd20056d22ab94d69048a7c8cea62a558f3395bb3634b05b5a9462539d865f63db68154d92"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/glob"
+        }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "name": "minimatch",
+          "version": "9.0.9",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|glob@10.5.0|minimatch@9.0.9",
+          "scope": "optional",
+          "licenses": [
+            {
+              "license": {
+                "id": "ISC",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/minimatch@9.0.9",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/minimatch/-/minimatch-9.0.9.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "381c0137d00be1daa61139694b6cdab31faf4de59c956ce46e57d993b2930398f78de38e373fed4429d9a26532bcd83cdf02f966ff52b3a1cc2570202fc47662"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/glob/node_modules/minimatch"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "brace-expansion",
+          "version": "2.1.8",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|glob@10.5.0|brace-expansion@2.1.8",
+          "scope": "optional",
+          "licenses": [
+            {
+              "license": {
+                "id": "MIT",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/brace-expansion@2.1.8",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.8.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "067943cc3610a29953b194af3e2f3a08dce66dc6f4ed7f2e7d1f1f935ce2bda8842655c9922ab5310c830959a559cb166e3e9a597a879ebc307af6eb9bf49a8a"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/glob/node_modules/brace-expansion"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "balanced-match",
+          "version": "1.0.2",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|glob@10.5.0|balanced-match@1.0.2",
+          "scope": "optional",
+          "licenses": [
+            {
+              "license": {
+                "id": "MIT",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/balanced-match@1.0.2",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "de849e50ed13315ebb84dd4099b5ec2b8c9aa94eed8e21e56f144364ea47d0a5bdf82797e1b440697d009f1b74b71d8cae94695b041a3f02252121098585393f"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/glob/node_modules/balanced-match"
+            }
+          ]
         }
       ]
     },
@@ -24619,6 +23807,45 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/fs-constants"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "readable-stream",
+      "version": "3.6.2",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|readable-stream@3.6.2",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/readable-stream@3.6.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f6efec9e20ab6370f959db04447cc71381b66025eaa06e454c7522082e1221bafa5dc2d9058d39c9af442a361e93d3b9c4e0308c6abed497460404bb43d49ca0"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/readable-stream"
         }
       ]
     },
@@ -25507,6 +24734,160 @@
           "name": "cdx:npm:package:path",
           "value": "node_modules/rimraf"
         }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "name": "glob",
+          "version": "7.2.3",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|rimraf@2.6.3|glob@7.2.3",
+          "licenses": [
+            {
+              "license": {
+                "id": "ISC",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/glob@7.2.3",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/glob/-/glob-7.2.3.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "9c5474ccba54d9809a471c28089bcbe94bc21f6245c85548bf04cbb087f6d40b8794cb240358614dd93e2e5609b4e958b7dbfa76fb330f604646a04bfa240af5"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/rimraf/node_modules/glob"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "minimatch",
+          "version": "3.1.5",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|rimraf@2.6.3|minimatch@3.1.5",
+          "licenses": [
+            {
+              "license": {
+                "id": "ISC",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/minimatch@3.1.5",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "5608d652c9e74fa9fe35493a799abbef37857695b62d60f33facc51ab09b1d789836e9790f3aa4d871d0e6e147d83356e576e9f3e8d5cda78db7de2cb04125e3"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/rimraf/node_modules/minimatch"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "brace-expansion",
+          "version": "1.1.22",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|rimraf@2.6.3|brace-expansion@1.1.22",
+          "licenses": [
+            {
+              "license": {
+                "id": "MIT",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/brace-expansion@1.1.22",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "08a2c34ee4ac374fabd5384cd16933cc123b7673c8eb11067dafc99d56082bd24d040d4dd4dc8fc17547a2bfff34a0ffcb7b03c69efae2c65d2e114aee91fc5d"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/rimraf/node_modules/brace-expansion"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "balanced-match",
+          "version": "1.0.2",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|rimraf@2.6.3|balanced-match@1.0.2",
+          "licenses": [
+            {
+              "license": {
+                "id": "MIT",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/balanced-match@1.0.2",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "de849e50ed13315ebb84dd4099b5ec2b8c9aa94eed8e21e56f144364ea47d0a5bdf82797e1b440697d009f1b74b71d8cae94695b041a3f02252121098585393f"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:development",
+              "value": "true"
+            },
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/rimraf/node_modules/balanced-match"
+            }
+          ]
+        }
       ]
     },
     {
@@ -25544,6 +24925,82 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/delayed-stream"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "es-errors",
+      "version": "1.3.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|es-errors@1.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/es-errors@1.3.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "65fe47d8ac6ddb18d3bdb26f3f66562c4202c40ea3fa1026333225ca9cb8c5c060d6f2959f1f3d5b2d066d2fa47f9730095145cdd0858765d20853542d2e9cb3"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/es-errors"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "get-intrinsic",
+      "version": "1.3.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|get-intrinsic@1.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/get-intrinsic@1.3.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f5f4a349aa2cfdf448548a7ec5226513a95fc21112ecb36d29a08121a987b23af69dad418800493e8d263a38f3f062435116ab9823c6a9a89583999f8dbf7c09"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/get-intrinsic"
         }
       ]
     },
@@ -25613,6 +25070,10 @@
         }
       ],
       "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/function-bind"
@@ -25884,210 +25345,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@keyv/serialize"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "call-bind-apply-helpers",
-      "version": "1.0.2",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|call-bind-apply-helpers@1.0.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/call-bind-apply-helpers@1.0.2",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "4a9d5a6e52748af0e44b38dc68977112e9cde7f5ef92c149dac30115fabac74af285057fd9bfcac057b6d5c329987b4f3928a3f0af7dff049fa04b9339b9ae31"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/call-bind-apply-helpers"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "es-object-atoms",
-      "version": "1.1.2",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|es-object-atoms@1.1.2",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/es-object-atoms@1.1.2",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.2.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "1d6701a0de8d8a57aab52c9d2b616a1db4bf2e80ddda9aab9d01cbc89cc18f890ea7f932d8c58c37af78c4e7e42bcfd29d4b16d831fb11fc9597274a0ac9b567"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/es-object-atoms"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "get-proto",
-      "version": "1.0.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|get-proto@1.0.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/get-proto@1.0.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "b1349f063a17069f3d26f20a21e7eac3b53608279bb1cef892263a6b0886a202ada1219b823604fc6ffe97db05dcc5853cd73d21ca0e0b83837ca1dfc459a9d2"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/get-proto"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "gopd",
-      "version": "1.2.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|gopd@1.2.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/gopd@1.2.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "65429187afe4505a0089302d4d83d9277870f70371c7e04804e8a39e51bd3e7ac9b027128ecd70cb20fabc9a5a62d827cc3aca6114aa7f738ee917daf77c6c46"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/gopd"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "has-symbols",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|has-symbols@1.1.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/has-symbols@1.1.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "d5c0cd77027625aa2199bdec8383a629a301c2e0b8f2c6278b91d4c360efb02f0b8c64cb2bd87e79bd57e91cae3877b8853d142c25baf22a26863528294aa53d"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/has-symbols"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "math-intrinsics",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|math-intrinsics@1.1.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/math-intrinsics@1.1.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "fc85ed6f0124e474cfc84c32297ea11a4617c4cf676e3eb807e8a55499c2fd1e81d291f91b85776f4a556cbec3063e2d921040a696d05257fa17a5e5f4b1eed6"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/math-intrinsics"
         }
       ]
     },
@@ -26409,6 +25666,45 @@
     },
     {
       "type": "library",
+      "name": "string_decoder",
+      "version": "1.3.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|string_decoder@1.3.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/string_decoder@1.3.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.3.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "864457f14d568c915df0bb03276c90ff0596c5aa2912c0015355df90cf00fa3d3ef392401a9a6dd7a72bd56860e8a21b6f8a2453a32a97a04e8febaea7fc0a78"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/string_decoder"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "define-properties",
       "version": "1.2.1",
       "bom-ref": "chargytransparenzsoftware@1.4.7|define-properties@1.2.1",
@@ -26443,6 +25739,44 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/define-properties"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "gopd",
+      "version": "1.2.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|gopd@1.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/gopd@1.2.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "65429187afe4505a0089302d4d83d9277870f70371c7e04804e8a39e51bd3e7ac9b027128ecd70cb20fabc9a5a62d827cc3aca6114aa7f738ee917daf77c6c46"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/gopd"
         }
       ]
     },
@@ -26486,9 +25820,9 @@
     },
     {
       "type": "library",
-      "name": "dunder-proto",
-      "version": "1.0.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|dunder-proto@1.0.1",
+      "name": "call-bind-apply-helpers",
+      "version": "1.0.2",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|call-bind-apply-helpers@1.0.2",
       "licenses": [
         {
           "license": {
@@ -26497,15 +25831,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/dunder-proto@1.0.1",
+      "purl": "pkg:npm/call-bind-apply-helpers@1.0.2",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz",
+          "url": "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "28837f9c3241411717c3430b561644f62407986ebca80548060f42aa65188e64088608a3f54e4c16faea9142f915bb72cb366e39e3add3375e45ee1463b72df8"
+              "content": "4a9d5a6e52748af0e44b38dc68977112e9cde7f5ef92c149dac30115fabac74af285057fd9bfcac057b6d5c329987b4f3928a3f0af7dff049fa04b9339b9ae31"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -26513,8 +25847,202 @@
       ],
       "properties": [
         {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/dunder-proto"
+          "value": "node_modules/call-bind-apply-helpers"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "es-define-property",
+      "version": "1.0.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|es-define-property@1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/es-define-property@1.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "7b79d17e07d4678acd18bdb7da05205f4e90372c9ecf4e0a76316b17e2d34683979ab3a014a0e0e0109db235bc1274faf5ea9d606991a49c223d560dac2696de"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/es-define-property"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "es-object-atoms",
+      "version": "1.1.2",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|es-object-atoms@1.1.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/es-object-atoms@1.1.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.2.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "1d6701a0de8d8a57aab52c9d2b616a1db4bf2e80ddda9aab9d01cbc89cc18f890ea7f932d8c58c37af78c4e7e42bcfd29d4b16d831fb11fc9597274a0ac9b567"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/es-object-atoms"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "get-proto",
+      "version": "1.0.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|get-proto@1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/get-proto@1.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "b1349f063a17069f3d26f20a21e7eac3b53608279bb1cef892263a6b0886a202ada1219b823604fc6ffe97db05dcc5853cd73d21ca0e0b83837ca1dfc459a9d2"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/get-proto"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "has-symbols",
+      "version": "1.1.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|has-symbols@1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/has-symbols@1.1.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "d5c0cd77027625aa2199bdec8383a629a301c2e0b8f2c6278b91d4c360efb02f0b8c64cb2bd87e79bd57e91cae3877b8853d142c25baf22a26863528294aa53d"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/has-symbols"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "math-intrinsics",
+      "version": "1.1.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|math-intrinsics@1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/math-intrinsics@1.1.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "fc85ed6f0124e474cfc84c32297ea11a4617c4cf676e3eb807e8a55499c2fd1e81d291f91b85776f4a556cbec3063e2d921040a696d05257fa17a5e5f4b1eed6"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/math-intrinsics"
         }
       ]
     },
@@ -27031,6 +26559,44 @@
     },
     {
       "type": "library",
+      "name": "dunder-proto",
+      "version": "1.0.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|dunder-proto@1.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/dunder-proto@1.0.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "28837f9c3241411717c3430b561644f62407986ebca80548060f42aa65188e64088608a3f54e4c16faea9142f915bb72cb366e39e3add3375e45ee1463b72df8"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/dunder-proto"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "string-width",
       "version": "4.2.3",
       "bom-ref": "chargytransparenzsoftware@1.4.7|string-width@4.2.3#2",
@@ -27209,31 +26775,24 @@
         "chargytransparenzsoftware@1.4.7|chart.js@4.6.1",
         "chargytransparenzsoftware@1.4.7|css-loader@7.1.5",
         "chargytransparenzsoftware@1.4.7|decimal.js@10.6.0",
-        "chargytransparenzsoftware@1.4.7|electron-builder@26.18.0",
-        "chargytransparenzsoftware@1.4.7|electron-localshortcut@3.2.1",
+        "chargytransparenzsoftware@1.4.7|electron-builder@26.18.1",
         "chargytransparenzsoftware@1.4.7|electron@45.2.1",
         "chargytransparenzsoftware@1.4.7|elliptic@6.6.1",
-        "chargytransparenzsoftware@1.4.7|eslint@10.14.0",
+        "chargytransparenzsoftware@1.4.7|eslint@10.15.0",
         "chargytransparenzsoftware@1.4.7|file-loader@6.2.0",
         "chargytransparenzsoftware@1.4.7|leaflet.awesome-markers@2.0.5",
         "chargytransparenzsoftware@1.4.7|leaflet@1.9.4",
         "chargytransparenzsoftware@1.4.7|mini-css-extract-plugin@2.10.2",
         "chargytransparenzsoftware@1.4.7|minimizer-webpack-plugin@5.14.0",
         "chargytransparenzsoftware@1.4.7|moment@2.31.0",
-        "chargytransparenzsoftware@1.4.7|path-browserify@1.0.1",
         "chargytransparenzsoftware@1.4.7|safe-stable-stringify@3.0.0",
         "chargytransparenzsoftware@1.4.7|sass-loader@17.1.0",
         "chargytransparenzsoftware@1.4.7|sass@1.107.1",
         "chargytransparenzsoftware@1.4.7|source-map-loader@5.0.0",
-        "chargytransparenzsoftware@1.4.7|stream-browserify@3.0.0",
-        "chargytransparenzsoftware@1.4.7|stream-http@3.2.0",
         "chargytransparenzsoftware@1.4.7|ts-loader@9.6.2",
-        "chargytransparenzsoftware@1.4.7|typescript-eslint@8.72.1",
+        "chargytransparenzsoftware@1.4.7|typescript-eslint@8.74.0",
         "chargytransparenzsoftware@1.4.7|typescript@6.0.3",
-        "chargytransparenzsoftware@1.4.7|url@0.11.4",
-        "chargytransparenzsoftware@1.4.7|uuid@14.0.3",
         "chargytransparenzsoftware@1.4.7|vitest@5.1.0",
-        "chargytransparenzsoftware@1.4.7|vm-browserify@1.1.2",
         "chargytransparenzsoftware@1.4.7|webpack-cli@7.3.1",
         "chargytransparenzsoftware@1.4.7|webpack@5.112.2"
       ]
@@ -27241,7 +26800,7 @@
     {
       "ref": "chargytransparenzsoftware@1.4.7|@cyclonedx/cyclonedx-npm@6.0.1",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@cyclonedx/cyclonedx-library@10.3.0",
+        "chargytransparenzsoftware@1.4.7|@cyclonedx/cyclonedx-library@10.5.1",
         "chargytransparenzsoftware@1.4.7|ajv-formats-draft2019@1.6.1",
         "chargytransparenzsoftware@1.4.7|ajv-formats@3.0.1",
         "chargytransparenzsoftware@1.4.7|ajv@8.20.0",
@@ -27256,7 +26815,7 @@
     {
       "ref": "chargytransparenzsoftware@1.4.7|@eslint/js@10.0.1",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|eslint@10.14.0"
+        "chargytransparenzsoftware@1.4.7|eslint@10.15.0"
       ]
     },
     {
@@ -27389,27 +26948,18 @@
       "ref": "chargytransparenzsoftware@1.4.7|decimal.js@10.6.0"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|electron-builder@26.18.0",
+      "ref": "chargytransparenzsoftware@1.4.7|electron-builder@26.18.1",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0",
-        "chargytransparenzsoftware@1.4.7|builder-util-runtime@9.7.0",
-        "chargytransparenzsoftware@1.4.7|builder-util@26.16.0",
+        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1",
+        "chargytransparenzsoftware@1.4.7|builder-util-runtime@9.7.1",
+        "chargytransparenzsoftware@1.4.7|builder-util@26.18.1",
         "chargytransparenzsoftware@1.4.7|chalk@4.1.2",
         "chargytransparenzsoftware@1.4.7|ci-info@4.4.0",
-        "chargytransparenzsoftware@1.4.7|dmg-builder@26.18.0",
+        "chargytransparenzsoftware@1.4.7|dmg-builder@26.18.1",
         "chargytransparenzsoftware@1.4.7|fs-extra@10.1.0",
         "chargytransparenzsoftware@1.4.7|lazy-val@1.0.5",
         "chargytransparenzsoftware@1.4.7|simple-update-notifier@2.0.0",
         "chargytransparenzsoftware@1.4.7|yargs@17.7.3"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|electron-localshortcut@3.2.1",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|debug@4.4.3",
-        "chargytransparenzsoftware@1.4.7|electron-is-accelerator@0.1.2",
-        "chargytransparenzsoftware@1.4.7|keyboardevent-from-electron-accelerator@2.0.0",
-        "chargytransparenzsoftware@1.4.7|keyboardevents-areequal@0.2.2"
       ]
     },
     {
@@ -27442,11 +26992,11 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|eslint@10.14.0",
+      "ref": "chargytransparenzsoftware@1.4.7|eslint@10.15.0",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@eslint-community/eslint-utils@4.10.1",
         "chargytransparenzsoftware@1.4.7|@eslint-community/regexpp@4.12.2",
-        "chargytransparenzsoftware@1.4.7|@eslint/config-array@0.23.5",
+        "chargytransparenzsoftware@1.4.7|@eslint/config-array@0.23.6",
         "chargytransparenzsoftware@1.4.7|@eslint/config-helpers@0.7.0",
         "chargytransparenzsoftware@1.4.7|@eslint/core@1.2.1",
         "chargytransparenzsoftware@1.4.7|@eslint/plugin-kit@0.7.3",
@@ -27454,7 +27004,7 @@
         "chargytransparenzsoftware@1.4.7|@humanwhocodes/module-importer@1.0.1",
         "chargytransparenzsoftware@1.4.7|@humanwhocodes/retry@0.4.3",
         "chargytransparenzsoftware@1.4.7|@types/estree@1.0.10",
-        "chargytransparenzsoftware@1.4.7|eslint@10.14.0|ajv@6.15.0",
+        "chargytransparenzsoftware@1.4.7|eslint@10.15.0|ajv@6.15.0",
         "chargytransparenzsoftware@1.4.7|cross-spawn@7.0.6",
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
         "chargytransparenzsoftware@1.4.7|escape-string-regexp@4.0.0",
@@ -27472,22 +27022,29 @@
         "chargytransparenzsoftware@1.4.7|is-glob@4.0.3",
         "chargytransparenzsoftware@1.4.7|jiti@2.7.0",
         "chargytransparenzsoftware@1.4.7|json-stable-stringify-without-jsonify@1.0.1",
-        "chargytransparenzsoftware@1.4.7|minimatch@10.2.6",
+        "chargytransparenzsoftware@1.4.7|eslint@10.15.0|minimatch@11.0.9",
         "chargytransparenzsoftware@1.4.7|natural-compare@1.4.0",
         "chargytransparenzsoftware@1.4.7|optionator@0.9.4"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|eslint@10.14.0|ajv@6.15.0",
+      "ref": "chargytransparenzsoftware@1.4.7|eslint@10.15.0|ajv@6.15.0",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|fast-deep-equal@3.1.3",
         "chargytransparenzsoftware@1.4.7|fast-json-stable-stringify@2.1.0",
-        "chargytransparenzsoftware@1.4.7|eslint@10.14.0|json-schema-traverse@0.4.1",
+        "chargytransparenzsoftware@1.4.7|eslint@10.15.0|json-schema-traverse@0.4.1",
         "chargytransparenzsoftware@1.4.7|uri-js@4.4.1"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|eslint@10.14.0|json-schema-traverse@0.4.1"
+      "ref": "chargytransparenzsoftware@1.4.7|eslint@10.15.0|minimatch@11.0.9",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|@isaacs/nonrecursive-glob-match@1.1.0",
+        "chargytransparenzsoftware@1.4.7|brace-expansion@5.1.0"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|eslint@10.15.0|json-schema-traverse@0.4.1"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|file-loader@6.2.0",
@@ -27544,9 +27101,6 @@
       "ref": "chargytransparenzsoftware@1.4.7|moment@2.31.0"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|path-browserify@1.0.1"
-    },
-    {
       "ref": "chargytransparenzsoftware@1.4.7|safe-stable-stringify@3.0.0"
     },
     {
@@ -27574,22 +27128,6 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|stream-browserify@3.0.0",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|inherits@2.0.4",
-        "chargytransparenzsoftware@1.4.7|readable-stream@3.6.2"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|stream-http@3.2.0",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|builtin-status-codes@3.0.0",
-        "chargytransparenzsoftware@1.4.7|inherits@2.0.4",
-        "chargytransparenzsoftware@1.4.7|readable-stream@3.6.2",
-        "chargytransparenzsoftware@1.4.7|xtend@4.0.2"
-      ]
-    },
-    {
       "ref": "chargytransparenzsoftware@1.4.7|ts-loader@9.6.2",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|chalk@4.1.2",
@@ -27604,31 +27142,18 @@
       "ref": "chargytransparenzsoftware@1.4.7|ts-loader@9.6.2|source-map@0.7.6"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|typescript-eslint@8.72.1",
+      "ref": "chargytransparenzsoftware@1.4.7|typescript-eslint@8.74.0",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/eslint-plugin@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/parser@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/utils@8.72.1",
-        "chargytransparenzsoftware@1.4.7|eslint@10.14.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/eslint-plugin@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/parser@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/utils@8.74.0",
+        "chargytransparenzsoftware@1.4.7|eslint@10.15.0",
         "chargytransparenzsoftware@1.4.7|typescript@6.0.3"
       ]
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|typescript@6.0.3"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|url@0.11.4",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|url@0.11.4|punycode@1.4.1",
-        "chargytransparenzsoftware@1.4.7|qs@6.17.1"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|url@0.11.4|punycode@1.4.1"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|uuid@14.0.3"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|vitest@5.1.0",
@@ -27649,9 +27174,6 @@
         "chargytransparenzsoftware@1.4.7|vite@8.3.5",
         "chargytransparenzsoftware@1.4.7|why-is-node-running@3.2.1"
       ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|vm-browserify@1.1.2"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|webpack-cli@7.3.1",
@@ -27703,7 +27225,7 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@cyclonedx/cyclonedx-library@10.3.0",
+      "ref": "chargytransparenzsoftware@1.4.7|@cyclonedx/cyclonedx-library@10.5.1",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|ajv-formats-draft2019@1.6.1",
         "chargytransparenzsoftware@1.4.7|ajv-formats@3.0.1",
@@ -28009,33 +27531,33 @@
       "ref": "chargytransparenzsoftware@1.4.7|semver@7.8.6"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0",
+      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1",
         "chargytransparenzsoftware@1.4.7|@electron/fuses@1.8.0",
-        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|@electron/get@3.1.0",
+        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|@electron/get@3.1.0",
         "chargytransparenzsoftware@1.4.7|@electron/notarize@2.5.0",
         "chargytransparenzsoftware@1.4.7|@electron/osx-sign@1.3.3",
         "chargytransparenzsoftware@1.4.7|@electron/rebuild@4.2.1",
         "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3",
         "chargytransparenzsoftware@1.4.7|@malept/flatpak-bundler@0.4.0",
-        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|@noble/hashes@1.8.0",
+        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|@noble/hashes@1.8.0",
         "chargytransparenzsoftware@1.4.7|@peculiar/webcrypto@1.7.2",
         "chargytransparenzsoftware@1.4.7|@types/fs-extra@9.0.13",
         "chargytransparenzsoftware@1.4.7|ajv@8.20.0",
         "chargytransparenzsoftware@1.4.7|asn1js@3.1.0",
         "chargytransparenzsoftware@1.4.7|async-exit-hook@2.0.1",
-        "chargytransparenzsoftware@1.4.7|builder-util-runtime@9.7.0",
-        "chargytransparenzsoftware@1.4.7|builder-util@26.16.0",
+        "chargytransparenzsoftware@1.4.7|builder-util-runtime@9.7.1",
+        "chargytransparenzsoftware@1.4.7|builder-util@26.18.1",
         "chargytransparenzsoftware@1.4.7|chromium-pickle-js@0.2.0",
-        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|ci-info@4.3.1",
+        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|ci-info@4.3.1",
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
-        "chargytransparenzsoftware@1.4.7|dmg-builder@26.18.0",
+        "chargytransparenzsoftware@1.4.7|dmg-builder@26.18.1",
         "chargytransparenzsoftware@1.4.7|dotenv-expand@11.0.7",
         "chargytransparenzsoftware@1.4.7|dotenv@16.6.1",
         "chargytransparenzsoftware@1.4.7|ejs@3.1.10",
-        "chargytransparenzsoftware@1.4.7|electron-builder-squirrel-windows@26.18.0",
-        "chargytransparenzsoftware@1.4.7|electron-publish@26.18.0",
+        "chargytransparenzsoftware@1.4.7|electron-builder-squirrel-windows@26.18.1",
+        "chargytransparenzsoftware@1.4.7|electron-publish@26.18.1",
         "chargytransparenzsoftware@1.4.7|fs-extra@10.1.0",
         "chargytransparenzsoftware@1.4.7|hosted-git-info@4.1.0",
         "chargytransparenzsoftware@1.4.7|isbinaryfile@5.0.7",
@@ -28048,7 +27570,7 @@
         "chargytransparenzsoftware@1.4.7|plist@3.1.0",
         "chargytransparenzsoftware@1.4.7|proper-lockfile@4.1.2",
         "chargytransparenzsoftware@1.4.7|resedit@1.7.2",
-        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|semver@7.7.4",
+        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|semver@7.7.4",
         "chargytransparenzsoftware@1.4.7|tar@7.5.22",
         "chargytransparenzsoftware@1.4.7|temp-file@3.4.0",
         "chargytransparenzsoftware@1.4.7|tiny-async-pool@1.3.0",
@@ -28057,62 +27579,62 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|@electron/get@3.1.0",
+      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|@electron/get@3.1.0",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
-        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|env-paths@2.2.1",
-        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|@electron/get@3.1.0|fs-extra@8.1.0",
+        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|env-paths@2.2.1",
+        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|@electron/get@3.1.0|fs-extra@8.1.0",
         "chargytransparenzsoftware@1.4.7|global-agent@3.0.0",
         "chargytransparenzsoftware@1.4.7|got@11.8.6",
         "chargytransparenzsoftware@1.4.7|progress@2.0.3",
-        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|@electron/get@3.1.0|semver@6.3.2",
+        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|@electron/get@3.1.0|semver@6.3.2",
         "chargytransparenzsoftware@1.4.7|sumchecker@3.0.1"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|@electron/get@3.1.0|fs-extra@8.1.0",
+      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|@electron/get@3.1.0|fs-extra@8.1.0",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|graceful-fs@4.2.11",
-        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|jsonfile@4.0.0",
-        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|universalify@0.1.2"
+        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|jsonfile@4.0.0",
+        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|universalify@0.1.2"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|@electron/get@3.1.0|semver@6.3.2"
+      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|@electron/get@3.1.0|semver@6.3.2"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|@noble/hashes@1.8.0"
+      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|@noble/hashes@1.8.0"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|ci-info@4.3.1"
+      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|ci-info@4.3.1"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|semver@7.7.4"
+      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|semver@7.7.4"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|env-paths@2.2.1"
+      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|env-paths@2.2.1"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|jsonfile@4.0.0",
+      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|jsonfile@4.0.0",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|graceful-fs@4.2.11"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0|universalify@0.1.2"
+      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|universalify@0.1.2"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|builder-util-runtime@9.7.0",
+      "ref": "chargytransparenzsoftware@1.4.7|builder-util-runtime@9.7.1",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
         "chargytransparenzsoftware@1.4.7|sax@1.6.1"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|builder-util@26.16.0",
+      "ref": "chargytransparenzsoftware@1.4.7|builder-util@26.18.1",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@types/debug@4.1.13",
-        "chargytransparenzsoftware@1.4.7|builder-util-runtime@9.7.0",
+        "chargytransparenzsoftware@1.4.7|builder-util-runtime@9.7.1",
         "chargytransparenzsoftware@1.4.7|chalk@4.1.2",
         "chargytransparenzsoftware@1.4.7|cross-spawn@7.0.6",
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
@@ -28120,7 +27642,7 @@
         "chargytransparenzsoftware@1.4.7|http-proxy-agent@7.0.2",
         "chargytransparenzsoftware@1.4.7|https-proxy-agent@7.0.6",
         "chargytransparenzsoftware@1.4.7|js-yaml@4.3.2",
-        "chargytransparenzsoftware@1.4.7|sanitize-filename@1.6.4",
+        "chargytransparenzsoftware@1.4.7|sanitize-filename@1.6.5",
         "chargytransparenzsoftware@1.4.7|source-map-support@0.5.21",
         "chargytransparenzsoftware@1.4.7|stat-mode@1.0.0",
         "chargytransparenzsoftware@1.4.7|temp-file@3.4.0",
@@ -28138,10 +27660,10 @@
       "ref": "chargytransparenzsoftware@1.4.7|ci-info@4.4.0"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|dmg-builder@26.18.0",
+      "ref": "chargytransparenzsoftware@1.4.7|dmg-builder@26.18.1",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0",
-        "chargytransparenzsoftware@1.4.7|builder-util@26.16.0",
+        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1",
+        "chargytransparenzsoftware@1.4.7|builder-util@26.18.1",
         "chargytransparenzsoftware@1.4.7|fs-extra@10.1.0",
         "chargytransparenzsoftware@1.4.7|js-yaml@4.3.2"
       ]
@@ -28174,21 +27696,6 @@
         "chargytransparenzsoftware@1.4.7|y18n@5.0.8",
         "chargytransparenzsoftware@1.4.7|yargs-parser@21.1.1"
       ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|debug@4.4.3",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|ms@2.1.3"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|electron-is-accelerator@0.1.2"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|keyboardevent-from-electron-accelerator@2.0.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|keyboardevents-areequal@0.2.2"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|@electron-internal/extract-zip@1.0.8"
@@ -28230,7 +27737,7 @@
       "ref": "chargytransparenzsoftware@1.4.7|@eslint-community/eslint-utils@4.10.1",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@eslint-community/eslint-utils@4.10.1|eslint-visitor-keys@3.4.3",
-        "chargytransparenzsoftware@1.4.7|eslint@10.14.0"
+        "chargytransparenzsoftware@1.4.7|eslint@10.15.0"
       ]
     },
     {
@@ -28240,11 +27747,18 @@
       "ref": "chargytransparenzsoftware@1.4.7|@eslint-community/regexpp@4.12.2"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@eslint/config-array@0.23.5",
+      "ref": "chargytransparenzsoftware@1.4.7|@eslint/config-array@0.23.6",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@eslint/object-schema@3.0.5",
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
-        "chargytransparenzsoftware@1.4.7|minimatch@10.2.6"
+        "chargytransparenzsoftware@1.4.7|@eslint/config-array@0.23.6|minimatch@11.0.9"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@eslint/config-array@0.23.6|minimatch@11.0.9",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|@isaacs/nonrecursive-glob-match@1.1.0",
+        "chargytransparenzsoftware@1.4.7|brace-expansion@5.1.0"
       ]
     },
     {
@@ -28299,6 +27813,12 @@
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|cross-spawn@7.0.6|isexe@2.0.0"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|debug@4.4.3",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|ms@2.1.3"
+      ]
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|escape-string-regexp@4.0.0"
@@ -28371,12 +27891,6 @@
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|json-stable-stringify-without-jsonify@1.0.1"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|minimatch@10.2.6",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|brace-expansion@5.0.12"
-      ]
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|natural-compare@1.4.0"
@@ -28495,62 +28009,48 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|readable-stream@3.6.2",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|inherits@2.0.4",
-        "chargytransparenzsoftware@1.4.7|string_decoder@1.3.0",
-        "chargytransparenzsoftware@1.4.7|util-deprecate@1.0.2"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|builtin-status-codes@3.0.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|xtend@4.0.2"
-    },
-    {
       "ref": "chargytransparenzsoftware@1.4.7|picomatch@4.0.7"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/eslint-plugin@8.72.1",
+      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/eslint-plugin@8.74.0",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@eslint-community/regexpp@4.12.2",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/parser@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/scope-manager@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/type-utils@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/utils@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/visitor-keys@8.72.1",
-        "chargytransparenzsoftware@1.4.7|eslint@10.14.0",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/eslint-plugin@8.72.1|ignore@7.0.14",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/parser@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/scope-manager@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/type-utils@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/utils@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/visitor-keys@8.74.0",
+        "chargytransparenzsoftware@1.4.7|eslint@10.15.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/eslint-plugin@8.74.0|ignore@7.0.17",
         "chargytransparenzsoftware@1.4.7|natural-compare@1.4.0",
         "chargytransparenzsoftware@1.4.7|ts-api-utils@2.5.0",
         "chargytransparenzsoftware@1.4.7|typescript@6.0.3"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/eslint-plugin@8.72.1|ignore@7.0.14"
+      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/eslint-plugin@8.74.0|ignore@7.0.17"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/parser@8.72.1",
+      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/parser@8.74.0",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/scope-manager@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/visitor-keys@8.72.1",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/scope-manager@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/visitor-keys@8.74.0",
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
-        "chargytransparenzsoftware@1.4.7|eslint@10.14.0",
+        "chargytransparenzsoftware@1.4.7|eslint@10.15.0",
         "chargytransparenzsoftware@1.4.7|typescript@6.0.3"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.72.1",
+      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.74.0",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/project-service@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/tsconfig-utils@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/visitor-keys@8.72.1",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/project-service@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/tsconfig-utils@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/visitor-keys@8.74.0",
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
-        "chargytransparenzsoftware@1.4.7|minimatch@10.2.6",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.74.0|minimatch@11.0.9",
         "chargytransparenzsoftware@1.4.7|semver@7.8.6",
         "chargytransparenzsoftware@1.4.7|tinyglobby@0.2.17",
         "chargytransparenzsoftware@1.4.7|ts-api-utils@2.5.0",
@@ -28558,21 +28058,21 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/utils@8.72.1",
+      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.74.0|minimatch@11.0.9",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@eslint-community/eslint-utils@4.10.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/scope-manager@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.72.1",
-        "chargytransparenzsoftware@1.4.7|eslint@10.14.0",
-        "chargytransparenzsoftware@1.4.7|typescript@6.0.3"
+        "chargytransparenzsoftware@1.4.7|@isaacs/nonrecursive-glob-match@1.1.0",
+        "chargytransparenzsoftware@1.4.7|brace-expansion@5.1.0"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|qs@6.17.1",
+      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/utils@8.74.0",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|es-define-property@1.0.1",
-        "chargytransparenzsoftware@1.4.7|side-channel@1.1.1"
+        "chargytransparenzsoftware@1.4.7|@eslint-community/eslint-utils@4.10.1",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/scope-manager@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.74.0",
+        "chargytransparenzsoftware@1.4.7|eslint@10.15.0",
+        "chargytransparenzsoftware@1.4.7|typescript@6.0.3"
       ]
     },
     {
@@ -28899,7 +28399,7 @@
       "ref": "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|commander@5.1.0",
-        "chargytransparenzsoftware@1.4.7|glob@7.2.3",
+        "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|glob@7.2.3",
         "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|minimatch@3.1.5"
       ]
     },
@@ -28907,13 +28407,24 @@
       "ref": "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|commander@5.1.0"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|minimatch@3.1.5",
+      "ref": "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|glob@7.2.3",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|brace-expansion@1.1.21"
+        "chargytransparenzsoftware@1.4.7|fs.realpath@1.0.0",
+        "chargytransparenzsoftware@1.4.7|inflight@1.0.6",
+        "chargytransparenzsoftware@1.4.7|inherits@2.0.4",
+        "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|minimatch@3.1.5",
+        "chargytransparenzsoftware@1.4.7|once@1.4.0",
+        "chargytransparenzsoftware@1.4.7|path-is-absolute@1.0.1"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|brace-expansion@1.1.21",
+      "ref": "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|minimatch@3.1.5",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|brace-expansion@1.1.22"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|brace-expansion@1.1.22",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@electron/asar@3.4.1|balanced-match@1.0.2",
         "chargytransparenzsoftware@1.4.7|concat-map@0.0.1"
@@ -28975,7 +28486,7 @@
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@malept/cross-spawn-promise@2.0.0",
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
-        "chargytransparenzsoftware@1.4.7|node-abi@4.40.0",
+        "chargytransparenzsoftware@1.4.7|node-abi@4.43.0",
         "chargytransparenzsoftware@1.4.7|node-api-version@0.2.1",
         "chargytransparenzsoftware@1.4.7|node-gyp@12.4.0",
         "chargytransparenzsoftware@1.4.7|read-binary-file-arch@1.0.6"
@@ -29004,11 +28515,11 @@
     {
       "ref": "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|minimatch@9.0.9",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|brace-expansion@2.1.7"
+        "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|brace-expansion@2.1.8"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|brace-expansion@2.1.7",
+      "ref": "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|brace-expansion@2.1.8",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|balanced-match@1.0.2"
       ]
@@ -29080,20 +28591,20 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|electron-builder-squirrel-windows@26.18.0",
+      "ref": "chargytransparenzsoftware@1.4.7|electron-builder-squirrel-windows@26.18.1",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.0",
-        "chargytransparenzsoftware@1.4.7|builder-util@26.16.0",
+        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1",
+        "chargytransparenzsoftware@1.4.7|builder-util@26.18.1",
         "chargytransparenzsoftware@1.4.7|electron-winstaller@5.4.0"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|electron-publish@26.18.0",
+      "ref": "chargytransparenzsoftware@1.4.7|electron-publish@26.18.1",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@types/fs-extra@9.0.13",
         "chargytransparenzsoftware@1.4.7|aws4@1.13.2",
-        "chargytransparenzsoftware@1.4.7|builder-util-runtime@9.7.0",
-        "chargytransparenzsoftware@1.4.7|builder-util@26.16.0",
+        "chargytransparenzsoftware@1.4.7|builder-util-runtime@9.7.1",
+        "chargytransparenzsoftware@1.4.7|builder-util@26.18.1",
         "chargytransparenzsoftware@1.4.7|chalk@4.1.2",
         "chargytransparenzsoftware@1.4.7|form-data@4.0.6",
         "chargytransparenzsoftware@1.4.7|fs-extra@10.1.0",
@@ -29109,6 +28620,12 @@
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|isbinaryfile@5.0.7"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|minimatch@10.2.6",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|brace-expansion@5.1.0"
+      ]
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|pkijs@3.4.3",
@@ -29223,7 +28740,7 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|sanitize-filename@1.6.4",
+      "ref": "chargytransparenzsoftware@1.4.7|sanitize-filename@1.6.5",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|truncate-utf8-bytes@1.0.2"
       ]
@@ -29292,9 +28809,6 @@
       "ref": "chargytransparenzsoftware@1.4.7|yargs-parser@21.1.1"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|ms@2.1.3"
-    },
-    {
       "ref": "chargytransparenzsoftware@1.4.7|env-paths@3.0.0"
     },
     {
@@ -29341,6 +28855,9 @@
       ]
     },
     {
+      "ref": "chargytransparenzsoftware@1.4.7|ms@2.1.3"
+    },
+    {
       "ref": "chargytransparenzsoftware@1.4.7|@types/esrecurse@4.3.1"
     },
     {
@@ -29382,7 +28899,10 @@
       "ref": "chargytransparenzsoftware@1.4.7|is-extglob@2.1.1"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|brace-expansion@5.0.12",
+      "ref": "chargytransparenzsoftware@1.4.7|@isaacs/nonrecursive-glob-match@1.1.0"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|brace-expansion@5.1.0",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|balanced-match@4.0.4"
       ]
@@ -29474,37 +28994,28 @@
       "ref": "chargytransparenzsoftware@1.4.7|readdirp@5.1.1"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|string_decoder@1.3.0",
+      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/scope-manager@8.74.0",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|safe-buffer@5.2.1"
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/visitor-keys@8.74.0"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|util-deprecate@1.0.2"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/scope-manager@8.72.1",
+      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/type-utils@8.74.0",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/visitor-keys@8.72.1"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/type-utils@8.72.1",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/utils@8.72.1",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/utils@8.74.0",
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
-        "chargytransparenzsoftware@1.4.7|eslint@10.14.0",
+        "chargytransparenzsoftware@1.4.7|eslint@10.15.0",
         "chargytransparenzsoftware@1.4.7|ts-api-utils@2.5.0",
         "chargytransparenzsoftware@1.4.7|typescript@6.0.3"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/visitor-keys@8.72.1",
+      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/visitor-keys@8.74.0",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.72.1",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.74.0",
         "chargytransparenzsoftware@1.4.7|eslint-visitor-keys@5.0.1"
       ]
     },
@@ -29515,34 +29026,21 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.72.1"
+      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.74.0"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/project-service@8.72.1",
+      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/project-service@8.74.0",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/tsconfig-utils@8.72.1",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.72.1",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/tsconfig-utils@8.74.0",
+        "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.74.0",
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
         "chargytransparenzsoftware@1.4.7|typescript@6.0.3"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/tsconfig-utils@8.72.1",
+      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/tsconfig-utils@8.74.0",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|typescript@6.0.3"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|es-define-property@1.0.1"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|side-channel@1.1.1",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|es-errors@1.3.0",
-        "chargytransparenzsoftware@1.4.7|object-inspect@1.13.4",
-        "chargytransparenzsoftware@1.4.7|side-channel-list@1.0.1",
-        "chargytransparenzsoftware@1.4.7|side-channel-map@1.0.1",
-        "chargytransparenzsoftware@1.4.7|side-channel-weakmap@1.0.2"
       ]
     },
     {
@@ -29843,31 +29341,7 @@
       "ref": "chargytransparenzsoftware@1.4.7|cssesc@3.0.0"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|glob@7.2.3",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|fs.realpath@1.0.0",
-        "chargytransparenzsoftware@1.4.7|inflight@1.0.6",
-        "chargytransparenzsoftware@1.4.7|inherits@2.0.4",
-        "chargytransparenzsoftware@1.4.7|glob@7.2.3|minimatch@3.1.5",
-        "chargytransparenzsoftware@1.4.7|once@1.4.0",
-        "chargytransparenzsoftware@1.4.7|path-is-absolute@1.0.1"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|glob@7.2.3|minimatch@3.1.5",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|glob@7.2.3|brace-expansion@1.1.21"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|glob@7.2.3|brace-expansion@1.1.21",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|glob@7.2.3|balanced-match@1.0.2",
-        "chargytransparenzsoftware@1.4.7|concat-map@0.0.1"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|glob@7.2.3|balanced-match@1.0.2"
+      "ref": "chargytransparenzsoftware@1.4.7|util-deprecate@1.0.2"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|global-agent@3.0.0",
@@ -29913,7 +29387,7 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|node-abi@4.40.0",
+      "ref": "chargytransparenzsoftware@1.4.7|node-abi@4.43.0",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|semver@7.8.6"
       ]
@@ -29970,11 +29444,11 @@
     {
       "ref": "chargytransparenzsoftware@1.4.7|dir-compare@4.2.0|minimatch@3.1.5",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|dir-compare@4.2.0|brace-expansion@1.1.21"
+        "chargytransparenzsoftware@1.4.7|dir-compare@4.2.0|brace-expansion@1.1.22"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|dir-compare@4.2.0|brace-expansion@1.1.21",
+      "ref": "chargytransparenzsoftware@1.4.7|dir-compare@4.2.0|brace-expansion@1.1.22",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|dir-compare@4.2.0|balanced-match@1.0.2",
         "chargytransparenzsoftware@1.4.7|concat-map@0.0.1"
@@ -30247,41 +29721,6 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|safe-buffer@5.2.1"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|es-errors@1.3.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|object-inspect@1.13.4"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|side-channel-list@1.0.1",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|es-errors@1.3.0",
-        "chargytransparenzsoftware@1.4.7|object-inspect@1.13.4"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|side-channel-map@1.0.1",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|call-bound@1.0.4",
-        "chargytransparenzsoftware@1.4.7|es-errors@1.3.0",
-        "chargytransparenzsoftware@1.4.7|get-intrinsic@1.3.0",
-        "chargytransparenzsoftware@1.4.7|object-inspect@1.13.4"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|side-channel-weakmap@1.0.2",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|call-bound@1.0.4",
-        "chargytransparenzsoftware@1.4.7|es-errors@1.3.0",
-        "chargytransparenzsoftware@1.4.7|get-intrinsic@1.3.0",
-        "chargytransparenzsoftware@1.4.7|object-inspect@1.13.4",
-        "chargytransparenzsoftware@1.4.7|side-channel-map@1.0.1"
-      ]
-    },
-    {
       "ref": "chargytransparenzsoftware@1.4.7|@jridgewell/resolve-uri@3.1.2"
     },
     {
@@ -30423,7 +29862,7 @@
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@npmcli/fs@4.0.0",
         "chargytransparenzsoftware@1.4.7|fs-minipass@3.0.3",
-        "chargytransparenzsoftware@1.4.7|cacache@19.0.1|glob@10.5.0",
+        "chargytransparenzsoftware@1.4.7|glob@10.5.0",
         "chargytransparenzsoftware@1.4.7|cacache@19.0.1|lru-cache@10.4.3",
         "chargytransparenzsoftware@1.4.7|minipass-collect@2.0.1",
         "chargytransparenzsoftware@1.4.7|minipass-flush@1.0.7",
@@ -30436,33 +29875,7 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|cacache@19.0.1|glob@10.5.0",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|foreground-child@3.3.1",
-        "chargytransparenzsoftware@1.4.7|jackspeak@3.4.3",
-        "chargytransparenzsoftware@1.4.7|cacache@19.0.1|minimatch@9.0.9",
-        "chargytransparenzsoftware@1.4.7|minipass@7.1.3",
-        "chargytransparenzsoftware@1.4.7|package-json-from-dist@1.0.1",
-        "chargytransparenzsoftware@1.4.7|path-scurry@1.11.1"
-      ]
-    },
-    {
       "ref": "chargytransparenzsoftware@1.4.7|cacache@19.0.1|lru-cache@10.4.3"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|cacache@19.0.1|minimatch@9.0.9",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|cacache@19.0.1|brace-expansion@2.1.7"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|cacache@19.0.1|brace-expansion@2.1.7",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|cacache@19.0.1|balanced-match@1.0.2"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|cacache@19.0.1|balanced-match@1.0.2"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|http-cache-semantics@4.3.0"
@@ -30551,6 +29964,9 @@
         "chargytransparenzsoftware@1.4.7|inherits@2.0.4",
         "chargytransparenzsoftware@1.4.7|readable-stream@3.6.2"
       ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|safe-buffer@5.2.1"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|fs.realpath@1.0.0"
@@ -30694,11 +30110,11 @@
     {
       "ref": "chargytransparenzsoftware@1.4.7|filelist@1.0.6|minimatch@5.1.9",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|filelist@1.0.6|brace-expansion@2.1.7"
+        "chargytransparenzsoftware@1.4.7|filelist@1.0.6|brace-expansion@2.1.8"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|filelist@1.0.6|brace-expansion@2.1.7",
+      "ref": "chargytransparenzsoftware@1.4.7|filelist@1.0.6|brace-expansion@2.1.8",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|filelist@1.0.6|balanced-match@1.0.2"
       ]
@@ -30805,28 +30221,6 @@
       "ref": "chargytransparenzsoftware@1.4.7|qified@0.10.1|hookified@2.2.0"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|call-bound@1.0.4",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|call-bind-apply-helpers@1.0.2",
-        "chargytransparenzsoftware@1.4.7|get-intrinsic@1.3.0"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|get-intrinsic@1.3.0",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|call-bind-apply-helpers@1.0.2",
-        "chargytransparenzsoftware@1.4.7|es-define-property@1.0.1",
-        "chargytransparenzsoftware@1.4.7|es-errors@1.3.0",
-        "chargytransparenzsoftware@1.4.7|es-object-atoms@1.1.2",
-        "chargytransparenzsoftware@1.4.7|function-bind@1.1.2",
-        "chargytransparenzsoftware@1.4.7|get-proto@1.0.1",
-        "chargytransparenzsoftware@1.4.7|gopd@1.2.0",
-        "chargytransparenzsoftware@1.4.7|has-symbols@1.1.0",
-        "chargytransparenzsoftware@1.4.7|hasown@2.0.4",
-        "chargytransparenzsoftware@1.4.7|math-intrinsics@1.1.0"
-      ]
-    },
-    {
       "ref": "chargytransparenzsoftware@1.4.7|isobject@3.0.1"
     },
     {
@@ -30854,6 +30248,32 @@
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|minipass@7.1.3"
       ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|glob@10.5.0",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|foreground-child@3.3.1",
+        "chargytransparenzsoftware@1.4.7|jackspeak@3.4.3",
+        "chargytransparenzsoftware@1.4.7|glob@10.5.0|minimatch@9.0.9",
+        "chargytransparenzsoftware@1.4.7|minipass@7.1.3",
+        "chargytransparenzsoftware@1.4.7|package-json-from-dist@1.0.1",
+        "chargytransparenzsoftware@1.4.7|path-scurry@1.11.1"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|glob@10.5.0|minimatch@9.0.9",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|glob@10.5.0|brace-expansion@2.1.8"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|glob@10.5.0|brace-expansion@2.1.8",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|glob@10.5.0|balanced-match@1.0.2"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|glob@10.5.0|balanced-match@1.0.2"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|minipass-collect@2.0.1",
@@ -30920,6 +30340,14 @@
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|fs-constants@1.0.0"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|readable-stream@3.6.2",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|inherits@2.0.4",
+        "chargytransparenzsoftware@1.4.7|string_decoder@1.3.0",
+        "chargytransparenzsoftware@1.4.7|util-deprecate@1.0.2"
+      ]
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|concat-map@0.0.1"
@@ -31009,11 +30437,56 @@
     {
       "ref": "chargytransparenzsoftware@1.4.7|rimraf@2.6.3",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|glob@7.2.3"
+        "chargytransparenzsoftware@1.4.7|rimraf@2.6.3|glob@7.2.3"
       ]
     },
     {
+      "ref": "chargytransparenzsoftware@1.4.7|rimraf@2.6.3|glob@7.2.3",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|fs.realpath@1.0.0",
+        "chargytransparenzsoftware@1.4.7|inflight@1.0.6",
+        "chargytransparenzsoftware@1.4.7|inherits@2.0.4",
+        "chargytransparenzsoftware@1.4.7|rimraf@2.6.3|minimatch@3.1.5",
+        "chargytransparenzsoftware@1.4.7|once@1.4.0",
+        "chargytransparenzsoftware@1.4.7|path-is-absolute@1.0.1"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|rimraf@2.6.3|minimatch@3.1.5",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|rimraf@2.6.3|brace-expansion@1.1.22"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|rimraf@2.6.3|brace-expansion@1.1.22",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|rimraf@2.6.3|balanced-match@1.0.2",
+        "chargytransparenzsoftware@1.4.7|concat-map@0.0.1"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|rimraf@2.6.3|balanced-match@1.0.2"
+    },
+    {
       "ref": "chargytransparenzsoftware@1.4.7|delayed-stream@1.0.0"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|es-errors@1.3.0"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|get-intrinsic@1.3.0",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|call-bind-apply-helpers@1.0.2",
+        "chargytransparenzsoftware@1.4.7|es-define-property@1.0.1",
+        "chargytransparenzsoftware@1.4.7|es-errors@1.3.0",
+        "chargytransparenzsoftware@1.4.7|es-object-atoms@1.1.2",
+        "chargytransparenzsoftware@1.4.7|function-bind@1.1.2",
+        "chargytransparenzsoftware@1.4.7|get-proto@1.0.1",
+        "chargytransparenzsoftware@1.4.7|gopd@1.2.0",
+        "chargytransparenzsoftware@1.4.7|has-symbols@1.1.0",
+        "chargytransparenzsoftware@1.4.7|hasown@2.0.4",
+        "chargytransparenzsoftware@1.4.7|math-intrinsics@1.1.0"
+      ]
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|has-tostringtag@1.0.2",
@@ -31052,35 +30525,6 @@
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|@keyv/serialize@1.1.1"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|call-bind-apply-helpers@1.0.2",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|es-errors@1.3.0",
-        "chargytransparenzsoftware@1.4.7|function-bind@1.1.2"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|es-object-atoms@1.1.2",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|es-errors@1.3.0"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|get-proto@1.0.1",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|dunder-proto@1.0.1",
-        "chargytransparenzsoftware@1.4.7|es-object-atoms@1.1.2"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|gopd@1.2.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|has-symbols@1.1.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|math-intrinsics@1.1.0"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|socks@2.8.10",
@@ -31126,6 +30570,12 @@
       ]
     },
     {
+      "ref": "chargytransparenzsoftware@1.4.7|string_decoder@1.3.0",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|safe-buffer@5.2.1"
+      ]
+    },
+    {
       "ref": "chargytransparenzsoftware@1.4.7|define-properties@1.2.1",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|define-data-property@1.1.4",
@@ -31134,15 +30584,39 @@
       ]
     },
     {
+      "ref": "chargytransparenzsoftware@1.4.7|gopd@1.2.0"
+    },
+    {
       "ref": "chargytransparenzsoftware@1.4.7|json-buffer@3.0.1"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|dunder-proto@1.0.1",
+      "ref": "chargytransparenzsoftware@1.4.7|call-bind-apply-helpers@1.0.2",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|call-bind-apply-helpers@1.0.2",
         "chargytransparenzsoftware@1.4.7|es-errors@1.3.0",
-        "chargytransparenzsoftware@1.4.7|gopd@1.2.0"
+        "chargytransparenzsoftware@1.4.7|function-bind@1.1.2"
       ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|es-define-property@1.0.1"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|es-object-atoms@1.1.2",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|es-errors@1.3.0"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|get-proto@1.0.1",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|dunder-proto@1.0.1",
+        "chargytransparenzsoftware@1.4.7|es-object-atoms@1.1.2"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|has-symbols@1.1.0"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|math-intrinsics@1.1.0"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|ip-address@10.7.5"
@@ -31211,6 +30685,14 @@
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|object-keys@1.1.1"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|dunder-proto@1.0.1",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|call-bind-apply-helpers@1.0.2",
+        "chargytransparenzsoftware@1.4.7|es-errors@1.3.0",
+        "chargytransparenzsoftware@1.4.7|gopd@1.2.0"
+      ]
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|string-width@4.2.3#2",

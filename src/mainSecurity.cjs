@@ -6,7 +6,7 @@
 // boundary unit-testable without starting Electron (see tests/mainSecurity.test.ts).
 
 const path = require('path');
-const { pathToFileURL } = require('url');
+const { pathToFileURL } = require('node:url');
 
 function normalizePath(fileName) {
 
