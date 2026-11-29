@@ -154,20 +154,16 @@
                                     <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/sass/dart-sass/blob/main/LICENSE">Copyright &copy; 2016, Google Inc.<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
+                                    <div class="name">@open-charging-cloud/chargy-gui <span id="chargyGUI"></span></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/OpenChargingCloud/ChargyGUI.TS/blob/main/LICENSE">Copyright &copy; 2018-2026 GraphDefined GmbH<br />AGPL v3.0 License</button></div>
+                                </div>
+                                <div class="lib">
                                     <div class="name">@open-charging-cloud/chargy-core <span id="chargyCore"></span></div>
                                     <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/OpenChargingCloud/ChargyCore.TS/blob/main/LICENSE">Copyright &copy; GraphDefined GmbH<br />AGPL v3.0 License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">@open-charging-cloud/totp <span id="openChargingCloudTOTP"></span></div>
                                     <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/OpenChargingCloud/ChargyCore.TS/blob/main/LICENSE">Copyright &copy; GraphDefined GmbH<br />Apache v2.0 License</button></div>
-                                </div>
-                                <div class="lib">
-                                    <div class="name">moment <span id="momentJS"></span></div>
-                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/moment/moment/blob/develop/LICENSE">Copyright &copy; JS Foundation and other contributors<br />MIT License</button></div>
-                                </div>
-                                <div class="lib">
-                                    <div class="name">elliptic <span id="elliptic"></span></div>
-                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/indutny/elliptic">Copyright &copy; Fedor Indutny, 2014<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">@noble/curves <span id="nobleCurves"></span></div>
@@ -188,10 +184,6 @@
                                 <div class="lib">
                                     <div class="name">@vanaheimr/metrological-cbor <span id="vanaheimrMetrologicalCBOR"></span></div>
                                     <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/Vanaheimr/MetrologicalCBOR.TS">Copyright &copy; 2026 GraphDefined GmbH<br />Apache License v2.0</button></div>
-                                </div>
-                                <div class="lib">
-                                    <div class="name">secp224k1 1.0.0</div>
-                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/CraigglesO/elliptic-curve-signature-algo/blob/master/LICENSE">Copyright &copy; Craig OConnor, Achim Friedland<br />MIT License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">pdfjs-dist <span id="pdfjsdist"></span></div>
@@ -216,10 +208,6 @@
                                 <div class="lib">
                                     <div class="name">buffer <span id="bufferLib"></span></div>
                                     <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/feross/buffer/blob/master/LICENSE">Copyright &copy; Feross Aboukhadijeh and contributors<br />MIT License</button></div>
-                                </div>
-                                <div class="lib">
-                                    <div class="name">asn1.js <span id="asn1JS"></span></div>
-                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/PeculiarVentures/ASN1.js/blob/master/LICENSE">Copyright &copy; 2015-2019, Peculiar Ventures<br />BSD License</button></div>
                                 </div>
                                 <div class="lib">
                                     <div class="name">base32-decode <span id="base32Decode"></span></div>
@@ -260,8 +248,8 @@
                                 Die SHA256/512-Hash-Funktionen werden durch die <button type="button" class="linkButton" data-external-url="https://nodejs.org/api/crypto.html">Node.js Crypto API</button> realisiert. Diese nutzen intern die <button type="button" class="linkButton" data-external-url="https://github.com/openssl/openssl">OpenSSL-Bibliothek</button> des jeweils aktuellen Node.js-Frameworks.
                             </p>
                             <p>
-                                <span data-i18n-key="aboutECCIntro">Elliptische Kurven Kryptographie wird durch</span> <button type="button" class="linkButton" data-external-url="https://github.com/indutny/elliptic">elliptic</button> <span data-i18n-key="aboutECCAnd">und einer angepassten Implementierung der</span> <button type="button" class="linkButton" data-external-url="https://github.com/CraigglesO/elliptic-curve-signature-algo">secp224k1-Kurve</button> <span data-i18n-key="aboutECCOutro">realisiert.
-                                Hierbei kommen je nach Verfahren und Ladestations- bzw. Smart-Meter-Hersteller unterschiedliche elliptische Kurven zum Einsatz.</span>
+                                <span data-i18n-key="aboutECCIntro">Elliptische-Kurven- und Post-Quanten-Kryptographie werden durch</span> <button type="button" class="linkButton" data-external-url="https://github.com/paulmillr/noble-curves">@noble/curves</button> <span data-i18n-key="aboutECCAnd">und</span> <button type="button" class="linkButton" data-external-url="https://github.com/paulmillr/noble-post-quantum">@noble/post-quantum</button> <span data-i18n-key="aboutECCOutro">realisiert.
+                                Hierbei kommen je nach Verfahren und Ladestations- bzw. Smart-Meter-Hersteller unterschiedliche kryptographische Verfahren zum Einsatz.</span>
                             </p>
                             <p>
                                 <span data-i18n-key="aboutDocumentation">Weitere Details zu den internen Datenstrukturen und Abläufen von Chargy gibt es auf</span> <button type="button" class="linkButton" data-external-url="https://github.com/OpenChargingCloud/ChargyDesktopApp/tree/master/documentation">GitHub</button>.

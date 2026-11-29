@@ -1,4 +1,4 @@
-import {readLiveSessionDocument} from '@open-charging-cloud/chargy-core';
+import {readLiveSessionDocument} from '@open-charging-cloud/chargy-gui';
 import {observeRejectedLiveCandidate,restoreObservedLive,prepareLivePOIState,originalLiveInput,checkLivePOISession} from './livePOISession';
 import type {LivePOIState,LivePOICheck} from './livePOISession';
 /*
@@ -32,30 +32,31 @@ import {
     verifyHistoricalOCMFSession,
     readOCMFSessionPriceContext,
     verifyOCMFPriceStart,
-    compareOCMFPriceRates
-}                                       from '@open-charging-cloud/chargy-core'
-import * as chargyLib                   from '@open-charging-cloud/chargy-core'
+    compareOCMFPriceRates,
+    renderMeasurementValueDetails,
+    SessionElementRegistry,
+    setDefaultPOIFetch
+}                                       from '@open-charging-cloud/chargy-gui'
+import * as chargyLib                   from '@open-charging-cloud/chargy-gui'
 
-// import { Chargy }                       from '@open-charging-cloud/chargy-core'
-// import { readQRCodeTextFromImageData }  from '@open-charging-cloud/chargy-core'
-// import * as chargyInterfaces            from '@open-charging-cloud/chargy-core'
-// import * as chargeTransparencyRecord    from '@open-charging-cloud/chargy-core'
-// import * as chargeTransparencyLiveLink  from '@open-charging-cloud/chargy-core'
-// import * as publicKeyInfo               from '@open-charging-cloud/chargy-core'
-// import * as chargyLib                   from '@open-charging-cloud/chargy-core'
-// import { toSessionVerificationResults } from '@open-charging-cloud/chargy-core'
+// import { Chargy }                       from '@open-charging-cloud/chargy-gui'
+// import { readQRCodeTextFromImageData }  from '@open-charging-cloud/chargy-gui'
+// import * as chargyInterfaces            from '@open-charging-cloud/chargy-gui'
+// import * as chargeTransparencyRecord    from '@open-charging-cloud/chargy-gui'
+// import * as chargeTransparencyLiveLink  from '@open-charging-cloud/chargy-gui'
+// import * as publicKeyInfo               from '@open-charging-cloud/chargy-gui'
+// import * as chargyLib                   from '@open-charging-cloud/chargy-gui'
+// import { toSessionVerificationResults } from '@open-charging-cloud/chargy-gui'
 import Chart                            from 'chart.js/auto';
 import type { Plugin, TooltipItem }     from 'chart.js';
-import corePackageJson                  from '@open-charging-cloud/chargy-core/package.json'
+import guiPackageJson                   from '@open-charging-cloud/chargy-gui/package.json'
+import corePackageJson                  from '@open-charging-cloud/chargy-gui/core/package.json'
 
 import stringify                        from 'safe-stable-stringify';
 import Decimal                          from 'decimal.js';
-import * as elliptic                    from 'elliptic';
-import moment                           from 'moment';
-import base32Decode                     from 'base32-decode';
-import * as asn1                        from 'asn1.js';
 import * as L                           from 'leaflet';
 import { getMimeTypeFromFileName }      from './fileTypes';
+import { poiFetch }                     from './poiFetch';
 import 'leaflet.awesome-markers';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import '../css/chargy.scss';
@@ -117,19 +118,19 @@ import { TrustStore, trustAnchorStorageId } from './trustStore';
 import { TrustManagement }             from './trustManagement';
 import {POIWitnessTrustStore} from './poiWitnessTrust';
 import {loadPricePublicationReceipts} from './pricePublicationData';
-import {pricePublicationOfferHashes,PriceStatement} from '@open-charging-cloud/wwcp-poi';
+import {pricePublicationOfferHashes,PriceStatement} from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import { bundledTrustedPublicKeys }    from './bundledTrustedPublicKeys';
 import type { StoredTrustAnchor }      from './trustStore';
 import { findTrustAnchorImport }       from './trustAnchorImport';
 import { downloadTrustAnchorData, parseTrustAnchorData, validateTrustAnchorData, validateHistoricalReferenceData } from './trustAnchorData';
 import type { LoadedTrustAnchorData, StoredTrustAnchorData } from './trustAnchorData';
 import { renderTrustAnchorData }       from './trustAnchorDataView';
-import { replaceSessionPOIEvidence, evidenceForSession, exportSessionPOIEvidence, liveEVSEId, readSessionPOIEvidence, sessionEVSEId } from './sessionPOIData';
+import { replaceSessionPOIEvidence, evidenceForSession, exportSessionPOIEvidence, hasSessionPOIContext, liveEVSEId, readSessionPOIEvidence, sessionEVSEId } from './sessionPOIData';
 import type { SessionPOIEvidence } from './sessionPOIData';
 import { SessionPOIPanel } from './sessionPOIPanel';
 import { POITrustService, POIHistoryError } from './poiTrustContext';
-import { parseJSON, isObject, TrustAnchor, parseSessionPriceEvidence, parseHistoricalMeterEvidence, HISTORICAL_METER_EVIDENCE_CONTEXT } from '@open-charging-cloud/wwcp-poi';
-import type {JSONValue} from '@open-charging-cloud/wwcp-poi';
+import { parseJSON, isObject, TrustAnchor, parseSessionPriceEvidence, parseHistoricalMeterEvidence, HISTORICAL_METER_EVIDENCE_CONTEXT } from '@open-charging-cloud/chargy-gui/wwcp-poi';
+import type {JSONValue} from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import {loadSessionPriceEvidence} from './sessionPriceData';
 import type {SessionPriceDocument} from './sessionPriceData';
 import type {SessionPriceCheck} from './sessionPricePanel';
@@ -678,11 +679,8 @@ export class ChargyApp {
 
     private readonly map:                                L.Map;
 
-    private readonly elliptic:                           typeof elliptic;
-    private readonly moment:                             typeof moment;
     private readonly chargy:                             Chargy;
-    private readonly asn1:                               typeof asn1;
-    private readonly base32Decode:                       typeof base32Decode;
+    private readonly sessionElements:                    SessionElementRegistry = new SessionElementRegistry();
 
     public           appEdition:                         string                            = "";
     public           copyright:                          string                            = "";
@@ -880,15 +878,6 @@ export class ChargyApp {
 
         //#endregion
 
-        //#region Load JavaScript libraries
-
-        this.elliptic                                 = elliptic;
-        this.moment                                   = moment;
-        this.asn1                                     = asn1;
-        this.base32Decode                             = base32Decode;
-
-        //#endregion
-
         //#region Set up the GUI
 
         this.appDiv                                   = document.getElementById('app')                                      as HTMLDivElement;
@@ -1046,14 +1035,11 @@ export class ChargyApp {
 
         //#endregion
 
+        setDefaultPOIFetch(poiFetch);
+
         this.chargy                                   = new Chargy(
                                                             this.i18n,
-                                                            [ this.UILanguage ],
-                                                            this.elliptic,
-                                                            this.moment,
-                                                            this.asn1,
-                                                            this.base32Decode,
-                                                            this.showPKIDetails.bind(this)
+                                                            [ this.UILanguage ]
                                                         );
 
 
@@ -1100,24 +1086,22 @@ export class ChargyApp {
 
         if (this.packageJson.dependencies)
         {
-            (this.openSourceLibsDiv.querySelector("#chargyCore")             as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@open-charging-cloud/chargy-core");
+            (this.openSourceLibsDiv.querySelector("#chargyGUI")              as HTMLSpanElement).textContent = guiPackageJson.version;
+            (this.openSourceLibsDiv.querySelector("#chargyCore")             as HTMLSpanElement).textContent = corePackageJson.version;
             (this.openSourceLibsDiv.querySelector("#openChargingCloudTOTP")  as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@open-charging-cloud/totp");
-            (this.openSourceLibsDiv.querySelector("#elliptic")               as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "elliptic");
-            (this.openSourceLibsDiv.querySelector("#nobleCurves")            as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@noble/curves");
+            (this.openSourceLibsDiv.querySelector("#nobleCurves")            as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "@noble/curves");
             (this.openSourceLibsDiv.querySelector("#nobleHashes")            as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@noble/hashes");
-            (this.openSourceLibsDiv.querySelector("#noblePostQuantum")       as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@noble/post-quantum");
+            (this.openSourceLibsDiv.querySelector("#noblePostQuantum")       as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "@noble/post-quantum");
             (this.openSourceLibsDiv.querySelector("#vanaheimrCOSE")          as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@vanaheimr/cose");
             (this.openSourceLibsDiv.querySelector("#vanaheimrMetrologicalCBOR") as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@vanaheimr/metrological-cbor");
-            (this.openSourceLibsDiv.querySelector("#momentJS")               as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "moment");
             (this.openSourceLibsDiv.querySelector("#pdfjsdist")              as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "pdfjs-dist");
-            (this.openSourceLibsDiv.querySelector("#seekBzip")               as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "seek-bzip");
-            (this.openSourceLibsDiv.querySelector("#fileType")               as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "file-type");
-            (this.openSourceLibsDiv.querySelector("#isURLSuperb")            as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "is-url-superb");
-            (this.openSourceLibsDiv.querySelector("#jsQR")                   as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "jsqr");
+            (this.openSourceLibsDiv.querySelector("#seekBzip")               as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "seek-bzip");
+            (this.openSourceLibsDiv.querySelector("#fileType")               as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "file-type");
+            (this.openSourceLibsDiv.querySelector("#isURLSuperb")            as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "is-url-superb");
+            (this.openSourceLibsDiv.querySelector("#jsQR")                   as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "jsqr");
             (this.openSourceLibsDiv.querySelector("#bufferLib")              as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "buffer");
             (this.openSourceLibsDiv.querySelector("#fontAwesome")            as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@fortawesome/fontawesome-free");
-            (this.openSourceLibsDiv.querySelector("#asn1JS")                 as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "asn1.js");
-            (this.openSourceLibsDiv.querySelector("#base32Decode")           as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "base32-decode");
+            (this.openSourceLibsDiv.querySelector("#base32Decode")           as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "base32-decode");
             (this.openSourceLibsDiv.querySelector("#safeStableStringify")    as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "safe-stable-stringify");
             (this.openSourceLibsDiv.querySelector("#leafletJS")              as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "leaflet");
             (this.openSourceLibsDiv.querySelector("#leafletAwesomeMarkers")  as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "leaflet.awesome-markers");
@@ -1396,7 +1380,10 @@ export class ChargyApp {
 
                                             const releaseDateDiv = headlineDiv.appendChild(document.createElement('div'));
                                             releaseDateDiv.className   = "releaseDate";
-                                            releaseDateDiv.textContent = chargyLib.parseUTC(version.releaseDate).format("ll");
+                                            const parsedReleaseDate    = chargyLib.parseUTC(version.releaseDate);
+                                            releaseDateDiv.textContent = Number.isFinite(parsedReleaseDate.getTime())
+                                                                             ? new Intl.DateTimeFormat(this.UILanguage, { dateStyle: "medium" }).format(parsedReleaseDate)
+                                                                             : "Invalid date";
 
                                             const descriptionDiv = versionDiv.appendChild(document.createElement('div'));
                                             descriptionDiv.className   = "description";
@@ -2203,7 +2190,6 @@ export class ChargyApp {
 
         this.UILanguage = language;
         this.chargy.SetUILanguages([ language ]);
-        this.moment.locale(language);
         chargyLib.setUILocale(language);
 
         if (persist)
@@ -3397,11 +3383,7 @@ export class ChargyApp {
 
             const Input        = JSON.stringify(toCheck);
             const sha256value  = await chargyLib.sha256(Input);
-            // secp256k1 comes from @noble/curves through ChargyCore, not from
-            // elliptic: same curve, same CompatibleCurve interface, but a
-            // maintained implementation. elliptic stays in the tree for
-            // secp192r1 alone, which @noble/curves does not provide - and
-            // which is the only thing this application still asks it for.
+            // secp256k1 verification is provided by @noble/curves through ChargyCore.
             const result       = chargyLib.createCompatibleCurve('secp256k1').
                                         keyFromPublic(signature.publicKey, 'hex').
                                         verify       (sha256value,
@@ -4231,7 +4213,7 @@ export class ChargyApp {
         // And the verdict over all of it, in the corner of the card - the same
         // badge a charge transparency record carries.
         this.appendLiveLinkVerificationStatus(liveLinkDiv, LiveLink, MeterValues);
-        if (chargingSession === undefined) {
+        if (chargingSession === undefined && this.hasSessionPOIContext(LiveLink)) {
             try {
                 const evseId = liveEVSEId(chargyLib.asJSONObject(LiveLink.chargingStation));
                 if (typeof LiveLink['@id'] !== 'string') throw new Error('Missing live session identity');
@@ -5735,8 +5717,8 @@ export class ChargyApp {
         descriptionDiv.id         = "description";
         descriptionDiv.innerText  = this.chargy.GetLocalizedText(CTR.description) ?? this.chargy.GetLocalizedMessage("All charging sessions");
 
-        const ctrBeginText        = CTR.begin != null ? chargyLib.parseUTC(CTR.begin).format('dddd, D. MMMM YYYY') : null;
-        const ctrEndText          = CTR.end   != null ? chargyLib.parseUTC(CTR.end).  format('dddd, D. MMMM YYYY') : null;
+        const ctrBeginText        = CTR.begin != null ? chargyLib.formatLocalDate(CTR.begin, this.UILanguage) : null;
+        const ctrEndText          = CTR.end   != null ? chargyLib.formatLocalDate(CTR.end,   this.UILanguage) : null;
 
         if (typeof(ctrBeginText) === "string") {
             const beginDiv = this.chargingSessionScreenDiv.appendChild(document.createElement('div'));
@@ -5775,7 +5757,7 @@ export class ChargyApp {
 
                 const chargingSessionDiv    = createDiv(chargingSessionsDiv, "chargingSession");
                 chargingSession.ctr         = CTR;
-                chargingSession.GUI         = chargingSessionDiv;
+                this.sessionElements.set(chargingSession, chargingSessionDiv);
                 const selectChargingSession = (): void => {
 
                     const AllChargingSessionsDivs = document.getElementsByClassName("chargingSession");
@@ -5809,8 +5791,8 @@ export class ChargyApp {
                             const durationMs = endUTC.valueOf() - chargyLib.parseUTC(chargingSession.begin).valueOf();
 
                             dateText += " - " +
-                                        (Math.floor(durationMs / 86_400_000) > 0 ? endUTC.format("dddd") + " " : "") +
-                                        endUTC.format('HH:mm:ss') +
+                                        (Math.floor(durationMs / 86_400_000) > 0 ? chargyLib.formatLocalWeekday(endUTC, this.UILanguage) + " " : "") +
+                                        chargyLib.formatLocalTimeHMS(endUTC) +
                                         this.chargy.GetLocalizedMessage("timeSuffix");
 
                         }
@@ -6522,8 +6504,9 @@ export class ChargyApp {
             }
 
             // If there is at least one charging session show its details at once...
-            if (CTR.chargingSessions.length >= 1)
-                CTR.chargingSessions[0]?.GUI?.click();
+            const firstChargingSession = CTR.chargingSessions[0];
+            if (firstChargingSession !== undefined)
+                this.sessionElements.get(firstChargingSession)?.click();
 
             if (this.minlat ==  1000 &&
                 this.maxlat == -1000 &&
@@ -6685,7 +6668,7 @@ export class ChargyApp {
     private formatChargingProgressTimestamp(timestamp: number): string
     {
 
-        return chargyLib.parseUTC(new Date(timestamp).toISOString()).format('HH:mm:ss');
+        return chargyLib.formatLocalTimeHMS(new Date(timestamp));
 
     }
 
@@ -7164,17 +7147,31 @@ export class ChargyApp {
 
     //#endregion
 
+    private hasSessionPOIContext(owner: object): boolean {
+        return hasSessionPOIContext(this.sessionPOISources.get(owner), this.livePOIStates.get(owner) !== undefined);
+    }
+
     private mountSessionPOI(parent: HTMLElement, owner: object, evseId: string | undefined, sessionId: string, count: number,
         sourceSession?: chargeTransparencyRecord.IChargingSession): void {
         this.sessionPOIPanel?.dispose(); this.sessionPOIPanel = null;
-        const root = parent.appendChild(document.createElement('section'));
-        root.className = 'sessionPOI';
+        const sources   = this.sessionPOISources.get(owner) ?? [];
+        const liveState = this.livePOIStates.get(owner);
+        if (!hasSessionPOIContext(sources, liveState !== undefined))
+            return;
         if (evseId === undefined) {
+            const invalid = sources.find(item => item.error !== undefined);
+            if (invalid !== undefined)
+                throw new Error(invalid.error);
+            const root = parent.appendChild(document.createElement('section'));
+            root.className = 'sessionPOI';
             root.appendChild(document.createElement('p')).textContent = this.chargy.GetLocalizedMessage('poiSessionNoEVSE');
             return;
         }
-        const liveState=this.livePOIStates.get(owner);
-        const evidence = evidenceForSession(this.sessionPOISources.get(owner) ?? [], evseId, sessionId, count);
+        const evidence = evidenceForSession(sources, evseId, sessionId, count);
+        if (evidence === undefined && liveState === undefined)
+            return;
+        const root = parent.appendChild(document.createElement('section'));
+        root.className = 'sessionPOI';
         let priceDocument:SessionPriceDocument|undefined=evidence?.priceEvidence===undefined?undefined:{
             text:evidence.priceEvidence,origin:evidence.priceSource?.origin??'embedded',sourceURL:evidence.priceSource?.sourceURL??'input:session',receivedAt:evidence.priceSource?.receivedAt??new Date().toISOString()
         };
@@ -7354,7 +7351,7 @@ export class ChargyApp {
             clearElement(this.detailedInfosDiv);
             try {
                 const owner = this.currentChargeTransparencyLiveLink ?? this.currentChargeTransparencyRecord;
-                if (owner !== null)
+                if (owner !== null && this.hasSessionPOIContext(owner))
                     this.mountSessionPOI(this.detailedInfosDiv, owner, sessionEVSEId(chargingSession), chargyLib.asString(this.currentChargeTransparencyLiveLink?.['@id'])??chargingSession['@id'],
                         this.currentChargeTransparencyLiveLink === null ? this.currentChargeTransparencyRecord?.chargingSessions?.length ?? 0 : 1, chargingSession);
             }
@@ -7632,7 +7629,7 @@ export class ChargyApp {
 
                                 const startTimestmapDiv        = chargingPeriodRow.appendChild(document.createElement('div'));
                                 startTimestmapDiv.classList.add("startTimestamp");
-                                startTimestmapDiv.textContent  = chargyLib.parseUTC(chargingPeriod.startTimestamp).format('DD.MM.YYYY HH:mm:ss');
+                                startTimestmapDiv.textContent  = chargyLib.formatLocalDateTimeNumeric(chargingPeriod.startTimestamp);
 
                                 const periodMs = chargyLib.parseUTC(chargingPeriod.endTimestamp  ??
                                                                     chargingPeriod.stopTimestamp ??
@@ -7860,7 +7857,7 @@ export class ChargyApp {
                             //#region Show the timestamp
 
                             createDiv(measurementValueDiv, "timestamp",
-                                      chargyLib.parseUTC(measurementValue.timestamp).format('HH:mm:ss') +
+                                      chargyLib.formatLocalTimeHMS(measurementValue.timestamp) +
                                       this.chargy.GetLocalizedMessage("timeSuffix"));
 
                             //#endregion
@@ -8288,19 +8285,24 @@ export class ChargyApp {
 
         //#endregion
 
-        measurementValue.method.ViewMeasurement(measurementValue,
-                                                errorDiv,
-                                                introDiv,
-
-                                                cryptoDataDiv,
-                                                bufferDiv,
-                                                hashedBufferDiv,
-                                                publicKeyDiv,
-                                                signatureExpectedDiv,
-
-                                                signatureCheckDiv).
+        renderMeasurementValueDetails(
+            measurementValue,
+            {
+                errorDiv,
+                introDiv,
+                infoDiv:                cryptoDataDiv,
+                bufferValue:            bufferDiv,
+                hashedBufferValue:      hashedBufferDiv,
+                publicKeyValue:         publicKeyDiv,
+                signatureExpectedValue: signatureExpectedDiv,
+                signatureCheckValue:    signatureCheckDiv
+            },
+            {
+                onShowPKIDetails: this.showPKIDetails.bind(this)
+            }
+        ).
             then(viewError => {
-                // ViewMeasurement returns an Error when the measurement itself could not be rendered.
+                // renderMeasurementValueDetails returns an Error when the measurement itself could not be rendered.
                 if (viewError)
                     doError(viewError.message);
             }).

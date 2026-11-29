@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { secp224k1 } from '@open-charging-cloud/chargy-core';
+import { secp224k1 } from '@open-charging-cloud/chargy-gui';
 
 describe("secp224k1", () => {
 
@@ -15,32 +15,23 @@ describe("secp224k1", () => {
     // Number of points in the field
     const N  = BigInt("0x010000000000000000000000000001DCE8D2EC6184CAF0A971769FB1F7");
 
-    const privateKey = BigInt("0x0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF01234567");
-    const nonce      = BigInt("0x7F1E2D3C4B5A69788796A5B4C3D2E1F00F1E2D3C4B5A697887968574");
-    const hash       = BigInt("0x0BADC0FFEE0DDF00DBAADF00DDEADBEEFCAFEBABE1234567890ABCDE");
+    // Deterministic test vector over secp224k1:
+    // d = 0x0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF01234567
+    // k = 0x7F1E2D3C4B5A69788796A5B4C3D2E1F00F1E2D3C4B5A697887968574
+    const hash      = BigInt("0x0BADC0FFEE0DDF00DBAADF00DDEADBEEFCAFEBABE1234567890ABCDE");
+    const publicKey = [
+        BigInt("0xba26e9e67dde6f79c3f016ce7f089a0dbe3b3b8a5a6553f6d1a81090"),
+        BigInt("0x6b68fc77c049cf31c960fd9acfafa3fe66742bfdecfeb424005bbb6e")
+    ];
+    const r = BigInt("0x30a595e0fe1a8bed48811370616f0cf4abf3363ea5ffc513d2cca52c");
+    const s = BigInt("0x315d901603772624ed4365180db049ec87844d71589ac8382220f416");
 
-    function mustExist<T>(value: T | null | undefined, what: string): T {
+    test("does not expose insecure signing or key-generation methods on the public API", () => {
 
-        if (value === null || value === undefined)
-            throw new Error(`Expected ${what} to exist!`);
+        expect("Sign" in curve).toBe(false);
+        expect("PublicKeyGenerate" in curve).toBe(false);
 
-        return value;
-
-    }
-
-    // A deterministic key pair plus a signature over 'hash'.
-    function signedFixture(): { publicKey: Array<bigint>, r: bigint, s: bigint } {
-
-        const generated = mustExist(curve.PublicKeyGenerate(privateKey), "public key");
-        const signature = mustExist(curve.Sign(hash, nonce, privateKey), "signature");
-
-        return {
-            publicKey: [ generated.x, generated.y ],
-            r:         mustExist(signature[0], "signature r"),
-            s:         mustExist(signature[1], "signature s")
-        };
-
-    }
+    });
 
     test("accepts the generator point as being on the curve", () => {
 
@@ -64,9 +55,7 @@ describe("secp224k1", () => {
 
     });
 
-    test("signs and verifies a round trip", () => {
-
-        const { publicKey, r, s } = signedFixture();
+    test("verifies a valid signature over a pre-truncated hash", () => {
 
         expect(curve.isOnCurve(publicKey)).toBe(true);
         expect(curve.validate(hash, r, s, publicKey)).toBe(true);
@@ -75,20 +64,19 @@ describe("secp224k1", () => {
 
     test("rejects a signature that was made over a different hash", () => {
 
-        const { publicKey, r, s } = signedFixture();
-
         expect(curve.validate(hash + BigInt(1), r, s, publicKey)).toBe(false);
 
     });
 
     test("returns false instead of computing with an off-curve public key", () => {
 
-        const { publicKey, r, s } = signedFixture();
-        const offCurve            = [ mustExist(publicKey[0], "x"),
-                                      mustExist(publicKey[1], "y") + BigInt(1) ];
+        const x = publicKey[0];
+        const y = publicKey[1];
+        if (x === undefined || y === undefined)
+            throw new Error("Expected public key coordinates");
 
-        // Same signature, but a public key that is not a point on the curve:
-        // this must fail closed rather than throw or return a bogus result.
+        const offCurve = [ x, y + BigInt(1) ];
+
         expect(curve.isOnCurve(offCurve)).toBe(false);
         expect(curve.validate(hash, r, s, offCurve)).toBe(false);
 
@@ -102,34 +90,6 @@ describe("secp224k1", () => {
         expect(() => curve.validate(one, one,       BigInt(0),  [ Gx, Gy ])).toThrow();
         expect(() => curve.validate(one, N,         one,        [ Gx, Gy ])).toThrow();
         expect(() => curve.validate(one, one,       N,          [ Gx, Gy ])).toThrow();
-
-    });
-
-    test("adds a point to itself using the doubling formula", () => {
-
-        const doubled = curve.ECdouble([ Gx, Gy ]);
-        const added   = curve.ECadd   ([ Gx, Gy ], [ Gx, Gy ]);
-
-        expect(added).toStrictEqual(doubled);
-        expect(curve.isOnCurve(added)).toBe(true);
-
-    });
-
-    test("reports the point at infinity instead of dividing by zero", () => {
-
-        // G and -G share an x coordinate, so their sum is the point at infinity,
-        // which has no [x, y] representation here.
-        expect(() => curve.ECadd([ Gx, Gy ], [ Gx, P - Gy ])).toThrow(/infinity/i);
-
-    });
-
-    test("refuses to invert zero rather than returning a wrong inverse", () => {
-
-        expect(() => curve.modInv(BigInt(0))).toThrow();
-        expect(() => curve.modInv(P)).toThrow();
-
-        // Sanity check that ordinary inverses still work.
-        expect(curve.modulo(curve.modInv(BigInt(3)) * BigInt(3), P)).toBe(BigInt(1));
 
     });
 

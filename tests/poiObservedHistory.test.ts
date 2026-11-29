@@ -1,8 +1,8 @@
 import {readFileSync} from 'node:fs';
 import {describe,expect,test,vi} from 'vitest';
-import {IsAChargeTransparencyRecord,readOCMFSessionPriceContext} from '@open-charging-cloud/chargy-core';
-import {parseJSON,prettyJSON,TrustAnchor,ChargingStationProof,stationVersionObservation} from '@open-charging-cloud/wwcp-poi';
-import type {JSONObject,JSONValue} from '@open-charging-cloud/wwcp-poi';
+import {IsAChargeTransparencyRecord,readOCMFSessionPriceContext} from '@open-charging-cloud/chargy-gui';
+import {parseJSON,prettyJSON,TrustAnchor,ChargingStationProof,stationVersionObservation} from '@open-charging-cloud/chargy-gui/wwcp-poi';
+import type {JSONObject,JSONValue} from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import {POITrustService} from '../src/ts/poiTrustContext';
 import {MemoryWitnessPolicy} from '../src/ts/poiWitnessTrust';
 import {MemoryPOIObservedHistory,POIObservedHistoryStore} from '../src/ts/poiObservedHistory';

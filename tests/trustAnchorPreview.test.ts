@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { TrustAnchor } from '@open-charging-cloud/wwcp-poi';
+import { TrustAnchor } from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import { parseScannedTrustAnchor } from '../src/ts/trustAnchorPreview';
 
 const holders = [ [ '11'.repeat(32), '22'.repeat(32) ], [ '33'.repeat(32) ] ];

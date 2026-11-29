@@ -4,7 +4,7 @@ import {
     SetTimestamp32,
     meterTimeZone,
     timeZoneOffsetMinutes
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 
 // EMH and GDF meters sign their own local time, so the bytes that go into the
 // signed buffer must depend on the record alone. A charge transparency record

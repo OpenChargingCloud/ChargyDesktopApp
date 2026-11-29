@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { ChargyInterfaces as chargyInterfaces } from "@open-charging-cloud/chargy-core";
-import type { IDocumentSignaturesResult, IDocumentSignatureResult } from "@open-charging-cloud/chargy-core";
+import { ChargyInterfaces as chargyInterfaces } from "@open-charging-cloud/chargy-gui";
+import type { IDocumentSignaturesResult, IDocumentSignatureResult } from "@open-charging-cloud/chargy-gui";
 
 import {
     documentSignatureState,

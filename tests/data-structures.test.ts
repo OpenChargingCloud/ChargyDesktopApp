@@ -15,17 +15,17 @@ import {
     isISessionCryptoResult2,
     IsAPublicKeyXY,
     IsAPublicKey
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 import {
     isIFileInfo
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 import {
     IsAChargeTransparencyRecord,
     IsASessionCryptoResult
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 import {
     IsAPublicKeyLookup
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 
 import {
   OBIS2Hex,
@@ -37,7 +37,7 @@ import {
   measurementName2human,
   parseHexString,
   parseOBIS
-} from "@open-charging-cloud/chargy-core";
+} from "@open-charging-cloud/chargy-gui";
 
 import {
   sampleChargeTransparencyRecord,

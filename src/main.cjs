@@ -40,7 +40,7 @@ const {
     transportAllowanceWarnings
 }                                                                = require('./buildFlags.cjs');
 const cliI18N                                                    = require('./i18n_CLI.json');
-const coreI18N                                                   = require('@open-charging-cloud/chargy-core/i18n.json');
+const coreI18N                                                   = require('@open-charging-cloud/chargy-gui/i18n.json');
 const desktopI18N                                                = require('./i18n.json');
 const rendererI18N                                               = {
     ...coreI18N,

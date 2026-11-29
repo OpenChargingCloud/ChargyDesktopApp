@@ -6,7 +6,9 @@ const MinimizerPlugin      = require('minimizer-webpack-plugin');
 const packageLock          = require('./package-lock.json');
 
 const chargyCoreNpmIntegrity =
-  packageLock.packages?.['node_modules/@open-charging-cloud/chargy-core']?.integrity ?? '';
+  packageLock.packages?.['node_modules/@open-charging-cloud/chargy-core']?.integrity
+  ?? packageLock.packages?.['node_modules/@open-charging-cloud/chargy-gui/node_modules/@open-charging-cloud/chargy-core']?.integrity
+  ?? '';
 
 /**
  * pdfjs-dist 6.2.108 uses private fields inside dynamic WASM imports. Terser
@@ -70,7 +72,10 @@ module.exports = [
           {
             test: /\.js$/,
             enforce: 'pre',
-            include: path.resolve(__dirname, 'node_modules/@open-charging-cloud/chargy-core'),
+            include: [
+              path.resolve(__dirname, 'node_modules/@open-charging-cloud/chargy-gui'),
+              path.resolve(__dirname, 'node_modules/@open-charging-cloud/chargy-core')
+            ],
             use: ['source-map-loader']
           },
           {
@@ -108,10 +113,6 @@ module.exports = [
             }
           }
         ]
-      },
-      externals: {
-        'asn1':         'asn1.js',
-        'base32decode': 'base32-decode'
       },
       plugins: [
         new webpack.DefinePlugin({

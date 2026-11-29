@@ -6,9 +6,9 @@ import { tmpdir }                 from "node:os";
 import { join }                   from "node:path";
 import type { Server }            from "node:http";
 import { beforeAll, describe, expect, test } from "vitest";
-import { Chargy } from '@open-charging-cloud/chargy-core';
-import type { IChargeTransparencyRecord } from '@open-charging-cloud/chargy-core';
-import coreI18n  from "@open-charging-cloud/chargy-core/i18n.json";
+import { Chargy } from '@open-charging-cloud/chargy-gui';
+import type { IChargeTransparencyRecord } from '@open-charging-cloud/chargy-gui';
+import coreI18n  from "@open-charging-cloud/chargy-gui/i18n.json";
 import localI18n from "../src/i18n.json";
 import {
     createTestChargy,

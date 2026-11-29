@@ -1,26 +1,20 @@
 import { readFileSync } from "node:fs";
 import { DOMParser } from "@oozcitak/dom";
 import { describe, expect, test, vi } from "vitest";
-import { Chargy } from "@open-charging-cloud/chargy-core";
+import { Chargy } from "@open-charging-cloud/chargy-gui";
 import {
     IsAChargeTransparencyRecord,
     isaListNameContext,
     parseEDL40,
     SessionVerificationResult,
     VerificationResult
-} from "@open-charging-cloud/chargy-core";
+} from "@open-charging-cloud/chargy-gui";
 import type {
     IFileInfo
-} from "@open-charging-cloud/chargy-core";
+} from "@open-charging-cloud/chargy-gui";
 import {
     createTestChargy
 } from "./chargyTestRuntime";
-
-vi.mock("pdfjs-dist", async () => {
-    const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
-    pdfjs.GlobalWorkerOptions.workerSrc = "pdfjs-dist/legacy/build/pdf.worker.mjs";
-    return pdfjs;
-});
 
 vi.stubGlobal("window", {
     navigator: {

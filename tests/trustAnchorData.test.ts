@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { TrustAnchor } from '@open-charging-cloud/wwcp-poi';
+import { TrustAnchor } from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import { downloadTrustAnchorData, keyStatementURL, parseTrustAnchorData, validateTrustAnchorData } from '../src/ts/trustAnchorData';
 import { trustAnchorStorageId } from '../src/ts/trustStore';
 import type { StoredTrustAnchor } from '../src/ts/trustStore';

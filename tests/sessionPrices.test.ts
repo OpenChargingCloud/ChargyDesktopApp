@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test, vi } from 'vitest';
-import { IsAChargeTransparencyRecord, readOCMFSessionPriceContext, verifyOCMFPriceStart, compareOCMFPriceRates } from '@open-charging-cloud/chargy-core';
-import { parseJSON, parseSessionPriceEvidence, parseHistoricalMeterEvidence, HISTORICAL_METER_EVIDENCE_CONTEXT, SESSION_PRICE_EVIDENCE_CONTEXT, prettyJSON } from '@open-charging-cloud/wwcp-poi';
+import { IsAChargeTransparencyRecord, readOCMFSessionPriceContext, verifyOCMFPriceStart, compareOCMFPriceRates } from '@open-charging-cloud/chargy-gui';
+import { parseJSON, parseSessionPriceEvidence, parseHistoricalMeterEvidence, HISTORICAL_METER_EVIDENCE_CONTEXT, SESSION_PRICE_EVIDENCE_CONTEXT, prettyJSON } from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import { readSessionPOIEvidence, exportSessionPOIEvidence } from '../src/ts/sessionPOIData';
 import {TestPOITrustService as POITrustService} from './poiTestService';
 import { trustAnchorStorageId } from '../src/ts/trustStore';
 import { loadSessionPriceEvidence } from '../src/ts/sessionPriceData';
 import { verifyChargeData, createVerificationChargy } from './testHelper';
-import type { IChargingSession, Chargy, IOCMFSessionPriceContext } from '@open-charging-cloud/chargy-core';
-import type { SessionPriceEvidence } from '@open-charging-cloud/wwcp-poi';
+import type { IChargingSession, Chargy, IOCMFSessionPriceContext } from '@open-charging-cloud/chargy-gui';
+import type { SessionPriceEvidence } from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import type { StoredTrustAnchor } from '../src/ts/trustStore';
 
 const fixture=(name:string):string=>readFileSync(new URL(`./fixtures/POIPrices/${name}.chargy`,import.meta.url),'utf8');

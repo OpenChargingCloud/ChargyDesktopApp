@@ -1,8 +1,8 @@
 import {readFileSync} from 'node:fs';
 import {afterEach,beforeEach,describe,expect,test,vi} from 'vitest';
-import {TrustAnchor,parseJSON,KeyStatement} from '@open-charging-cloud/wwcp-poi';
-import type {JSONObject} from '@open-charging-cloud/wwcp-poi';
-import {IsAChargeTransparencyLiveLink} from '@open-charging-cloud/chargy-core';
+import {TrustAnchor,parseJSON,KeyStatement} from '@open-charging-cloud/chargy-gui/wwcp-poi';
+import type {JSONObject} from '@open-charging-cloud/chargy-gui/wwcp-poi';
+import {IsAChargeTransparencyLiveLink} from '@open-charging-cloud/chargy-gui';
 import {POITrustService} from '../src/ts/poiTrustContext';
 import {MemoryWitnessPolicy} from '../src/ts/poiWitnessTrust';
 import {MemoryPOIObservedHistory} from '../src/ts/poiObservedHistory';

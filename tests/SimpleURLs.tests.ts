@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, test, vi } from "vitest";
 
-import type { IFileInfo, SimpleURL } from "@open-charging-cloud/chargy-core";
-import { Chargy, IsAURL, IsValidURL, URLContext } from "@open-charging-cloud/chargy-core";
+import type { IFileInfo, SimpleURL } from "@open-charging-cloud/chargy-gui";
+import { Chargy, IsAURL, IsValidURL, URLContext } from "@open-charging-cloud/chargy-gui";
 
 // The flat index carries two unrelated IURL types. The one the URL module and
 // chargyApp work with is the one behind the SimpleURL namespace.

@@ -12,7 +12,7 @@ import {
     verifyJSONMessageSignatureResults,
     verifyJSONMessageSignatures,
     verifyJSONSignature
-} from "@open-charging-cloud/chargy-core";
+} from "@open-charging-cloud/chargy-gui";
 import { parseSignedJSONMessage } from "./chargyTestRuntime";
 
 describe("CryptoUtils", () => {

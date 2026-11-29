@@ -29,8 +29,8 @@
 // running, so half of what would be a defect in a finished record is simply the
 // normal state here.
 
-import { ChargyInterfaces as chargyInterfaces } from '@open-charging-cloud/chargy-core';
-import type { IDocumentSignaturesResult }       from '@open-charging-cloud/chargy-core';
+import { ChargyInterfaces as chargyInterfaces } from '@open-charging-cloud/chargy-gui';
+import type { IDocumentSignaturesResult }       from '@open-charging-cloud/chargy-gui';
 
 
 /** What the badge over a live link says. */

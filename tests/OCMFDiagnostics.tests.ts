@@ -1,10 +1,10 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { OCMF, Chargy }    from "@open-charging-cloud/chargy-core";
-import type { IError }     from "@open-charging-cloud/chargy-core";
+import { OCMF, Chargy }    from "@open-charging-cloud/chargy-gui";
+import type { IError }     from "@open-charging-cloud/chargy-gui";
 
 import { createTestChargy, mergeI18NDictionaries } from "./chargyTestRuntime";
-import coreI18n  from "@open-charging-cloud/chargy-core/i18n.json";
+import coreI18n  from "@open-charging-cloud/chargy-gui/i18n.json";
 import localI18n from "../src/i18n.json";
 
 vi.stubGlobal("window", {

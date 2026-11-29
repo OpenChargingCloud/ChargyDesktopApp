@@ -9,7 +9,7 @@ import {
     type IOCMFMeasurementValue,
     type IPTBContainer,
     type IPTBValidationError
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 import { createTestChargy } from './chargyTestRuntime';
 
 

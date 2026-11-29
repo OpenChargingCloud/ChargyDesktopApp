@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test, vi } from 'vitest';
-import { IsAChargeTransparencyRecord, OCMF, ocmfSessionMaterial, verifyOCMFSessionWithMeterKey } from '@open-charging-cloud/chargy-core';
-import { parseJSON } from '@open-charging-cloud/wwcp-poi';
+import { IsAChargeTransparencyRecord, OCMF, ocmfSessionMaterial, verifyOCMFSessionWithMeterKey } from '@open-charging-cloud/chargy-gui';
+import { parseJSON } from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import { verifyChargeData, createVerificationChargy } from './testHelper';
 import { readSessionPOIEvidence } from '../src/ts/sessionPOIData';
 import { trustAnchorStorageId } from '../src/ts/trustStore';
 import {TestPOITrustService as POITrustService} from './poiTestService';
-import type { IChargingSession, IOCMFSessionMaterial } from '@open-charging-cloud/chargy-core';
+import type { IChargingSession, IOCMFSessionMaterial } from '@open-charging-cloud/chargy-gui';
 import type { StoredTrustAnchor } from '../src/ts/trustStore';
 import type { Mock } from 'vitest';
 

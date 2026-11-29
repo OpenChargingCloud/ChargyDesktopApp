@@ -7,8 +7,8 @@ import {
     collectDocumentPublicKeys,
     verifyDocumentSignatures,
     verifyEmbeddedSignatures
-} from "@open-charging-cloud/chargy-core";
-import type { JSONObject } from "@open-charging-cloud/chargy-core";
+} from "@open-charging-cloud/chargy-gui";
+import type { JSONObject } from "@open-charging-cloud/chargy-gui";
 
 const currentDirectory = fileURLToPath(new URL(".", import.meta.url));
 

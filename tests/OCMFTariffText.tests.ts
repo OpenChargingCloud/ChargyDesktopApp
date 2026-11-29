@@ -6,7 +6,7 @@ import {
     tryParseOCMFBonnTariffText,
     type IOCMFBonnTariff,
     type IChargingTariffElement
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 
 
 function elementShape(element: IChargingTariffElement | undefined): unknown {

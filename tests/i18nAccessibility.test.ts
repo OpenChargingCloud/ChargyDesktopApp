@@ -8,7 +8,7 @@ import { makeKeyboardActivatable } from '../src/ts/domHelpers';
 
 const require   = createRequire(import.meta.url);
 const desktopI18N = require('../src/i18n.json') as Record<string, { de?: string; en?: string }>;
-const coreI18N    = require('@open-charging-cloud/chargy-core/i18n.json') as Record<string, { de?: string; en?: string }>;
+const coreI18N    = require('@open-charging-cloud/chargy-gui/i18n.json') as Record<string, { de?: string; en?: string }>;
 const mergedI18N: Record<string, { de?: string; en?: string }> = { ...coreI18N, ...desktopI18N };
 
 function localize(language: 'de' | 'en'): (key: string) => string {

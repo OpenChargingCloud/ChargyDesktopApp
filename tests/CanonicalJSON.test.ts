@@ -4,7 +4,7 @@ import {
     CanonicalJSONError,
     canonicalJSONBytes,
     canonicalJSONStringify
-} from "@open-charging-cloud/chargy-core";
+} from "@open-charging-cloud/chargy-gui";
 
 describe("CanonicalJSON", () => {
 

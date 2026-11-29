@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { CoseKey, CoseCurves } from '@vanaheimr/cose';
-import { toBase64, toHex } from '@open-charging-cloud/wwcp-poi';
+import { toBase64, toHex } from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import { parseTrustedPublicKeysJSONL } from '../src/ts/trustedPublicKeys';
 import { bundledTrustedPublicKeys } from '../src/ts/bundledTrustedPublicKeys';
 

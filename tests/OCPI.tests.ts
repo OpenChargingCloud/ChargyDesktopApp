@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import './testHelper';   // Mocks 'pdfjs-dist' and stubs 'window' before chargy.ts is imported!
-import { Chargy } from '@open-charging-cloud/chargy-core';
-import { OCPI, IsAChargeTransparencyRecord } from '@open-charging-cloud/chargy-core';
+import { Chargy } from '@open-charging-cloud/chargy-gui';
+import { OCPI, IsAChargeTransparencyRecord } from '@open-charging-cloud/chargy-gui';
 import { createTestChargy } from './chargyTestRuntime';
 
 

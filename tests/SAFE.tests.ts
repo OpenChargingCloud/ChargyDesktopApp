@@ -1,8 +1,8 @@
 import { DOMParser } from "@oozcitak/dom";
 import { describe, expect, test } from 'vitest';
 import { expectVerificationReport, expectArchiveVerificationReport } from './testHelper';
-import { Chargy } from '@open-charging-cloud/chargy-core';
-import { SAFEXML } from '@open-charging-cloud/chargy-core';
+import { Chargy } from '@open-charging-cloud/chargy-gui';
+import { SAFEXML } from '@open-charging-cloud/chargy-gui';
 import { createTestChargy } from './chargyTestRuntime';
 
 describe('SAFE Tests', () => {

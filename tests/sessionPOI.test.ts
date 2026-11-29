@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { createHash, createPublicKey, verify } from 'node:crypto';
 import { describe, expect, test } from 'vitest';
-import { IsAChargeTransparencyRecord } from '@open-charging-cloud/chargy-core';
-import { parseJSON, isObject, prettyJSON } from '@open-charging-cloud/wwcp-poi';
-import { verifyChargeData } from './testHelper';
-import { evidenceForSession, exportSessionPOIEvidence, readSessionPOIEvidence, sessionEVSEId } from '../src/ts/sessionPOIData';
+import { IsAChargeTransparencyLiveLink, IsAChargeTransparencyRecord } from '@open-charging-cloud/chargy-gui';
+import { parseJSON, isObject, prettyJSON } from '@open-charging-cloud/chargy-gui/wwcp-poi';
+import { verifyChargeData, verifyChargeDataFiles } from './testHelper';
+import { evidenceForSession, exportSessionPOIEvidence, hasSessionPOIContext, readSessionPOIEvidence, sessionEVSEId } from '../src/ts/sessionPOIData';
+import { originalLiveInput } from '../src/ts/livePOISession';
 import { createPOITrustContext } from '../src/ts/poiTrustContext';
 import { trustAnchorStorageId } from '../src/ts/trustStore';
-import { verifyChargingStation } from '@open-charging-cloud/wwcp-poi';
+import { verifyChargingStation } from '@open-charging-cloud/chargy-gui/wwcp-poi';
 
 const name = 'completed-session-with-evse-proof.chargy';
 const raw = readFileSync(new URL(`./fixtures/POISession/${name}`, import.meta.url), 'utf8');
@@ -91,5 +92,29 @@ describe('Completed session with genuine EVSE inclusion proof', () => {
         const roundTrip = readSessionPOIEvidence(exported)[0];
         expect(roundTrip?.document?.text).toBe(evidence[0].document?.text);
         expect(roundTrip?.bootstrap?.document.text).toBe(evidence[0].bootstrap?.document.text);
+    });
+
+    test('hides sessionPOI context for transparency records and binary QR live links without WWCP_POI data', async () => {
+        const pdfBytes = new Uint8Array(readFileSync(new URL('./fixtures/SAFE/SAFE-Testdata-02_withXMLNamespace.pdf', import.meta.url)));
+        const pdfFiles = [{ name: 'SAFE-Testdata-02_withXMLNamespace.pdf', type: 'application/pdf', data: pdfBytes }];
+        const pdfSources = readSessionPOIEvidence(pdfFiles);
+        expect(pdfSources).toEqual([]);
+        expect(hasSessionPOIContext(pdfSources, false)).toBe(false);
+
+        const pngBytes = new Uint8Array(readFileSync(new URL('./fixtures/ChargeTransparencyLive/ChargeTransparencyLiveLink_2.png', import.meta.url)));
+        const pngFiles = [{ name: 'ChargeTransparencyLiveLink_2.png', type: 'image/png', data: pngBytes }];
+        const pngSources = readSessionPOIEvidence(pngFiles);
+        expect(pngSources).toEqual([]);
+        expect(originalLiveInput(pngFiles)).toBeUndefined();
+        expect(hasSessionPOIContext(pngSources, false)).toBe(false);
+
+        const decoded = await verifyChargeDataFiles(pngFiles);
+        expect(IsAChargeTransparencyLiveLink(decoded)).toBe(true);
+
+        // Records with valid or malformed poiEvidence still surface sessionPOI context.
+        expect(hasSessionPOIContext(readSessionPOIEvidence(source), false)).toBe(true);
+        const malformed = readSessionPOIEvidence(raw.replace('"EVSEId": "DE*POI*E1*1"', '"EVSEId": "../escape"'));
+        expect(hasSessionPOIContext(malformed, false)).toBe(true);
+        expect(hasSessionPOIContext([], true)).toBe(true);
     });
 });

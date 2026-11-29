@@ -3,11 +3,11 @@ import { describe, expect, test } from "vitest";
 import {
     Chargy,
     IsAPublicKeyLookup
-} from "@open-charging-cloud/chargy-core";
+} from "@open-charging-cloud/chargy-gui";
 import type {
     IFileInfo,
     IPublicKeyLookup
-} from "@open-charging-cloud/chargy-core";
+} from "@open-charging-cloud/chargy-gui";
 import { createTestChargy } from "./chargyTestRuntime";
 
 

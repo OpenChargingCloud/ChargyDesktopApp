@@ -4,7 +4,7 @@ import {
     IsAChargeTransparencyRecord,
     parseOCMFBonnTariffText,
     type IMeasurement
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 import { calculateBETTariffTotal } from '../src/ts/betTariffCosts';
 import { verifyChargeData } from './testHelper';
 

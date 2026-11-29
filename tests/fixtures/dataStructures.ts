@@ -5,22 +5,22 @@ import {
     SessionVerificationResult,
     SignatureFormats,
     VerificationResult
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 
 import type {
     IChargeTransparencyRecord,
     IMeasurement,
     IMeasurementValue
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 import type {
     IPublicKey,
     IPublicKeyLookup
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 import type {
     ICryptoResult,
     IFileInfo,
     ISessionCryptoResult
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 
 export function samplePublicKeyInfo(overrides: Partial<IPublicKey> = {}): IPublicKey {
   return {

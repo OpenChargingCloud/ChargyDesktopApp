@@ -1,12 +1,8 @@
 import { describe, expect, test } from 'vitest';
-import elliptic from 'elliptic';
-import moment from 'moment';
-import asn1 from 'asn1.js';
-import base32Decode from 'base32-decode';
 import {
     Chargy,
     isIFileInfo
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 
 
 describe('IFileInfo', () => {
@@ -55,12 +51,7 @@ describe('Chargy multilanguage handling', () => {
                     en: "Value %p"
                 }
             },
-            [ "de", "en" ],
-            elliptic,
-            moment,
-            asn1,
-            base32Decode,
-            () => ""
+            [ "de", "en" ]
         );
 
         expect(chargy.GetLocalizedMessage("Greeting")).toBe("Hallo");
@@ -85,7 +76,7 @@ describe('Chargy multilanguage handling', () => {
 describe('Merging charge transparency records', () => {
 
     function makeChargy(): Chargy {
-        return new Chargy({}, [ "en" ], elliptic, moment, asn1, base32Decode, () => "");
+        return new Chargy({}, [ "en" ]);
     }
 
     // The merge enumerates every top-level array by hand, so a property added

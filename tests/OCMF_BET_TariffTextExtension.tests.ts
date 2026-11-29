@@ -6,7 +6,7 @@ import {
     IsAChargeTransparencyRecord,
     type IChargingTariff,
     type IOCMFChargeTransparencyRecord
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 import { verifyChargeData } from './testHelper';
 
 
@@ -70,7 +70,7 @@ function numericValue(value: unknown): number {
     if (typeof value === 'number')
         return value;
 
-    if (value instanceof Decimal)
+    if (Decimal.isDecimal(value))
         return value.toNumber();
 
     if (typeof value === 'string' && /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/.test(value))

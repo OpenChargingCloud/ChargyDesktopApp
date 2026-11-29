@@ -4,10 +4,10 @@ import {
     createTestChargy,
     mergeI18NDictionaries
 } from "./chargyTestRuntime";
-import { Chargy, IsAChargeTransparencyRecord } from '@open-charging-cloud/chargy-core';
-import type { IChargeTransparencyRecord } from '@open-charging-cloud/chargy-core';
-import { toSessionVerificationResults }   from '@open-charging-cloud/chargy-core';
-import coreI18n  from "@open-charging-cloud/chargy-core/i18n.json";
+import { Chargy, IsAChargeTransparencyRecord } from '@open-charging-cloud/chargy-gui';
+import type { IChargeTransparencyRecord } from '@open-charging-cloud/chargy-gui';
+import { toSessionVerificationResults }   from '@open-charging-cloud/chargy-gui';
+import coreI18n  from "@open-charging-cloud/chargy-gui/i18n.json";
 import localI18n from "../src/i18n.json";
 import { createRequire }          from "node:module";
 

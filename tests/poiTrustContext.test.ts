@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test, vi } from 'vitest';
-import { TrustAnchor, KeyStatement, canonicalJSONBytes, hash, toHex, parseJSON } from '@open-charging-cloud/wwcp-poi';
-import type { JSONObject } from '@open-charging-cloud/wwcp-poi';
+import { TrustAnchor, KeyStatement, canonicalJSONBytes, hash, toHex, parseJSON } from '@open-charging-cloud/chargy-gui/wwcp-poi';
+import type { JSONObject } from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import { createPOITrustContext } from '../src/ts/poiTrustContext';
 import {TestPOITrustService as POITrustService} from './poiTestService';
 import { keyStatementURL } from '../src/ts/trustAnchorData';

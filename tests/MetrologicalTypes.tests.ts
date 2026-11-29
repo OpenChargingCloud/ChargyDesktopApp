@@ -7,13 +7,13 @@ import {
     mcborToJson,
     parseMetrologicalValue
 } from "@vanaheimr/metrological-cbor";
-import { ChargeTransparencyLiveLinkContext, IsAChargeTransparencyLiveLink } from "@open-charging-cloud/chargy-core";
+import { ChargeTransparencyLiveLinkContext, IsAChargeTransparencyLiveLink } from "@open-charging-cloud/chargy-gui";
 import type {
     IConnector,
     IChargeTransparencyLiveLink,
     ISignedMeterValues,
     Watt
-} from "@open-charging-cloud/chargy-core";
+} from "@open-charging-cloud/chargy-gui";
 
 describe("Metrological JSON boundary examples", () => {
     test("recognizes context lists while rejecting malformed context entries", () => {

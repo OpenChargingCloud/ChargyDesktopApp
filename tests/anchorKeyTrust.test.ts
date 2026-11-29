@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { KeyStatement, TrustAnchor, parseJSON } from '@open-charging-cloud/wwcp-poi';
-import type { POIPublicKey } from '@open-charging-cloud/wwcp-poi';
+import { KeyStatement, TrustAnchor, parseJSON } from '@open-charging-cloud/chargy-gui/wwcp-poi';
+import type { POIPublicKey } from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import { anchorKeyTrustState, trustedAnchorHolders } from '../src/ts/anchorKeyTrust';
 import { trustAnchorStorageId } from '../src/ts/trustStore';
 import type { StoredTrustAnchor } from '../src/ts/trustStore';

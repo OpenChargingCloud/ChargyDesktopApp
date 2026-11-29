@@ -19,7 +19,7 @@ import Decimal from 'decimal.js';
 import type {
     IOCMFBonnTariff,
     IMeasurement
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 
 
 export interface IBETTariffCosts {

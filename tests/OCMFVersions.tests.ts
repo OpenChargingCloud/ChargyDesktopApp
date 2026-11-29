@@ -7,7 +7,7 @@ import {
     VerificationResult,
     type IChargingStation,
     type IOCMFChargeTransparencyRecord
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 import { createTestChargy } from './chargyTestRuntime';
 import {
     createOCMFVersionTestData,

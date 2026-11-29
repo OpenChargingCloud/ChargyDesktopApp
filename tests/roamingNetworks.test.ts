@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { TrustAnchor } from '@open-charging-cloud/wwcp-poi';
+import { TrustAnchor } from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import { groupRoamingNetworks, roamingNetworkDisplayName } from '../src/ts/roamingNetworks';
 import { trustAnchorStorageId } from '../src/ts/trustStore';
 import type { StoredTrustAnchor } from '../src/ts/trustStore';

@@ -1,8 +1,8 @@
 import { createRequire }          from "node:module";
 import { describe, expect, test } from "vitest";
-import { toSessionVerificationResults } from '@open-charging-cloud/chargy-core';
-import type { ISessionCryptoResult }    from '@open-charging-cloud/chargy-core';
-import type { IChargeTransparencyRecord } from '@open-charging-cloud/chargy-core';
+import { toSessionVerificationResults } from '@open-charging-cloud/chargy-gui';
+import type { ISessionCryptoResult }    from '@open-charging-cloud/chargy-gui';
+import type { IChargeTransparencyRecord } from '@open-charging-cloud/chargy-gui';
 
 const require = createRequire(import.meta.url);
 

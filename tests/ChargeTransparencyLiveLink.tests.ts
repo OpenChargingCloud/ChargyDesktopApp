@@ -6,7 +6,7 @@ import { describe, expect, test, vi } from "vitest";
 import type {
     IChargeTransparencyLiveLink,
     IFileInfo
-} from "@open-charging-cloud/chargy-core";
+} from "@open-charging-cloud/chargy-gui";
 import {
     Chargy,
     IsAChargeTransparencyLiveLink,
@@ -19,8 +19,8 @@ import {
     isTransport as isLiveTransport,
     parseOCMFBonnTariffTexts,
     verifyDocumentSignatures
-} from "@open-charging-cloud/chargy-core";
-import coreI18n  from "@open-charging-cloud/chargy-core/i18n.json";
+} from "@open-charging-cloud/chargy-gui";
+import coreI18n  from "@open-charging-cloud/chargy-gui/i18n.json";
 import localI18n from "../src/i18n.json";
 import {
     createTestChargy,

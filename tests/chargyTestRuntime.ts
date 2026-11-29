@@ -1,51 +1,25 @@
-import { createRequire } from "node:module";
-import { DOMParser }     from "@oozcitak/dom";
+import { DOMParser } from "@oozcitak/dom";
 import type {
     Chargy,
     I18NDictionary,
     LanguageStrings,
-    ShowPKIDetailsFunction,
     IValidationRules,
     SignedJSONMessage,
     URLResolver
-} from "@open-charging-cloud/chargy-core";
+} from "@open-charging-cloud/chargy-gui";
 
 
 type ChargyConstructorArguments = ConstructorParameters<typeof Chargy>;
-
-export type ModuleRequire = (id: string) => unknown;
-
-export type ChargyTestDependencies = {
-    elliptic:      ChargyConstructorArguments[2];
-    moment:        ChargyConstructorArguments[3];
-    asn1:          ChargyConstructorArguments[4];
-    base32Decode:  ChargyConstructorArguments[5];
-};
 
 type ChargyConstructor = new (...args: ChargyConstructorArguments) => Chargy;
 
 type CreateTestChargyOptions = {
     i18n?:            I18NDictionary;
     uiLanguages?:     LanguageStrings;
-    showPKIDetails?:  ShowPKIDetailsFunction;
     validationRules?: IValidationRules;
     resolveURLs?:     boolean;
     urlResolver?:     URLResolver;
 };
-
-const requireModule = createRequire(import.meta.url);
-const chargyDependencies = loadChargyTestDependencies(requireModule);
-
-export function loadChargyTestDependencies(requireModule: ModuleRequire): ChargyTestDependencies {
-
-    return {
-        elliptic:      requireModule("elliptic")      as ChargyConstructorArguments[2],
-        moment:        requireModule("moment")        as ChargyConstructorArguments[3],
-        asn1:          requireModule("asn1.js")       as ChargyConstructorArguments[4],
-        base32Decode:  requireModule("base32-decode") as ChargyConstructorArguments[5]
-    };
-
-}
 
 export function createTestChargy(ChargyClass: ChargyConstructor,
                                  options:     CreateTestChargyOptions = {}): Chargy
@@ -56,11 +30,6 @@ export function createTestChargy(ChargyClass: ChargyConstructor,
     return new ChargyClass(
         options.i18n            ?? {},
         options.uiLanguages     ?? [ "en" ],
-        chargyDependencies.elliptic,
-        chargyDependencies.moment,
-        chargyDependencies.asn1,
-        chargyDependencies.base32Decode,
-        options.showPKIDetails  ?? ((): string => ""),
         options.validationRules,
         options.resolveURLs,
         options.urlResolver

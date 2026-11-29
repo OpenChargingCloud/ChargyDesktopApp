@@ -39,7 +39,7 @@
 
 import { generateTOTPs }          from '@open-charging-cloud/totp';
 import type { TOTPHashAlgorithm } from '@open-charging-cloud/totp';
-import * as chargyLib             from '@open-charging-cloud/chargy-core';
+import * as chargyLib             from '@open-charging-cloud/chargy-gui';
 
 /**
  * How many headers a live link may set. An operator needs an API key and

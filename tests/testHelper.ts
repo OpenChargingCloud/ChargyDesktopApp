@@ -1,5 +1,5 @@
 import { expect, vi }     from 'vitest';
-import { Chargy }         from '@open-charging-cloud/chargy-core';
+import { Chargy }         from '@open-charging-cloud/chargy-gui';
 import { readFileSync }   from "node:fs";
 import {
     createTestChargy,
@@ -11,7 +11,7 @@ import {
     IsAChargeTransparencyRecord,
     IsAChargeTransparencyLiveLink,
     IsAURL
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 import type {
     IChargeTransparencyRecord,
     IChargeTransparencyLiveLink,
@@ -25,9 +25,9 @@ import type {
     IValidationRules,
     IPublicKey,
     IPublicKeyLookup
-} from '@open-charging-cloud/chargy-core';
+} from '@open-charging-cloud/chargy-gui';
 
-import coreI18n  from '@open-charging-cloud/chargy-core/i18n.json';
+import coreI18n  from '@open-charging-cloud/chargy-gui/i18n.json';
 import localI18n from '../src/i18n.json';
 
 
@@ -43,12 +43,6 @@ export {
     verifyChargeData,
     verifyChargeDataFiles
 }
-
-vi.mock('pdfjs-dist', async () => {
-    const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
-    pdfjs.GlobalWorkerOptions.workerSrc = 'pdfjs-dist/legacy/build/pdf.worker.mjs';
-    return pdfjs;
-});
 
 vi.stubGlobal('window', {
     navigator: {

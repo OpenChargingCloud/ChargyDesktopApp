@@ -1,12 +1,11 @@
 import { describe, expect, test, vi } from "vitest";
-import { ec as EC }                   from "elliptic";
 import Decimal                        from "decimal.js";
 
 import {
     Chargy,
     EMHCrypt01,
     VerificationResult
-} from "@open-charging-cloud/chargy-core";
+} from "@open-charging-cloud/chargy-gui";
 import type {
     ICryptoResult,
     IEMHMeasurementValue,
@@ -14,10 +13,10 @@ import type {
     IMeasurement,
     IChargingSession,
     ISignatureRS
-} from "@open-charging-cloud/chargy-core";
+} from "@open-charging-cloud/chargy-gui";
 
 import { createTestChargy, mergeI18NDictionaries } from "./chargyTestRuntime";
-import coreI18n  from "@open-charging-cloud/chargy-core/i18n.json";
+import coreI18n  from "@open-charging-cloud/chargy-gui/i18n.json";
 import localI18n from "../src/i18n.json";
 
 vi.stubGlobal("window", {
@@ -149,14 +148,16 @@ describe("EMHCrypt01 verification diagnostics", () => {
 
     test("distinguishes a genuine signature mismatch from malformed input", async () => {
 
-        const keyPair        = new EC("p192").genKeyPair();
-        const otherSignature = keyPair.sign("ab".repeat(24)); // a valid signature over unrelated data
+        // Uncompressed FIPS 186-4 secp192r1 generator point (valid on-curve public key)
+        // paired with well-formed but unrelated (r, s) scalars.
+        const validP192PublicKey = "04188da80eb03090f67cbf20eb43a18800f4ff0afd82ff1012" +
+                                   "07192b95ffc8da78631011ed6b24cdd573f977a11e794811";
 
-        withMeter(keyPair.getPublic("hex"));
+        withMeter(validP192PublicKey);
 
         const result = await crypt.VerifyMeasurement(makeMeasurementValue([{
-            r: otherSignature.r.toString(16),
-            s: otherSignature.s.toString(16)
+            r: "01".repeat(24),
+            s: "02".repeat(24)
         }]));
 
         expect(result.status).toBe(VerificationResult.InvalidSignature);

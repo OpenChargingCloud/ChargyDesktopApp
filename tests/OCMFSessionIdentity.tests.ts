@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 
 import { verifyChargeData } from "./testHelper";
-import { IsAChargeTransparencyRecord } from "@open-charging-cloud/chargy-core";
-import type { IChargeTransparencyRecord } from "@open-charging-cloud/chargy-core";
+import { IsAChargeTransparencyRecord } from "@open-charging-cloud/chargy-gui";
+import type { IChargeTransparencyRecord } from "@open-charging-cloud/chargy-gui";
 
 const currentDirectory = fileURLToPath(new URL(".", import.meta.url));
 

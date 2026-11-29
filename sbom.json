@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
-  "serialNumber": "urn:uuid:538adce9-8ab5-4243-9824-1416ee72cb71",
+  "serialNumber": "urn:uuid:a8727c79-1853-456a-90f0-114d0a5549a6",
   "metadata": {
-    "timestamp": "2026-11-27T01:48:54.322Z",
+    "timestamp": "2026-11-29T17:04:14.845Z",
     "tools": {
       "components": [
         {
@@ -328,10 +328,10 @@
     },
     {
       "type": "library",
-      "name": "chargy-core",
+      "name": "chargy-gui",
       "group": "@open-charging-cloud",
-      "version": "0.18.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-core@0.18.0",
+      "version": "0.1.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-gui@0.1.0",
       "licenses": [
         {
           "license": {
@@ -340,15 +340,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40open-charging-cloud/chargy-core@0.18.0",
+      "purl": "pkg:npm/%40open-charging-cloud/chargy-gui@0.1.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@open-charging-cloud/chargy-core/-/chargy-core-0.18.0.tgz",
+          "url": "https://registry.npmjs.org/@open-charging-cloud/chargy-gui/-/chargy-gui-0.1.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "c5122aa8c238198e1047c2f4e7c34ba3e2bd28c4070fad3c9386db773c115de2d11e77c6cc91ea39f9c93d6db1c78a0a904adba1338fb968a841610d6707a265"
+              "content": "246c0a79e4b0b554a4681342ae3a9bb48e7da389bf85eb4d51e95ea3e09bacaaf2622235c8a2a3cff7da031c118d9ae404921d9dd2669a5e2a72fbe1f10dca30"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -357,7 +357,7 @@
       "properties": [
         {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/@open-charging-cloud/chargy-core"
+          "value": "node_modules/@open-charging-cloud/chargy-gui"
         }
       ]
     },
@@ -428,45 +428,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@open-charging-cloud/wwcp-poi"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "elliptic",
-      "group": "@types",
-      "version": "6.4.18",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@types/elliptic@6.4.18",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40types/elliptic@6.4.18",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@types/elliptic/-/elliptic-6.4.18.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "52c786e87e6f8d188da50beb872e1517f257740dd5fc5a796a6bef79a2fe7ecdbc059eb120a2413e750f46511a669cac0fd31ba5f68b8bc95b97b3c65009295b"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@types/elliptic"
         }
       ]
     },
@@ -615,74 +576,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@vanaheimr/metrological-cbor"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "asn1.js",
-      "version": "5.4.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|asn1.js@5.4.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/asn1.js@5.4.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/asn1.js/-/asn1.js-5.4.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "f88fffe1c60f71c57c2dd9812e25fc098bdff52a77bd0b2baaed9035745cadb896bdcc7f51d9458aa509273c5143182c666be15e19f871229e4a6a058d576ea4"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/asn1.js"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "base32-decode",
-      "version": "1.0.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|base32-decode@1.0.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/base32-decode@1.0.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/base32-decode/-/base32-decode-1.0.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "28d5945ff47bc0a7a7c04fc6fea14ccc649c3a0567b4e99b136eefbdce86ae78831986fa6b9faa59cba85e5f1620e40beead13a4aee76439b5634e188b7627e6"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/base32-decode"
         }
       ]
     },
@@ -978,40 +871,6 @@
               "value": "node_modules/electron/node_modules/undici-types"
             }
           ]
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "elliptic",
-      "version": "6.6.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|elliptic@6.6.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/elliptic@6.6.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/elliptic/-/elliptic-6.6.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "45a75dbef31ab4ad8b247a8527e600e16cac54de48b5af44df96e8b6a218b294384e444094289c77328e8e5cafff565ae51c93367edd8bffde115d2e4c07dede"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/elliptic"
         }
       ]
     },
@@ -1428,40 +1287,6 @@
               "value": "node_modules/minimizer-webpack-plugin/node_modules/schema-utils"
             }
           ]
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "moment",
-      "version": "2.31.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|moment@2.31.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/moment@2.31.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/moment/-/moment-2.31.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "d1a70e4df32258e85e612e1ea166fcd3260c6ff24bbd5bfd4876ecd8f7a1683cdf506d01c3ce7948aca4d082939cf19ae7e5366e68b75baf25d7eb062d7fe9bf"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/moment"
         }
       ]
     },
@@ -2894,28 +2719,27 @@
     },
     {
       "type": "library",
-      "name": "canvas",
-      "group": "@napi-rs",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas@1.1.0",
-      "scope": "optional",
+      "name": "chargy-core",
+      "group": "@open-charging-cloud",
+      "version": "0.19.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-core@0.19.0",
       "licenses": [
         {
           "license": {
-            "id": "MIT",
+            "id": "AGPL-3.0-only",
             "acknowledgement": "declared"
           }
         }
       ],
-      "purl": "pkg:npm/%40napi-rs/canvas@1.1.0",
+      "purl": "pkg:npm/%40open-charging-cloud/chargy-core@0.19.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@napi-rs/canvas/-/canvas-1.1.0.tgz",
+          "url": "https://registry.npmjs.org/@open-charging-cloud/chargy-core/-/chargy-core-0.19.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "93ea61fc3f07f464bc659e3ca24bc7aca789ca792a000d64314651bb34563654140c75e782aee845a58c64176649f77d661572f5bc0d29e8bfef031ba08fee32"
+              "content": "1b384e1778a63e7aa757cf90f40a723d5417a0194fd3e9236267b03feb557639f3282d36d6f0afa04c3fe35497e3c6b2cf753364c04b60848df605be01869d1f"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -2924,392 +2748,7 @@
       "properties": [
         {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/@napi-rs/canvas"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "curves",
-      "group": "@noble",
-      "version": "2.4.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@noble/curves@2.4.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40noble/curves@2.4.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@noble/curves/-/curves-2.4.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "3f8ffadb3ae07c7df70a7784dc39f85a1255036d98514d1e479d702886a7e0d551bf0b00d189cf4f0586a4d6e9b9a712ba399214bbf2ce9cae477d3e7dbab613"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@noble/curves"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "post-quantum",
-      "group": "@noble",
-      "version": "0.7.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@noble/post-quantum@0.7.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40noble/post-quantum@0.7.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@noble/post-quantum/-/post-quantum-0.7.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "f8ff7df35222027561fab99cb9ba33cd5c2b132dd7b0dfed3214e7bec8d5f550da6293a7342a96a8aa3614b5b16eef766077e3188944e579d6d7be542be967f9"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@noble/post-quantum"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "file-type",
-      "version": "22.3.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|file-type@22.3.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/file-type@22.3.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/file-type/-/file-type-22.3.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "3eb3de7609e75a5e5b5b3dc91e06abd104b346fcdec8587b759f49a583a070f66ee0a00b4bdcf0e0c31aeaa5d16328de06c025a5a581d9ba0bb86f7dd7ed0721"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/file-type"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "is-url-superb",
-      "version": "6.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|is-url-superb@6.1.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/is-url-superb@6.1.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/is-url-superb/-/is-url-superb-6.1.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "2d77611a562a50f76f13222158f104c1860adf2ad488f7018e614695936fd6ee46b482f9a9045fedd743c8f340bec305a9dcd2f76dc544ea53414f7bb4b7b725"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/is-url-superb"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "jpeg-js",
-      "version": "0.4.4",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|jpeg-js@0.4.4",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "BSD-3-Clause",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/jpeg-js@0.4.4",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/jpeg-js/-/jpeg-js-0.4.4.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "599cde0ce12d4ce04ae0c76c6abd08a84539b0caf7bd257646a9002335045760479d47ca1b2b305853c5c0ae44783a3ddcadc5a214876cb0238f4b355b377e76"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/jpeg-js"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "jsqr",
-      "version": "1.4.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|jsqr@1.4.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/jsqr@1.4.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/jsqr/-/jsqr-1.4.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "7712e86fbabae578360efb2d624469918b662a6dac3c9f68161ae19ae753d5d66f34515396ba1a8b70164a92decbfc39bcc70b057460389b1b5e974df47cd4fc"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/jsqr"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "pdfjs-dist",
-      "version": "6.5.438",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|pdfjs-dist@6.5.438",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/pdfjs-dist@6.5.438",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "be0f0fc35c7e0052b2e00303be1b9697970e615f1debdf14a0400da0516173bf61a970e7650aa7397a31c371c6f74ed61ce8352583af2e13fbe7a6e875d171a4"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/pdfjs-dist"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "pngjs",
-      "version": "7.0.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|pngjs@7.0.0",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/pngjs@7.0.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/pngjs/-/pngjs-7.0.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "2ca5aa589461b2dc98a3da46be0a2bfe2be4db0f787928c4dd1195bb32c696bdcd983f1b7fb45c606cded6635d10744fe9344feab32e0c7939b78e219d3472a3"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/pngjs"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "seek-bzip",
-      "version": "2.0.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|seek-bzip@2.0.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/seek-bzip@2.0.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/seek-bzip/-/seek-bzip-2.0.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "48c82e8939d8ae1a4b764dcfc1fcc77a8b6b7308bc6cd57889e98bf6dc7da6847fc9e68c63007d573475c3b6f9ec3b96a6ea91f27ea865ba22d218f703167142"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/seek-bzip"
-        }
-      ],
-      "components": [
-        {
-          "type": "library",
-          "name": "commander",
-          "version": "6.2.1",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|seek-bzip@2.0.0|commander@6.2.1",
-          "licenses": [
-            {
-              "license": {
-                "id": "MIT",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/commander@6.2.1",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/commander/-/commander-6.2.1.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "53b55dac9167260a38c63ac7a53ceed32ac73c622676c983f796658184846a3027d892b30e10d33c6f6405379f98e6cbdb0fe781e6678a593e395f421b777b50"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/seek-bzip/node_modules/commander"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "bn.js",
-      "group": "@types",
-      "version": "5.2.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@types/bn.js@5.2.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40types/bn.js@5.2.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@types/bn.js/-/bn.js-5.2.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "0cb6c9d413eac6f4212066debbc55b502d4388089a847b4062f03464401ae0fdf517b21a02b73ccf70b705141d597e26b4b42e0011b8cb3a7be99ad2d36522d5"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@types/bn.js"
+          "value": "node_modules/@open-charging-cloud/chargy-core"
         }
       ]
     },
@@ -3427,9 +2866,10 @@
     },
     {
       "type": "library",
-      "name": "bn.js",
-      "version": "4.12.5",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|bn.js@4.12.5",
+      "name": "curves",
+      "group": "@noble",
+      "version": "2.4.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@noble/curves@2.4.0",
       "licenses": [
         {
           "license": {
@@ -3438,15 +2878,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/bn.js@4.12.5",
+      "purl": "pkg:npm/%40noble/curves@2.4.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/bn.js/-/bn.js-4.12.5.tgz",
+          "url": "https://registry.npmjs.org/@noble/curves/-/curves-2.4.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "dda460ebf2717df7c50fe3a53a3385477568efd977f68a014c5b9cc71f8c4f77610adce7dc49a250f428fbafce66e2368db5e2dd82a09a24c50600a140cc0845"
+              "content": "3f8ffadb3ae07c7df70a7784dc39f85a1255036d98514d1e479d702886a7e0d551bf0b00d189cf4f0586a4d6e9b9a712ba399214bbf2ce9cae477d3e7dbab613"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -3455,83 +2895,16 @@
       "properties": [
         {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/bn.js"
+          "value": "node_modules/@noble/curves"
         }
       ]
     },
     {
       "type": "library",
-      "name": "inherits",
-      "version": "2.0.4",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|inherits@2.0.4",
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/inherits@2.0.4",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "93fbc6697e3f6256b75b3c8c0af4d039761e207bea38ab67a8176ecd31e9ce9419cc0b2428c859d8af849c189233dcc64a820578ca572b16b8758799210a9ec1"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/inherits"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "minimalistic-assert",
-      "version": "1.0.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|minimalistic-assert@1.0.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/minimalistic-assert@1.0.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/minimalistic-assert/-/minimalistic-assert-1.0.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "52d25c003e3211a1ad8cf7b35ae3bdc02e27c149d51fff3f226df210740fe1bebb717943fd0afd85d213094d710db4845e0d9728d68ff23b11795eef41dd34fc"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/minimalistic-assert"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "safer-buffer",
-      "version": "2.1.2",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|safer-buffer@2.1.2",
+      "name": "post-quantum",
+      "group": "@noble",
+      "version": "0.7.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@noble/post-quantum@0.7.1",
       "licenses": [
         {
           "license": {
@@ -3540,15 +2913,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/safer-buffer@2.1.2",
+      "purl": "pkg:npm/%40noble/post-quantum@0.7.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/safer-buffer/-/safer-buffer-2.1.2.tgz",
+          "url": "https://registry.npmjs.org/@noble/post-quantum/-/post-quantum-0.7.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "619a372bcd920fb462ca2d04d4440fa232f3ee4a5ea6749023d2323db1c78355d75debdbe5d248eeda72376003c467106c71bbbdcc911e4d1c6f0a9c42b894b6"
+              "content": "f8ff7df35222027561fab99cb9ba33cd5c2b132dd7b0dfed3214e7bec8d5f550da6293a7342a96a8aa3614b5b16eef766077e3188944e579d6d7be542be967f9"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -3557,7 +2930,7 @@
       "properties": [
         {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/safer-buffer"
+          "value": "node_modules/@noble/post-quantum"
         }
       ]
     },
@@ -4771,142 +4144,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@electron/get"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "brorand",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|brorand@1.1.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/brorand@1.1.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/brorand/-/brorand-1.1.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "70a57cb4c084a50b3884afe293bd5de8bacf3a7a64a46051d30cf1aabebc8369bf2c1d86c55610ae802330965154cd58e010a308a737bc06a6c52cce63644ffb"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/brorand"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "hash.js",
-      "version": "1.1.7",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|hash.js@1.1.7",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/hash.js@1.1.7",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/hash.js/-/hash.js-1.1.7.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "b5a39ab241ade33e1238034db1e3af8980ef8c42629c8911826a7b2db28fd984d3995c56065f3bb3fbb32bdafee3805c9414a9d97ecad61a9e35fcfd25b05e5c"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/hash.js"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "hmac-drbg",
-      "version": "1.0.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|hmac-drbg@1.0.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/hmac-drbg@1.0.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/hmac-drbg/-/hmac-drbg-1.0.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "4ed8b780ca8b7597e13906353337ff01a9cb8aa8755938898048f6e99b9843d7db90ba26cc67210b0b38172ad2778564a417e2361684d4e9fe94ecfcf788ef5e"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/hmac-drbg"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "minimalistic-crypto-utils",
-      "version": "1.0.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|minimalistic-crypto-utils@1.0.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/minimalistic-crypto-utils@1.0.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/minimalistic-crypto-utils/-/minimalistic-crypto-utils-1.0.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "2486256edea0f22e6329f277c73eeb1742d79afd93903c412d492205e67b6c0c781a79cd32bf311691a73b19fa1a14c41f1dd28d1ad912853e8f4e29ad7d64b6"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/minimalistic-crypto-utils"
         }
       ]
     },
@@ -8795,10 +8032,10 @@
     },
     {
       "type": "library",
-      "name": "canvas-android-arm64",
+      "name": "canvas",
       "group": "@napi-rs",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-android-arm64@1.1.0",
+      "version": "1.2.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas@1.2.1",
       "scope": "optional",
       "licenses": [
         {
@@ -8808,15 +8045,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40napi-rs/canvas-android-arm64@1.1.0",
+      "purl": "pkg:npm/%40napi-rs/canvas@1.2.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@napi-rs/canvas-android-arm64/-/canvas-android-arm64-1.1.0.tgz",
+          "url": "https://registry.npmjs.org/@napi-rs/canvas/-/canvas-1.2.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "98aad2991ca158ae2aebdf50d71b616d92198bb241bcbb6c44d9ce64078568b3ce153d72a3ccbcd9a442da73596d74c625753b7d50ce3601903ebd2fa3791eaf"
+              "content": "75314960a8b8784f58afd1652e2ee137f43ed795559a99c0d47aca913cc642e5a2570e4c5812f6ade2d701a5d4304366ccac6d96a602b42a75348790ab1fae10"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -8825,16 +8062,220 @@
       "properties": [
         {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/@napi-rs/canvas-android-arm64"
+          "value": "node_modules/@napi-rs/canvas"
         }
       ]
     },
     {
       "type": "library",
-      "name": "canvas-darwin-arm64",
-      "group": "@napi-rs",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-darwin-arm64@1.1.0",
+      "name": "base32-decode",
+      "version": "1.0.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|base32-decode@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/base32-decode@1.0.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/base32-decode/-/base32-decode-1.0.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "28d5945ff47bc0a7a7c04fc6fea14ccc649c3a0567b4e99b136eefbdce86ae78831986fa6b9faa59cba85e5f1620e40beead13a4aee76439b5634e188b7627e6"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/base32-decode"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "file-type",
+      "version": "22.3.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|file-type@22.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/file-type@22.3.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/file-type/-/file-type-22.3.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "3eb3de7609e75a5e5b5b3dc91e06abd104b346fcdec8587b759f49a583a070f66ee0a00b4bdcf0e0c31aeaa5d16328de06c025a5a581d9ba0bb86f7dd7ed0721"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/file-type"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-url-superb",
+      "version": "6.1.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|is-url-superb@6.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/is-url-superb@6.1.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/is-url-superb/-/is-url-superb-6.1.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "2d77611a562a50f76f13222158f104c1860adf2ad488f7018e614695936fd6ee46b482f9a9045fedd743c8f340bec305a9dcd2f76dc544ea53414f7bb4b7b725"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/is-url-superb"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jpeg-js",
+      "version": "0.4.4",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|jpeg-js@0.4.4",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/jpeg-js@0.4.4",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/jpeg-js/-/jpeg-js-0.4.4.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "599cde0ce12d4ce04ae0c76c6abd08a84539b0caf7bd257646a9002335045760479d47ca1b2b305853c5c0ae44783a3ddcadc5a214876cb0238f4b355b377e76"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/jpeg-js"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jsqr",
+      "version": "1.4.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|jsqr@1.4.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/jsqr@1.4.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/jsqr/-/jsqr-1.4.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "7712e86fbabae578360efb2d624469918b662a6dac3c9f68161ae19ae753d5d66f34515396ba1a8b70164a92decbfc39bcc70b057460389b1b5e974df47cd4fc"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/jsqr"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pdfjs-dist",
+      "version": "6.5.438",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|pdfjs-dist@6.5.438",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/pdfjs-dist@6.5.438",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "be0f0fc35c7e0052b2e00303be1b9697970e615f1debdf14a0400da0516173bf61a970e7650aa7397a31c371c6f74ed61ce8352583af2e13fbe7a6e875d171a4"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/pdfjs-dist"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pngjs",
+      "version": "7.0.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|pngjs@7.0.0",
       "scope": "optional",
       "licenses": [
         {
@@ -8844,15 +8285,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40napi-rs/canvas-darwin-arm64@1.1.0",
+      "purl": "pkg:npm/pngjs@7.0.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@napi-rs/canvas-darwin-arm64/-/canvas-darwin-arm64-1.1.0.tgz",
+          "url": "https://registry.npmjs.org/pngjs/-/pngjs-7.0.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "8aac124f8834a07fb1f150a9048621f8c62892ffe656f90cfaff6824607477d0373f6a81878da8809955c96abd4a93c2ac08d2eeda6531bd43dce21fc65faeb7"
+              "content": "2ca5aa589461b2dc98a3da46be0a2bfe2be4db0f787928c4dd1195bb32c696bdcd983f1b7fb45c606cded6635d10744fe9344feab32e0c7939b78e219d3472a3"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -8861,17 +8302,15 @@
       "properties": [
         {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/@napi-rs/canvas-darwin-arm64"
+          "value": "node_modules/pngjs"
         }
       ]
     },
     {
       "type": "library",
-      "name": "canvas-darwin-x64",
-      "group": "@napi-rs",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-darwin-x64@1.1.0",
-      "scope": "optional",
+      "name": "seek-bzip",
+      "version": "2.0.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|seek-bzip@2.0.0",
       "licenses": [
         {
           "license": {
@@ -8880,15 +8319,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40napi-rs/canvas-darwin-x64@1.1.0",
+      "purl": "pkg:npm/seek-bzip@2.0.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@napi-rs/canvas-darwin-x64/-/canvas-darwin-x64-1.1.0.tgz",
+          "url": "https://registry.npmjs.org/seek-bzip/-/seek-bzip-2.0.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "8e4780f1e553c43ba6d372d3bdcdf6609dbc17a281d54d206309d631f38051066f596121fe4bce35bcb8896189c77f93c38e54a8c18c5e3b70d8628d5590e156"
+              "content": "48c82e8939d8ae1a4b764dcfc1fcc77a8b6b7308bc6cd57889e98bf6dc7da6847fc9e68c63007d573475c3b6f9ec3b96a6ea91f27ea865ba22d218f703167142"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -8897,432 +8336,43 @@
       "properties": [
         {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/@napi-rs/canvas-darwin-x64"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "canvas-linux-arm-gnueabihf",
-      "group": "@napi-rs",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm-gnueabihf@1.1.0",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
+          "value": "node_modules/seek-bzip"
         }
       ],
-      "purl": "pkg:npm/%40napi-rs/canvas-linux-arm-gnueabihf@1.1.0",
-      "externalReferences": [
+      "components": [
         {
-          "url": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm-gnueabihf/-/canvas-linux-arm-gnueabihf-1.1.0.tgz",
-          "type": "distribution",
-          "hashes": [
+          "type": "library",
+          "name": "commander",
+          "version": "6.2.1",
+          "bom-ref": "chargytransparenzsoftware@1.4.7|seek-bzip@2.0.0|commander@6.2.1",
+          "licenses": [
             {
-              "alg": "SHA-512",
-              "content": "638624286d628e8aa481475310404d1b893ed812b96d1e6318be92e7a63109760fc067d47799c40fcffbe31c9cef3f9ba62c4f6ac0a3498a0fdf160f38818dc7"
+              "license": {
+                "id": "MIT",
+                "acknowledgement": "declared"
+              }
             }
           ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@napi-rs/canvas-linux-arm-gnueabihf"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "canvas-linux-arm64-gnu",
-      "group": "@napi-rs",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm64-gnu@1.1.0",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40napi-rs/canvas-linux-arm64-gnu@1.1.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-gnu/-/canvas-linux-arm64-gnu-1.1.0.tgz",
-          "type": "distribution",
-          "hashes": [
+          "purl": "pkg:npm/commander@6.2.1",
+          "externalReferences": [
             {
-              "alg": "SHA-512",
-              "content": "744fd7b61a9892259c055b4a16565b517c0061f0ee406a835a2c739e2a493667af2c6a69acd9d35506727ed9b545926e76420e9f6124cd864330c113334f11a3"
+              "url": "https://registry.npmjs.org/commander/-/commander-6.2.1.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "53b55dac9167260a38c63ac7a53ceed32ac73c622676c983f796658184846a3027d892b30e10d33c6f6405379f98e6cbdb0fe781e6678a593e395f421b777b50"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
             }
           ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@napi-rs/canvas-linux-arm64-gnu"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "canvas-linux-arm64-musl",
-      "group": "@napi-rs",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm64-musl@1.1.0",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40napi-rs/canvas-linux-arm64-musl@1.1.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-musl/-/canvas-linux-arm64-musl-1.1.0.tgz",
-          "type": "distribution",
-          "hashes": [
+          "properties": [
             {
-              "alg": "SHA-512",
-              "content": "0ea67f08c707961539ea93e3bfd00fd21dd4ecc150e4bcc2d47cccc91328b4bf8f16c26664903fce20293d8572cb3efc0da54b848f2ddd2a37cedaad8a36d8a6"
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/seek-bzip/node_modules/commander"
             }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@napi-rs/canvas-linux-arm64-musl"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "canvas-linux-riscv64-gnu",
-      "group": "@napi-rs",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-riscv64-gnu@1.1.0",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40napi-rs/canvas-linux-riscv64-gnu@1.1.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@napi-rs/canvas-linux-riscv64-gnu/-/canvas-linux-riscv64-gnu-1.1.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "909ee6e67d957dfc565cce5019ae657eaf193782dd389128cf7680240988a98bca899c35811757aa9b9c9d15ec17a0fd9cb62288895ebda02d01c951edce6296"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@napi-rs/canvas-linux-riscv64-gnu"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "canvas-linux-x64-gnu",
-      "group": "@napi-rs",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-x64-gnu@1.1.0",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40napi-rs/canvas-linux-x64-gnu@1.1.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@napi-rs/canvas-linux-x64-gnu/-/canvas-linux-x64-gnu-1.1.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "b90f49b89951850747cadb5c3163a2c0b91f22a92a681d1815455ef37e4b51ed764c7b766f9d475e44c8b6ad1fc564f58dd8543d7db2956675c1a9642720fa19"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@napi-rs/canvas-linux-x64-gnu"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "canvas-linux-x64-musl",
-      "group": "@napi-rs",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-x64-musl@1.1.0",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40napi-rs/canvas-linux-x64-musl@1.1.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@napi-rs/canvas-linux-x64-musl/-/canvas-linux-x64-musl-1.1.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "85ab3808f3c092409a73f2d9d77540c39a7e3092dd68a568cab86e98dfc0eee25debdeb4c5890934366051e6f2c6285af36005cd7c7a455f90260e6a186d3bf6"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@napi-rs/canvas-linux-x64-musl"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "canvas-win32-arm64-msvc",
-      "group": "@napi-rs",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-win32-arm64-msvc@1.1.0",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40napi-rs/canvas-win32-arm64-msvc@1.1.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@napi-rs/canvas-win32-arm64-msvc/-/canvas-win32-arm64-msvc-1.1.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "3099e4b4b28d8a3997a9d8d3ba08470d9f530cb67db949b686f157a9a3aa9f4fb0ee5a615c59dfb7a6e94a040073d5357b1736d14188065cc6bbdfa48828fd02"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@napi-rs/canvas-win32-arm64-msvc"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "canvas-win32-x64-msvc",
-      "group": "@napi-rs",
-      "version": "1.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-win32-x64-msvc@1.1.0",
-      "scope": "optional",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40napi-rs/canvas-win32-x64-msvc@1.1.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-1.1.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "d3ce7be5b164ee289a7716a9e21f89c601aeb7dc43087006ba6eb08747889cde77cc43089a49841e2e4cbac857d853a634eeea44d5fb04f8830b96580701de12"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@napi-rs/canvas-win32-x64-msvc"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "inflate",
-      "group": "@tokenizer",
-      "version": "0.6.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@tokenizer/inflate@0.6.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40tokenizer/inflate@0.6.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@tokenizer/inflate/-/inflate-0.6.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "fb4443c61064c93f7132719d240c266adb3dcb144b47cca926b420ae72ea3aee06bff687967c5881d195cb6413c2f065e8817fc361ebf99362ac7fa23146d564"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@tokenizer/inflate"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "strtok3",
-      "version": "10.7.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|strtok3@10.7.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/strtok3@10.7.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/strtok3/-/strtok3-10.7.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "880aab0a9a7b5170f61598875a12d7a9d27a0a635e573464907032ca184a315b5b566d8ab4f5f70ff6c93689efb5cc8b4c74b8af0a8fda9cfd7ec8cad4ae33d1"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/strtok3"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "token-types",
-      "version": "6.2.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|token-types@6.2.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/token-types@6.2.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/token-types/-/token-types-6.2.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "b3d7ae60733ffd3de5a09b5b35461d6c0cec325bca05e452f9708b172f941a8b0c407d7d1f08daa79935f62e0f3c0109241b15229329553c65e1f22a0ae35f52"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/token-types"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "uint8array-extras",
-      "version": "1.6.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|uint8array-extras@1.6.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/uint8array-extras@1.6.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/uint8array-extras/-/uint8array-extras-1.6.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "f2201ab154b8c14c7480f2e31fc5edcf63de0f34d28b2f1088b1aed834f75f9194f9e8051108699dbb647a16c0c23bc3731204466098732b2238316613751dd1"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/uint8array-extras"
+          ]
         }
       ]
     },
@@ -13755,6 +12805,44 @@
     },
     {
       "type": "library",
+      "name": "safer-buffer",
+      "version": "2.1.2",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|safer-buffer@2.1.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/safer-buffer@2.1.2",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/safer-buffer/-/safer-buffer-2.1.2.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "619a372bcd920fb462ca2d04d4440fa232f3ee4a5ea6749023d2323db1c78355d75debdbe5d248eeda72376003c467106c71bbbdcc911e4d1c6f0a9c42b894b6"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/safer-buffer"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "scope-manager",
       "group": "@typescript-eslint",
       "version": "8.74.0",
@@ -15962,10 +15050,11 @@
     },
     {
       "type": "library",
-      "name": "token",
-      "group": "@tokenizer",
-      "version": "0.3.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@tokenizer/token@0.3.0",
+      "name": "canvas-android-arm64",
+      "group": "@napi-rs",
+      "version": "1.2.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-android-arm64@1.2.1",
+      "scope": "optional",
       "licenses": [
         {
           "license": {
@@ -15974,15 +15063,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40tokenizer/token@0.3.0",
+      "purl": "pkg:npm/%40napi-rs/canvas-android-arm64@1.2.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@tokenizer/token/-/token-0.3.0.tgz",
+          "url": "https://registry.npmjs.org/@napi-rs/canvas-android-arm64/-/canvas-android-arm64-1.2.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "3af8c5fb3e752f7a2fd0ec8053476ecec62ebced353c7ef1e2de83271fa0b9a8604e704792125d1bbb2841e4d214b58ddde7e71f289b67867c97612e5b024ddc"
+              "content": "0ad33ed1789ea9cf23332226eac3cb6e7bc3bade3f0664803fe1d09db6f03dcc37646f9b635361c2776da4ecc03dc35b20fc96ba24a1485f7dfc96bbbd87976f"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -15991,16 +15080,17 @@
       "properties": [
         {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/@tokenizer/token"
+          "value": "node_modules/@napi-rs/canvas-android-arm64"
         }
       ]
     },
     {
       "type": "library",
-      "name": "text-codec",
-      "group": "@borewit",
-      "version": "0.2.3",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@borewit/text-codec@0.2.3",
+      "name": "canvas-darwin-arm64",
+      "group": "@napi-rs",
+      "version": "1.2.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-darwin-arm64@1.2.1",
+      "scope": "optional",
       "licenses": [
         {
           "license": {
@@ -16009,15 +15099,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40borewit/text-codec@0.2.3",
+      "purl": "pkg:npm/%40napi-rs/canvas-darwin-arm64@1.2.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@borewit/text-codec/-/text-codec-0.2.3.tgz",
+          "url": "https://registry.npmjs.org/@napi-rs/canvas-darwin-arm64/-/canvas-darwin-arm64-1.2.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "e3d0b2713cf5680666bc573091e17286e7751d4991201e5369b7fb00b57e540e08bbce4c4dfcf6714c333da80c14075506fad67640b11baec8df4b54c30a4ab3"
+              "content": "0dace5696c136b5c487513a903c7bde6db54e3235e765e9bad76ea066faea6843fd56229983bb8cf06a7629e9fb4621bae332577f3a324ad79905ac33d62e811"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -16026,7 +15116,468 @@
       "properties": [
         {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/@borewit/text-codec"
+          "value": "node_modules/@napi-rs/canvas-darwin-arm64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "canvas-darwin-x64",
+      "group": "@napi-rs",
+      "version": "1.2.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-darwin-x64@1.2.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40napi-rs/canvas-darwin-x64@1.2.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@napi-rs/canvas-darwin-x64/-/canvas-darwin-x64-1.2.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5d4f73163791bac7de3f8f7f0e4e0236abcccf13a206dae5e90a329dda765b19342e12718225218523062c8ae2a62a5964a7ca24ea3587f93c16cc0c564d0fb8"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@napi-rs/canvas-darwin-x64"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "canvas-linux-arm-gnueabihf",
+      "group": "@napi-rs",
+      "version": "1.2.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm-gnueabihf@1.2.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40napi-rs/canvas-linux-arm-gnueabihf@1.2.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm-gnueabihf/-/canvas-linux-arm-gnueabihf-1.2.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "db8475308f197164aba94e6b0fe8517a55aca04c4c738068f2f45b20881ee1fe57f7b3f8a6facf308315d1ee6ccd2c94f72e5a17c800f82097c16591c05b6162"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@napi-rs/canvas-linux-arm-gnueabihf"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "canvas-linux-arm64-gnu",
+      "group": "@napi-rs",
+      "version": "1.2.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm64-gnu@1.2.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40napi-rs/canvas-linux-arm64-gnu@1.2.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-gnu/-/canvas-linux-arm64-gnu-1.2.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "da9c71025437c13631a999eea978506c4e2c4ef2c2d7f75892e3e9b9d8200a0bd05d16fa2989ba2b4d5400bda45aaa644ea166cba9077c88cb27ff3abd084e9d"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@napi-rs/canvas-linux-arm64-gnu"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "canvas-linux-arm64-musl",
+      "group": "@napi-rs",
+      "version": "1.2.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm64-musl@1.2.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40napi-rs/canvas-linux-arm64-musl@1.2.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@napi-rs/canvas-linux-arm64-musl/-/canvas-linux-arm64-musl-1.2.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f8ab24f2295b99b038a0cbbe05f38bfd664c783634678d136e5b61a92f12b2be8aecc15787def4eced47dee25c571dc7ee99575ac0eec9c19a8b6d050513b4b2"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@napi-rs/canvas-linux-arm64-musl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "canvas-linux-riscv64-gnu",
+      "group": "@napi-rs",
+      "version": "1.2.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-riscv64-gnu@1.2.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40napi-rs/canvas-linux-riscv64-gnu@1.2.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@napi-rs/canvas-linux-riscv64-gnu/-/canvas-linux-riscv64-gnu-1.2.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "07b6347258d49ff91398389227babde1ac44bd03092e82595fc1437fcf8976f024422511dad1e70e8986231b47b2f5c69b37f7504ef7e9876dbcd2c47c20e376"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@napi-rs/canvas-linux-riscv64-gnu"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "canvas-linux-x64-gnu",
+      "group": "@napi-rs",
+      "version": "1.2.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-x64-gnu@1.2.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40napi-rs/canvas-linux-x64-gnu@1.2.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@napi-rs/canvas-linux-x64-gnu/-/canvas-linux-x64-gnu-1.2.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "d7fef2f18c79f3d3dc404f17baf73464b47012c8c0d45a277d5f995944b8b3ea7023a01ae62f951d4840bfea51d7af7603e9888ee687e45a47f3df8214ad0d9e"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@napi-rs/canvas-linux-x64-gnu"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "canvas-linux-x64-musl",
+      "group": "@napi-rs",
+      "version": "1.2.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-x64-musl@1.2.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40napi-rs/canvas-linux-x64-musl@1.2.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@napi-rs/canvas-linux-x64-musl/-/canvas-linux-x64-musl-1.2.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "7e23bdd2f15db7d2aadeffac3c749ccf36e9462d824ccc7a35075f0f7d737c915ea2e5d547c11e886c87a57b95e70c04eae8bb2102e65531eaed4cf7574c6aff"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@napi-rs/canvas-linux-x64-musl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "canvas-win32-arm64-msvc",
+      "group": "@napi-rs",
+      "version": "1.2.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-win32-arm64-msvc@1.2.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40napi-rs/canvas-win32-arm64-msvc@1.2.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@napi-rs/canvas-win32-arm64-msvc/-/canvas-win32-arm64-msvc-1.2.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "08e66bcf18461a95b03fedf132da690f3dc9ef270b2ac2197c294ac40989459151e6c5668ae8f2f92867332ce642dcd3ce91489f1933437e66680c588d1f3c90"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@napi-rs/canvas-win32-arm64-msvc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "canvas-win32-x64-msvc",
+      "group": "@napi-rs",
+      "version": "1.2.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-win32-x64-msvc@1.2.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40napi-rs/canvas-win32-x64-msvc@1.2.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-1.2.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a0fccf2eb165a31fcd01ca95553f261da5c5d05b10d975d7de75b2fe5e7257f364b3105ff55fe79c27acf8ee5fcfec73cf00cd5632f910e93bfac8b3e4799f08"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@napi-rs/canvas-win32-x64-msvc"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "inflate",
+      "group": "@tokenizer",
+      "version": "0.6.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@tokenizer/inflate@0.6.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40tokenizer/inflate@0.6.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@tokenizer/inflate/-/inflate-0.6.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "12ea92c8774e5cdeb571ce7faec5bab949f54c9649199af9ea396451bb0bc1527ab8782fc10c859187ce09ffb3ccf1406237ed3e4d567899c48692d5bf36e6d4"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@tokenizer/inflate"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "strtok3",
+      "version": "10.8.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|strtok3@10.8.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/strtok3@10.8.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/strtok3/-/strtok3-10.8.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "7ba6d6ddf0fa574d433e671b2df36d9f4723b221ef4ca4bf862be06f3a9831f1dbfe72deb38410d07e500719643d06b2178c6fd3c02f952829b46c0df3a11e9b"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/strtok3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "token-types",
+      "version": "6.2.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|token-types@6.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/token-types@6.2.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/token-types/-/token-types-6.2.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "b3d7ae60733ffd3de5a09b5b35461d6c0cec325bca05e452f9708b172f941a8b0c407d7d1f08daa79935f62e0f3c0109241b15229329553c65e1f22a0ae35f52"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/token-types"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "uint8array-extras",
+      "version": "1.6.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|uint8array-extras@1.6.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/uint8array-extras@1.6.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/uint8array-extras/-/uint8array-extras-1.6.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f2201ab154b8c14c7480f2e31fc5edcf63de0f34d28b2f1088b1aed834f75f9194f9e8051108699dbb647a16c0c23bc3731204466098732b2238316613751dd1"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/uint8array-extras"
         }
       ]
     },
@@ -21103,6 +20654,76 @@
     },
     {
       "type": "library",
+      "name": "token",
+      "group": "@tokenizer",
+      "version": "0.3.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@tokenizer/token@0.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40tokenizer/token@0.3.0",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@tokenizer/token/-/token-0.3.0.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "3af8c5fb3e752f7a2fd0ec8053476ecec62ebced353c7ef1e2de83271fa0b9a8604e704792125d1bbb2841e4d214b58ddde7e71f289b67867c97612e5b024ddc"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@tokenizer/token"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "text-codec",
+      "group": "@borewit",
+      "version": "0.2.3",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@borewit/text-codec@0.2.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40borewit/text-codec@0.2.3",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@borewit/text-codec/-/text-codec-0.2.3.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "e3d0b2713cf5680666bc573091e17286e7751d4991201e5369b7fb00b57e540e08bbce4c4dfcf6714c333da80c14075506fad67640b11baec8df4b54c30a4ab3"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@borewit/text-codec"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "fs.realpath",
       "version": "1.0.0",
       "bom-ref": "chargytransparenzsoftware@1.4.7|fs.realpath@1.0.0",
@@ -21174,6 +20795,44 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/inflight"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "inherits",
+      "version": "2.0.4",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|inherits@2.0.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/inherits@2.0.4",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "93fbc6697e3f6256b75b3c8c0af4d039761e207bea38ab67a8176ecd31e9ce9419cc0b2428c859d8af849c189233dcc64a820578ca572b16b8758799210a9ec1"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/inherits"
         }
       ]
     },
@@ -26761,30 +26420,25 @@
         "chargytransparenzsoftware@1.4.7|@fortawesome/fontawesome-free@7.3.1",
         "chargytransparenzsoftware@1.4.7|@noble/hashes@2.4.0",
         "chargytransparenzsoftware@1.4.7|@oozcitak/dom@3.0.0",
-        "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-core@0.18.0",
+        "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-gui@0.1.0",
         "chargytransparenzsoftware@1.4.7|@open-charging-cloud/totp@0.3.1",
         "chargytransparenzsoftware@1.4.7|@open-charging-cloud/wwcp-poi@0.2.0",
-        "chargytransparenzsoftware@1.4.7|@types/elliptic@6.4.18",
         "chargytransparenzsoftware@1.4.7|@types/leaflet@1.9.22",
         "chargytransparenzsoftware@1.4.7|@types/node@26.6.6",
         "chargytransparenzsoftware@1.4.7|@vanaheimr/cose@0.12.0",
         "chargytransparenzsoftware@1.4.7|@vanaheimr/metrological-cbor@0.12.0",
-        "chargytransparenzsoftware@1.4.7|asn1.js@5.4.1",
-        "chargytransparenzsoftware@1.4.7|base32-decode@1.0.0",
         "chargytransparenzsoftware@1.4.7|buffer@6.0.3",
         "chargytransparenzsoftware@1.4.7|chart.js@4.6.1",
         "chargytransparenzsoftware@1.4.7|css-loader@7.1.5",
         "chargytransparenzsoftware@1.4.7|decimal.js@10.6.0",
         "chargytransparenzsoftware@1.4.7|electron-builder@26.18.1",
         "chargytransparenzsoftware@1.4.7|electron@45.2.1",
-        "chargytransparenzsoftware@1.4.7|elliptic@6.6.1",
         "chargytransparenzsoftware@1.4.7|eslint@10.15.0",
         "chargytransparenzsoftware@1.4.7|file-loader@6.2.0",
         "chargytransparenzsoftware@1.4.7|leaflet.awesome-markers@2.0.5",
         "chargytransparenzsoftware@1.4.7|leaflet@1.9.4",
         "chargytransparenzsoftware@1.4.7|mini-css-extract-plugin@2.10.2",
         "chargytransparenzsoftware@1.4.7|minimizer-webpack-plugin@5.14.0",
-        "chargytransparenzsoftware@1.4.7|moment@2.31.0",
         "chargytransparenzsoftware@1.4.7|safe-stable-stringify@3.0.0",
         "chargytransparenzsoftware@1.4.7|sass-loader@17.1.0",
         "chargytransparenzsoftware@1.4.7|sass@1.107.1",
@@ -26833,28 +26487,11 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-core@0.18.0",
+      "ref": "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-gui@0.1.0",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas@1.1.0",
-        "chargytransparenzsoftware@1.4.7|@noble/curves@2.4.0",
         "chargytransparenzsoftware@1.4.7|@noble/hashes@2.4.0",
-        "chargytransparenzsoftware@1.4.7|@noble/post-quantum@0.7.1",
-        "chargytransparenzsoftware@1.4.7|@vanaheimr/cose@0.12.0",
-        "chargytransparenzsoftware@1.4.7|@vanaheimr/metrological-cbor@0.12.0",
-        "chargytransparenzsoftware@1.4.7|asn1.js@5.4.1",
-        "chargytransparenzsoftware@1.4.7|base32-decode@1.0.0",
-        "chargytransparenzsoftware@1.4.7|buffer@6.0.3",
-        "chargytransparenzsoftware@1.4.7|decimal.js@10.6.0",
-        "chargytransparenzsoftware@1.4.7|elliptic@6.6.1",
-        "chargytransparenzsoftware@1.4.7|file-type@22.3.0",
-        "chargytransparenzsoftware@1.4.7|is-url-superb@6.1.0",
-        "chargytransparenzsoftware@1.4.7|jpeg-js@0.4.4",
-        "chargytransparenzsoftware@1.4.7|jsqr@1.4.0",
-        "chargytransparenzsoftware@1.4.7|moment@2.31.0",
-        "chargytransparenzsoftware@1.4.7|pdfjs-dist@6.5.438",
-        "chargytransparenzsoftware@1.4.7|pngjs@7.0.0",
-        "chargytransparenzsoftware@1.4.7|seek-bzip@2.0.0",
-        "chargytransparenzsoftware@1.4.7|typescript@6.0.3"
+        "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-core@0.19.0",
+        "chargytransparenzsoftware@1.4.7|@open-charging-cloud/wwcp-poi@0.2.0"
       ]
     },
     {
@@ -26869,12 +26506,6 @@
         "chargytransparenzsoftware@1.4.7|@noble/hashes@2.4.0",
         "chargytransparenzsoftware@1.4.7|@vanaheimr/cose@0.12.0",
         "chargytransparenzsoftware@1.4.7|@vanaheimr/metrological-cbor@0.12.0"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@types/elliptic@6.4.18",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@types/bn.js@5.2.0"
       ]
     },
     {
@@ -26904,18 +26535,6 @@
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|typescript@6.0.3"
       ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|asn1.js@5.4.1",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|bn.js@4.12.5",
-        "chargytransparenzsoftware@1.4.7|inherits@2.0.4",
-        "chargytransparenzsoftware@1.4.7|minimalistic-assert@1.0.1",
-        "chargytransparenzsoftware@1.4.7|safer-buffer@2.1.2"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|base32-decode@1.0.0"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|buffer@6.0.3",
@@ -26978,18 +26597,6 @@
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|electron@45.2.1|undici-types@7.24.6"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|elliptic@6.6.1",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|bn.js@4.12.5",
-        "chargytransparenzsoftware@1.4.7|brorand@1.1.0",
-        "chargytransparenzsoftware@1.4.7|hash.js@1.1.7",
-        "chargytransparenzsoftware@1.4.7|hmac-drbg@1.0.1",
-        "chargytransparenzsoftware@1.4.7|inherits@2.0.4",
-        "chargytransparenzsoftware@1.4.7|minimalistic-assert@1.0.1",
-        "chargytransparenzsoftware@1.4.7|minimalistic-crypto-utils@1.0.1"
-      ]
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|eslint@10.15.0",
@@ -27096,9 +26703,6 @@
         "chargytransparenzsoftware@1.4.7|ajv@8.20.0",
         "chargytransparenzsoftware@1.4.7|webpack@5.112.2"
       ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|moment@2.31.0"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|safe-stable-stringify@3.0.0"
@@ -27380,20 +26984,35 @@
       "ref": "chargytransparenzsoftware@1.4.7|@oozcitak/util@11.0.0"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas@1.1.0",
+      "ref": "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-core@0.19.0",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-android-arm64@1.1.0",
-        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-darwin-arm64@1.1.0",
-        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-darwin-x64@1.1.0",
-        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm-gnueabihf@1.1.0",
-        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm64-gnu@1.1.0",
-        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm64-musl@1.1.0",
-        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-riscv64-gnu@1.1.0",
-        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-x64-gnu@1.1.0",
-        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-x64-musl@1.1.0",
-        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-win32-arm64-msvc@1.1.0",
-        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-win32-x64-msvc@1.1.0"
+        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas@1.2.1",
+        "chargytransparenzsoftware@1.4.7|@noble/curves@2.4.0",
+        "chargytransparenzsoftware@1.4.7|@noble/hashes@2.4.0",
+        "chargytransparenzsoftware@1.4.7|@noble/post-quantum@0.7.1",
+        "chargytransparenzsoftware@1.4.7|@vanaheimr/cose@0.12.0",
+        "chargytransparenzsoftware@1.4.7|@vanaheimr/metrological-cbor@0.12.0",
+        "chargytransparenzsoftware@1.4.7|base32-decode@1.0.0",
+        "chargytransparenzsoftware@1.4.7|buffer@6.0.3",
+        "chargytransparenzsoftware@1.4.7|decimal.js@10.6.0",
+        "chargytransparenzsoftware@1.4.7|file-type@22.3.0",
+        "chargytransparenzsoftware@1.4.7|is-url-superb@6.1.0",
+        "chargytransparenzsoftware@1.4.7|jpeg-js@0.4.4",
+        "chargytransparenzsoftware@1.4.7|jsqr@1.4.0",
+        "chargytransparenzsoftware@1.4.7|pdfjs-dist@6.5.438",
+        "chargytransparenzsoftware@1.4.7|pngjs@7.0.0",
+        "chargytransparenzsoftware@1.4.7|seek-bzip@2.0.0",
+        "chargytransparenzsoftware@1.4.7|typescript@6.0.3"
       ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@types/geojson@7946.0.16"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|undici-types@8.9.0"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@noble/ciphers@2.4.0"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|@noble/curves@2.4.0",
@@ -27408,69 +27027,6 @@
         "chargytransparenzsoftware@1.4.7|@noble/curves@2.4.0",
         "chargytransparenzsoftware@1.4.7|@noble/hashes@2.4.0"
       ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|file-type@22.3.0",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@tokenizer/inflate@0.6.0",
-        "chargytransparenzsoftware@1.4.7|strtok3@10.7.0",
-        "chargytransparenzsoftware@1.4.7|token-types@6.2.0",
-        "chargytransparenzsoftware@1.4.7|uint8array-extras@1.6.0"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|is-url-superb@6.1.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|jpeg-js@0.4.4"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|jsqr@1.4.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|pdfjs-dist@6.5.438",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas@1.1.0"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|pngjs@7.0.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|seek-bzip@2.0.0",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|seek-bzip@2.0.0|commander@6.2.1"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|seek-bzip@2.0.0|commander@6.2.1"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@types/bn.js@5.2.0",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@types/node@26.6.6"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@types/geojson@7946.0.16"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|undici-types@8.9.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@noble/ciphers@2.4.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|bn.js@4.12.5"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|inherits@2.0.4"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|minimalistic-assert@1.0.1"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|safer-buffer@2.1.2"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|base64-js@1.5.1"
@@ -27711,27 +27267,6 @@
         "chargytransparenzsoftware@1.4.7|sumchecker@3.0.1",
         "chargytransparenzsoftware@1.4.7|undici@7.30.1"
       ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|brorand@1.1.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|hash.js@1.1.7",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|inherits@2.0.4",
-        "chargytransparenzsoftware@1.4.7|minimalistic-assert@1.0.1"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|hmac-drbg@1.0.1",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|hash.js@1.1.7",
-        "chargytransparenzsoftware@1.4.7|minimalistic-assert@1.0.1",
-        "chargytransparenzsoftware@1.4.7|minimalistic-crypto-utils@1.0.1"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|minimalistic-crypto-utils@1.0.1"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|@eslint-community/eslint-utils@4.10.1",
@@ -28325,62 +27860,59 @@
       "ref": "chargytransparenzsoftware@1.4.7|spdx-license-ids@3.0.24"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-android-arm64@1.1.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-darwin-arm64@1.1.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-darwin-x64@1.1.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm-gnueabihf@1.1.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm64-gnu@1.1.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm64-musl@1.1.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-riscv64-gnu@1.1.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-x64-gnu@1.1.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-x64-musl@1.1.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-win32-arm64-msvc@1.1.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-win32-x64-msvc@1.1.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@tokenizer/inflate@0.6.0",
+      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas@1.2.1",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|debug@4.4.3",
-        "chargytransparenzsoftware@1.4.7|strtok3@10.7.0",
-        "chargytransparenzsoftware@1.4.7|token-types@6.2.0"
+        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-android-arm64@1.2.1",
+        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-darwin-arm64@1.2.1",
+        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-darwin-x64@1.2.1",
+        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm-gnueabihf@1.2.1",
+        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm64-gnu@1.2.1",
+        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm64-musl@1.2.1",
+        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-riscv64-gnu@1.2.1",
+        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-x64-gnu@1.2.1",
+        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-x64-musl@1.2.1",
+        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-win32-arm64-msvc@1.2.1",
+        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-win32-x64-msvc@1.2.1"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|strtok3@10.7.0",
+      "ref": "chargytransparenzsoftware@1.4.7|base32-decode@1.0.0"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|file-type@22.3.0",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@tokenizer/token@0.3.0"
+        "chargytransparenzsoftware@1.4.7|@tokenizer/inflate@0.6.1",
+        "chargytransparenzsoftware@1.4.7|strtok3@10.8.0",
+        "chargytransparenzsoftware@1.4.7|token-types@6.2.0",
+        "chargytransparenzsoftware@1.4.7|uint8array-extras@1.6.0"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|token-types@6.2.0",
+      "ref": "chargytransparenzsoftware@1.4.7|is-url-superb@6.1.0"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|jpeg-js@0.4.4"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|jsqr@1.4.0"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|pdfjs-dist@6.5.438",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@borewit/text-codec@0.2.3",
-        "chargytransparenzsoftware@1.4.7|@tokenizer/token@0.3.0",
-        "chargytransparenzsoftware@1.4.7|ieee754@1.2.1"
+        "chargytransparenzsoftware@1.4.7|@napi-rs/canvas@1.2.1"
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|uint8array-extras@1.6.0"
+      "ref": "chargytransparenzsoftware@1.4.7|pngjs@7.0.0"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|seek-bzip@2.0.0",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|seek-bzip@2.0.0|commander@6.2.1"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|seek-bzip@2.0.0|commander@6.2.1"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|postcss-selector-parser@7.1.7",
@@ -28994,6 +28526,9 @@
       "ref": "chargytransparenzsoftware@1.4.7|readdirp@5.1.1"
     },
     {
+      "ref": "chargytransparenzsoftware@1.4.7|safer-buffer@2.1.2"
+    },
+    {
       "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/scope-manager@8.74.0",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.74.0",
@@ -29332,10 +28867,62 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@tokenizer/token@0.3.0"
+      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-android-arm64@1.2.1"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@borewit/text-codec@0.2.3"
+      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-darwin-arm64@1.2.1"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-darwin-x64@1.2.1"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm-gnueabihf@1.2.1"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm64-gnu@1.2.1"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-arm64-musl@1.2.1"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-riscv64-gnu@1.2.1"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-x64-gnu@1.2.1"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-linux-x64-musl@1.2.1"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-win32-arm64-msvc@1.2.1"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@napi-rs/canvas-win32-x64-msvc@1.2.1"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@tokenizer/inflate@0.6.1",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|debug@4.4.3",
+        "chargytransparenzsoftware@1.4.7|strtok3@10.8.0",
+        "chargytransparenzsoftware@1.4.7|token-types@6.2.0"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|strtok3@10.8.0",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|@tokenizer/token@0.3.0"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|token-types@6.2.0",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|@borewit/text-codec@0.2.3",
+        "chargytransparenzsoftware@1.4.7|@tokenizer/token@0.3.0",
+        "chargytransparenzsoftware@1.4.7|ieee754@1.2.1"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|uint8array-extras@1.6.0"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|cssesc@3.0.0"
@@ -29969,6 +29556,12 @@
       "ref": "chargytransparenzsoftware@1.4.7|safe-buffer@5.2.1"
     },
     {
+      "ref": "chargytransparenzsoftware@1.4.7|@tokenizer/token@0.3.0"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@borewit/text-codec@0.2.3"
+    },
+    {
       "ref": "chargytransparenzsoftware@1.4.7|fs.realpath@1.0.0"
     },
     {
@@ -29977,6 +29570,9 @@
         "chargytransparenzsoftware@1.4.7|once@1.4.0",
         "chargytransparenzsoftware@1.4.7|wrappy@1.0.2"
       ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|inherits@2.0.4"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|path-is-absolute@1.0.1"

@@ -10,7 +10,7 @@ import {
     SessionVerificationResult,
     type IOCMFChargeTransparencyRecord,
     type IOCMFSignature
-} from "@open-charging-cloud/chargy-core";
+} from "@open-charging-cloud/chargy-gui";
 import { createTestChargy } from "./chargyTestRuntime";
 
 const fixtureRoot = new URL("fixtures/OCMF/BET_TariffTextExtension/001/", import.meta.url);
