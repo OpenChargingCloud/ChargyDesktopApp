@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
-  "serialNumber": "urn:uuid:9093d3ac-554b-4495-887c-94597449b03c",
+  "serialNumber": "urn:uuid:978c73c0-7764-42f3-aab4-9ccbd3730300",
   "metadata": {
-    "timestamp": "2026-11-29T17:16:44.158Z",
+    "timestamp": "2026-11-30T03:48:07.791Z",
     "tools": {
       "components": [
         {
@@ -330,8 +330,8 @@
       "type": "library",
       "name": "chargy-gui",
       "group": "@open-charging-cloud",
-      "version": "0.1.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-gui@0.1.1",
+      "version": "0.2.0",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-gui@0.2.0",
       "licenses": [
         {
           "license": {
@@ -340,15 +340,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40open-charging-cloud/chargy-gui@0.1.1",
+      "purl": "pkg:npm/%40open-charging-cloud/chargy-gui@0.2.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@open-charging-cloud/chargy-gui/-/chargy-gui-0.1.1.tgz",
+          "url": "https://registry.npmjs.org/@open-charging-cloud/chargy-gui/-/chargy-gui-0.2.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "45d3c3e5e5cbefb875601f996db3aa9fc6d80cac0c050edf92bd456e5c03cbed749e96f16adc8cb0b83ca586c9779a75621b6b73a67d8606628a6a217b0ae837"
+              "content": "035ad9591af1c8a51756e5efa2fa319830349a1250afdfcfcf2e474160bc0e684a3b01ca15f8dca9c9b0e644b936f28989e03e5bf44f1d2edbaa41c915dee6a3"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -2721,8 +2721,8 @@
       "type": "library",
       "name": "chargy-core",
       "group": "@open-charging-cloud",
-      "version": "0.19.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-core@0.19.0",
+      "version": "0.19.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-core@0.19.1",
       "licenses": [
         {
           "license": {
@@ -2731,15 +2731,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40open-charging-cloud/chargy-core@0.19.0",
+      "purl": "pkg:npm/%40open-charging-cloud/chargy-core@0.19.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@open-charging-cloud/chargy-core/-/chargy-core-0.19.0.tgz",
+          "url": "https://registry.npmjs.org/@open-charging-cloud/chargy-core/-/chargy-core-0.19.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "1b384e1778a63e7aa757cf90f40a723d5417a0194fd3e9236267b03feb557639f3282d36d6f0afa04c3fe35497e3c6b2cf753364c04b60848df605be01869d1f"
+              "content": "bab0b81fc4200b9c9d7967ef0c6225973ed2bccf06e78aa2f5ebfe7bf5b70f17454af9f74fc9ac20a398305fd132158c38424ebd9de603f9019191f658e1a6a2"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -26420,7 +26420,7 @@
         "chargytransparenzsoftware@1.4.7|@fortawesome/fontawesome-free@7.3.1",
         "chargytransparenzsoftware@1.4.7|@noble/hashes@2.4.0",
         "chargytransparenzsoftware@1.4.7|@oozcitak/dom@3.0.0",
-        "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-gui@0.1.1",
+        "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-gui@0.2.0",
         "chargytransparenzsoftware@1.4.7|@open-charging-cloud/totp@0.3.1",
         "chargytransparenzsoftware@1.4.7|@open-charging-cloud/wwcp-poi@0.2.0",
         "chargytransparenzsoftware@1.4.7|@types/leaflet@1.9.22",
@@ -26487,10 +26487,10 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-gui@0.1.1",
+      "ref": "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-gui@0.2.0",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@noble/hashes@2.4.0",
-        "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-core@0.19.0",
+        "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-core@0.19.1",
         "chargytransparenzsoftware@1.4.7|@open-charging-cloud/wwcp-poi@0.2.0"
       ]
     },
@@ -26984,7 +26984,7 @@
       "ref": "chargytransparenzsoftware@1.4.7|@oozcitak/util@11.0.0"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-core@0.19.0",
+      "ref": "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-core@0.19.1",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@napi-rs/canvas@1.2.1",
         "chargytransparenzsoftware@1.4.7|@noble/curves@2.4.0",
