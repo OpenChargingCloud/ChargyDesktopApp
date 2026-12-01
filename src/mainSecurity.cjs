@@ -90,12 +90,22 @@ function extractAppCommandLineArguments(argv, isPackaged) {
     if (!Array.isArray(argv) || argv.length <= 1)
         return [];
 
-    if (!isPackaged &&
-        argv.length >= 2 &&
-        typeof argv[1] === "string" &&
-        !argv[1].startsWith("-"))
+    if (!isPackaged)
     {
-        return argv.slice(2);
+        for (let i = 1; i < argv.length; i++)
+        {
+            const arg = argv[i];
+            if (typeof arg !== "string")
+                continue;
+
+            if (arg === "-r" || arg === "--require" || arg === "--import") {
+                i++;
+                continue;
+            }
+
+            if (!arg.startsWith("-"))
+                return argv.slice(i + 1);
+        }
     }
 
     return argv.slice(1);

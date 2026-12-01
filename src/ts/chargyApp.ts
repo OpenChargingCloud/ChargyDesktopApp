@@ -1744,7 +1744,7 @@ export class ChargyApp {
 
         this.backButton.onclick  = (): void => {
 
-            if (this.settingsScreenDiv.style.display !== "none" && this.settingsTrustManagementDiv.hidden === false)
+            if (this.settingsScreenDiv.style.display === "block" && this.settingsTrustManagementDiv.hidden === false)
             {
                 if (!this.trustManagement.back())
                     this.showSettingsMenu();
@@ -1753,8 +1753,8 @@ export class ChargyApp {
 
             // One level back within the settings screen, not out of it: from
             // the trusted origins sub-page to the settings menu.
-            if (this.settingsScreenDiv.style.display        !== "none" &&
-                this.settingsTrustedOriginsDiv.style.display !== "none")
+            if (this.settingsScreenDiv.style.display        === "block" &&
+                this.settingsTrustedOriginsDiv.style.display === "block")
             {
                 this.showSettingsMenu();
                 return;

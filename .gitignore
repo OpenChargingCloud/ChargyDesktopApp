@@ -18,3 +18,5 @@ src/js/*.js.map
 src/ts/*.js
 src/ts/*.js.map
 .DS_Store
+test-results/
+playwright-report/

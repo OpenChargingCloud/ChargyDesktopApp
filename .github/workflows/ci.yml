@@ -70,6 +70,14 @@ jobs:
       - name: Build renderer bundle
         run: npm run bundle
 
+      - name: Run Electron E2E tests (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run --auto-servernum npm run test:e2e
+
+      - name: Run Electron E2E tests (Windows / macOS)
+        if: runner.os != 'Linux'
+        run: npm run test:e2e
+
       # --dir verifies electron-builder's platform-specific application layout
       # without spending CI time creating distributable installers. Nightly
       # builds the real .exe, .deb, .dmg and .zip files.

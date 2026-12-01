@@ -17,6 +17,10 @@ export default defineConfig({
       ...configDefaults.include,
       '**/*.{test,tests,specs}.?(c|m)[jt]s?(x)',
     ],
+    exclude: [
+      ...configDefaults.exclude,
+      '**/e2e/**',
+    ],
     restoreMocks: true,
   },
 })

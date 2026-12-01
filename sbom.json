@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
   "version": 1,
-  "serialNumber": "urn:uuid:fa003fde-9de9-4904-af3c-8476f0360d4b",
+  "serialNumber": "urn:uuid:d019cf1e-c9b6-4aa8-b9b3-5de31aafc153",
   "metadata": {
-    "timestamp": "2026-12-01T15:35:43.001Z",
+    "timestamp": "2026-12-01T16:14:36.895Z",
     "tools": {
       "components": [
         {
@@ -428,6 +428,45 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@open-charging-cloud/wwcp-poi"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "test",
+      "group": "@playwright",
+      "version": "1.65.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|@playwright/test@1.65.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40playwright/test@1.65.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@playwright/test/-/test-1.65.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "cbe3422119b62ef638b255155af1a1d67ba327c445fe1122b08b2ada6b543e07500b82fbd356eae61646321ae97978c00afc2f3bdb63e5d26a86f33a4cff656f"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@playwright/test"
         }
       ]
     },
@@ -2202,6 +2241,44 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@open-charging-cloud/chargy-core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "playwright",
+      "version": "1.65.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|playwright@1.65.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/playwright@1.65.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/playwright/-/playwright-1.65.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "bc9d45ba83ab37038a1d421512f4adde34f52fec238c3a7087022cb4ab5fbd387c5c81b8146e1b205baf35d3318bcd4b19f02152051995e54568e2d8e1121453"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/playwright"
         }
       ]
     },
@@ -7476,6 +7553,44 @@
               "value": "node_modules/seek-bzip/node_modules/commander"
             }
           ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "playwright-core",
+      "version": "1.65.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|playwright-core@1.65.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/playwright-core@1.65.1",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.1.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "86a3e9cfb6e548c3f1595768784d728814b35ec2a254e77693e9230af994cb00f618f3b60ddf477dc5a7abd34dd061db3590c5819f497c116bf97e7f04ba34ab"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/playwright-core"
         }
       ]
     },
@@ -22610,6 +22725,7 @@
         "chargytransparenzsoftware@1.4.7|@open-charging-cloud/chargy-gui@0.2.1",
         "chargytransparenzsoftware@1.4.7|@open-charging-cloud/totp@0.3.1",
         "chargytransparenzsoftware@1.4.7|@open-charging-cloud/wwcp-poi@0.2.0",
+        "chargytransparenzsoftware@1.4.7|@playwright/test@1.65.1",
         "chargytransparenzsoftware@1.4.7|@types/leaflet@1.9.23",
         "chargytransparenzsoftware@1.4.7|@types/node@26.6.11",
         "chargytransparenzsoftware@1.4.7|@vanaheimr/cose@0.12.0",
@@ -22688,6 +22804,12 @@
         "chargytransparenzsoftware@1.4.7|@noble/hashes@2.4.0",
         "chargytransparenzsoftware@1.4.7|@vanaheimr/cose@0.12.0",
         "chargytransparenzsoftware@1.4.7|@vanaheimr/metrological-cbor@0.12.0"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|@playwright/test@1.65.1",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|playwright@1.65.1"
       ]
     },
     {
@@ -23084,6 +23206,12 @@
         "chargytransparenzsoftware@1.4.7|pngjs@7.0.0",
         "chargytransparenzsoftware@1.4.7|seek-bzip@2.0.0",
         "chargytransparenzsoftware@1.4.7|typescript@6.0.3"
+      ]
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|playwright@1.65.1",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|playwright-core@1.65.1"
       ]
     },
     {
@@ -23948,6 +24076,9 @@
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|seek-bzip@2.0.0|commander@6.2.1"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|playwright-core@1.65.1"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|postcss-selector-parser@7.2.1",

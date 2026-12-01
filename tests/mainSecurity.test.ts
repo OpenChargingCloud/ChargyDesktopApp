@@ -126,6 +126,10 @@ describe("mainSecurity - extractAppCommandLineArguments", () => {
             .toEqual([ "--nogui", "record.chargy" ]);
         expect(extractAppCommandLineArguments([ "/Applications/Electron.app/Contents/MacOS/Electron", "/repo/app", "--lang", "de", "record.chargy" ], false))
             .toEqual([ "--lang", "de", "record.chargy" ]);
+        expect(extractAppCommandLineArguments([ "/usr/bin/electron", "-r", "/node_modules/playwright-core/lib/server/electron/loader.js", "--inspect=0", "--remote-debugging-port=0", "--no-sandbox", ".", "--user-data-dir=/tmp/profile", "record.chargy" ], false))
+            .toEqual([ "--user-data-dir=/tmp/profile", "record.chargy" ]);
+        expect(extractAppCommandLineArguments([ "/usr/bin/electron", "--version" ], false))
+            .toEqual([ "--version" ]);
     });
 
     test("preserves all arguments after argv[0] in packaged builds", () => {

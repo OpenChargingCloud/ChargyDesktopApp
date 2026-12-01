@@ -237,7 +237,7 @@ function createWindow () {
             event.preventDefault();
     });
 
-    if (app.commandLine.hasSwitch('inspect') && !app.commandLine.hasSwitch('nogui'))
+    if (cliArguments.inspect && !app.commandLine.hasSwitch('nogui'))
         mainWindow.webContents.openDevTools();
 
     // Emitted when the window is closed
@@ -450,7 +450,7 @@ ipcMain.on('getAppContext', (event) => {
             startMapZoom:         mapboxStartMapZoom
         },
         fileToOpen,
-        isDebug:   app.commandLine.hasSwitch('inspect'),
+        isDebug:   cliArguments.inspect,
         noGUI:     app.commandLine.hasSwitch('nogui'),
         platform:  process.platform,
         // What --lang resolved to. In --nogui mode the renderer has no window
@@ -614,7 +614,7 @@ ipcMain.on('setVerificationResult', (event, result) => {
 
     const noGUI = app.commandLine.hasSwitch('nogui');
 
-    if (noGUI || app.commandLine.hasSwitch('inspect'))
+    if (noGUI || cliArguments.inspect)
     {
 
         const { output, exitCode } = renderCliVerification(result, {
