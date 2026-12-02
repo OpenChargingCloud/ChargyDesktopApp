@@ -107,7 +107,11 @@ test.describe('Desktop app smoke, security boundary, i18n and accessibility', ()
             await expect(page.locator('#aboutScreen')).toBeVisible();
             await expect(page.locator('#appVersion')).toHaveText(packageJson.version);
             await expect(page.locator('#chargyGUI')).toHaveText(packageJson.dependencies['@open-charging-cloud/chargy-gui'] ?? '');
+            await expect(page.locator('#openChargingCloudWWCPPOI')).toHaveText(packageJson.dependencies['@open-charging-cloud/wwcp-poi'] ?? '');
             await expect(page.locator('#chargyCore')).not.toHaveText('');
+            await expect(page.locator('#aboutScreen')).toContainText('Web Crypto API');
+            await expect(page.locator('#aboutScreen')).toContainText('@noble/hashes');
+            await expect(page.locator('#aboutScreen')).not.toContainText('Node.js Crypto API');
 
             // Return to initial screen via Back button.
             await page.locator('#backButton').click();
@@ -156,6 +160,55 @@ test.describe('Desktop app smoke, security boundary, i18n and accessibility', ()
             // Escape closes the modal dialog.
             await page.keyboard.press('Escape');
             await expect(issueTracker).toBeHidden();
+
+            expect(pageErrors).toEqual([]);
+        }
+        finally {
+            await desktop.close();
+        }
+    });
+
+    test('operates offline by default (no update check or Mapbox tiles) and persists opt-in privacy settings', async (): Promise<void> => {
+        const desktop = await launchDesktopApp();
+        try {
+            const { page, pageErrors, blockedRequests } = desktop;
+
+            // Privacy-by-Default: fresh startup must not contact update server or Mapbox.
+            expect(blockedRequests).toEqual([]);
+
+            // Open Settings -> Privacy & network.
+            await page.locator('#settingsButton').click();
+            await expect(page.locator('#settingsScreen')).toBeVisible();
+            await page.locator('#settingsPrivacyEntry').click();
+            await expect(page.locator('#settingsPrivacy')).toBeVisible();
+
+            const updateCheckbox = page.locator('#privacyCheckForUpdates');
+            const mapTilesCheckbox = page.locator('#privacyLoadMapTiles');
+            await expect(updateCheckbox).not.toBeChecked();
+            await expect(mapTilesCheckbox).not.toBeChecked();
+
+            // Opt into both settings and verify they trigger the expected requests and persist across reload.
+            await updateCheckbox.check();
+            await mapTilesCheckbox.check();
+
+            await expect.poll((): boolean =>
+                blockedRequests.some(url => url.includes('chargy.charging.cloud/apps/desktop/versions'))
+            ).toBe(true);
+            await expect.poll((): boolean =>
+                blockedRequests.some(url => url.includes('api.mapbox.com/styles/v1/'))
+            ).toBe(true);
+
+            // Back returns to settings menu.
+            await page.locator('#backButton').click();
+            await expect(page.locator('#settingsMenu')).toBeVisible();
+
+            // Reload and verify persisted opt-in choices.
+            await page.reload({ waitUntil: 'domcontentloaded' });
+            await page.locator('#settingsButton').waitFor({ state: 'visible', timeout: 20_000 });
+            await page.locator('#settingsButton').click();
+            await page.locator('#settingsPrivacyEntry').click();
+            await expect(page.locator('#privacyCheckForUpdates')).toBeChecked();
+            await expect(page.locator('#privacyLoadMapTiles')).toBeChecked();
 
             expect(pageErrors).toEqual([]);
         }

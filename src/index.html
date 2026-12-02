@@ -166,6 +166,10 @@
                                     <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/OpenChargingCloud/ChargyCore.TS/blob/main/LICENSE">Copyright &copy; GraphDefined GmbH<br />Apache v2.0 License</button></div>
                                 </div>
                                 <div class="lib">
+                                    <div class="name">@open-charging-cloud/wwcp-poi <span id="openChargingCloudWWCPPOI"></span></div>
+                                    <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/OpenChargingCloud/WWCP.POI.TS/blob/main/LICENSE">Copyright &copy; 2026 GraphDefined GmbH<br />AGPL v3.0 License</button></div>
+                                </div>
+                                <div class="lib">
                                     <div class="name">@noble/curves <span id="nobleCurves"></span></div>
                                     <div class="license"><button type="button" class="linkButton" data-external-url="https://github.com/paulmillr/noble-curves/blob/main/LICENSE">Copyright &copy; 2022 Paul Miller<br />MIT License</button></div>
                                 </div>
@@ -244,8 +248,8 @@
 
                             </div>
 
-                            <p data-i18n-key="aboutCryptoAPI">
-                                Die SHA256/512-Hash-Funktionen werden durch die <button type="button" class="linkButton" data-external-url="https://nodejs.org/api/crypto.html">Node.js Crypto API</button> realisiert. Diese nutzen intern die <button type="button" class="linkButton" data-external-url="https://github.com/openssl/openssl">OpenSSL-Bibliothek</button> des jeweils aktuellen Node.js-Frameworks.
+                            <p>
+                                <span data-i18n-key="aboutHashIntro">Die SHA-256/384/512-Hash-Funktionen werden durch die</span> <button type="button" class="linkButton" data-external-url="https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API">Web Crypto API</button> <span data-i18n-key="aboutHashAnd">und</span> <button type="button" class="linkButton" data-external-url="https://github.com/paulmillr/noble-hashes">@noble/hashes</button> <span data-i18n-key="aboutHashOutro">realisiert.</span>
                             </p>
                             <p>
                                 <span data-i18n-key="aboutECCIntro">Elliptische-Kurven- und Post-Quanten-Kryptographie werden durch</span> <button type="button" class="linkButton" data-external-url="https://github.com/paulmillr/noble-curves">@noble/curves</button> <span data-i18n-key="aboutECCAnd">und</span> <button type="button" class="linkButton" data-external-url="https://github.com/paulmillr/noble-post-quantum">@noble/post-quantum</button> <span data-i18n-key="aboutECCOutro">realisiert.
@@ -325,6 +329,32 @@
                                     </div>
                                     <i class="fas fa-chevron-right" aria-hidden="true"></i>
                                 </button>
+                                <button type="button" id="settingsPrivacyEntry" class="settingsEntry">
+                                    <i class="fas fa-user-shield" aria-hidden="true"></i>
+                                    <div class="text">
+                                        <div class="title" data-i18n-key="settingsPrivacyTitle">Datenschutz &amp; Netzwerk</div>
+                                        <div class="description" data-i18n-key="settingsPrivacyDescription">Festlegen, ob beim Start nach Updates gesucht und externe Kartenkacheln geladen werden dürfen.</div>
+                                    </div>
+                                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <div id="settingsPrivacy">
+                                <div class="text" data-i18n-key="settingsPrivacyIntro">Chargy arbeitet standardmäßig vollständig offline. Aktivieren Sie optionale Netzwerkfunktionen nur bei Bedarf:</div>
+                                <div class="privacyOption">
+                                    <label class="toggle" for="privacyCheckForUpdates">
+                                        <input type="checkbox" id="privacyCheckForUpdates">
+                                        <span data-i18n-key="privacyCheckForUpdatesTitle">Beim Start automatisch nach Updates suchen</span>
+                                    </label>
+                                    <div class="description" data-i18n-key="privacyCheckForUpdatesDescription">Ruft beim Programmstart die aktuelle Versionsliste von chargy.charging.cloud ab.</div>
+                                </div>
+                                <div class="privacyOption">
+                                    <label class="toggle" for="privacyLoadMapTiles">
+                                        <input type="checkbox" id="privacyLoadMapTiles">
+                                        <span data-i18n-key="privacyLoadMapTilesTitle">Externe Kartenkacheln (Mapbox / OpenStreetMap) laden</span>
+                                    </label>
+                                    <div class="description" data-i18n-key="privacyLoadMapTilesDescription">Lädt Hintergrundkarten für Ladestations-Standorte über Mapbox. Deaktiviert bleiben alle Prüfungen vollständig offline.</div>
+                                </div>
                             </div>
 
                             <div id="settingsTrustManagement" class="trustManagement" hidden></div>

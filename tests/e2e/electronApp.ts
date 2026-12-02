@@ -12,11 +12,12 @@ export function fixturePath(...segments: string[]): string {
 }
 
 export interface LaunchedDesktopApp {
-    readonly app:        ElectronApplication;
-    readonly page:       Page;
-    readonly profileDir: string;
-    readonly pageErrors: string[];
-    close:               () => Promise<void>;
+    readonly app:             ElectronApplication;
+    readonly page:            Page;
+    readonly profileDir:      string;
+    readonly pageErrors:      string[];
+    readonly blockedRequests: string[];
+    close:                    () => Promise<void>;
 }
 
 export interface LaunchOptions {
@@ -51,6 +52,7 @@ export async function launchDesktopApp(options: LaunchOptions = {}): Promise<Lau
 
     const page = await app.firstWindow();
     const pageErrors: string[] = [];
+    const blockedRequests: string[] = [];
 
     page.on('pageerror', (error: Error): void => {
         pageErrors.push(error.stack ?? error.message);
@@ -58,9 +60,10 @@ export async function launchDesktopApp(options: LaunchOptions = {}): Promise<Lau
 
     // Keep E2E tests fast, offline and deterministic: abort outbound HTTP(S)
     // requests (Mapbox map tiles, GitHub version checks, etc.) unless a test
-    // explicitly opts in.
+    // explicitly opts in, and record any attempted URLs for privacy assertions.
     if (options.allowExternalNetwork !== true) {
         await page.route(/^https?:\/\//i, async (route): Promise<void> => {
+            blockedRequests.push(route.request().url());
             await route.abort('blockedbyclient');
         });
     }
@@ -82,6 +85,7 @@ export async function launchDesktopApp(options: LaunchOptions = {}): Promise<Lau
         page,
         profileDir,
         pageErrors,
+        blockedRequests,
         close
     };
 }

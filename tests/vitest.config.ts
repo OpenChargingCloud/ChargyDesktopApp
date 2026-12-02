@@ -38,6 +38,7 @@ export default defineConfig({
         'src/ts/domHelpers.ts',
         'src/ts/i18nFormatting.ts',
         'src/ts/packageMetadata.ts',
+        'src/ts/privacySettings.ts',
       ],
       thresholds: {
         'src/mainSecurity.cjs':            { branches: 90 },
@@ -52,6 +53,7 @@ export default defineConfig({
         'src/ts/domHelpers.ts':            { branches: 75 },
         'src/ts/i18nFormatting.ts':        { branches: 95 },
         'src/ts/packageMetadata.ts':       { branches: 95 },
+        'src/ts/privacySettings.ts':       { branches: 95 },
       },
     },
     restoreMocks: true,

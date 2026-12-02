@@ -149,6 +149,12 @@ import {
     setTwoLineText
 }                                      from './domHelpers';
 import { formatLocalizedDuration }     from './i18nFormatting';
+import {
+    PRIVACY_SETTINGS_STORAGE_KEY,
+    parsePrivacySettings,
+    serializePrivacySettings,
+    type PrivacySettings
+}                                      from './privacySettings';
 // import {
 //     normalizePublicKeys,
 //     tryParseStandalonePublicKeys
@@ -741,6 +747,14 @@ export class ChargyApp {
     private readonly trustStore = new TrustStore();
     private readonly settingsTrustedOriginsDiv:          HTMLDivElement;
     private readonly settingsTrustedOriginsEntry:        HTMLButtonElement;
+    private readonly settingsPrivacyDiv:                 HTMLDivElement;
+    private readonly settingsPrivacyEntry:               HTMLButtonElement;
+    private readonly privacyCheckForUpdatesInput:        HTMLInputElement;
+    private readonly privacyLoadMapTilesInput:           HTMLInputElement;
+    private          privacySettings:                    PrivacySettings;
+    private          mapboxTileLayer:                    L.TileLayer | null                = null;
+    private          versionCheckRequested:              boolean                           = false;
+    private readonly startUpdateCheck:                   () => void;
     private readonly noTrustedOriginsDiv:                HTMLDivElement;
     private readonly applicationHashDiv:                 HTMLDivElement;
     private readonly applicationHashValueDiv:            HTMLDivElement;
@@ -906,6 +920,11 @@ export class ChargyApp {
         this.settingsMenuDiv                          = this.settingsScreenDiv.querySelector("#settingsMenu")               as HTMLDivElement;
         this.settingsTrustedOriginsDiv                = this.settingsScreenDiv.querySelector("#settingsTrustedOrigins")     as HTMLDivElement;
         this.settingsTrustedOriginsEntry              = this.settingsScreenDiv.querySelector("#settingsTrustedOriginsEntry") as HTMLButtonElement;
+        this.settingsPrivacyDiv                       = this.settingsScreenDiv.querySelector("#settingsPrivacy")            as HTMLDivElement;
+        this.settingsPrivacyEntry                     = this.settingsScreenDiv.querySelector("#settingsPrivacyEntry")       as HTMLButtonElement;
+        this.privacyCheckForUpdatesInput              = this.settingsScreenDiv.querySelector("#privacyCheckForUpdates")     as HTMLInputElement;
+        this.privacyLoadMapTilesInput                 = this.settingsScreenDiv.querySelector("#privacyLoadMapTiles")        as HTMLInputElement;
+        this.privacySettings                          = this.loadPrivacySettings();
         this.trustedOriginsListDiv                    = this.settingsScreenDiv.querySelector("#trustedOriginsList")         as HTMLDivElement;
         this.noTrustedOriginsDiv                      = this.settingsScreenDiv.querySelector("#noTrustedOrigins")           as HTMLDivElement;
         this.trustRetentionEnabledInput               = this.settingsScreenDiv.querySelector("#trustRetentionEnabled")      as HTMLInputElement;
@@ -1089,6 +1108,7 @@ export class ChargyApp {
             (this.openSourceLibsDiv.querySelector("#chargyGUI")              as HTMLSpanElement).textContent = guiPackageJson.version;
             (this.openSourceLibsDiv.querySelector("#chargyCore")             as HTMLSpanElement).textContent = corePackageJson.version;
             (this.openSourceLibsDiv.querySelector("#openChargingCloudTOTP")  as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@open-charging-cloud/totp");
+            (this.openSourceLibsDiv.querySelector("#openChargingCloudWWCPPOI") as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@open-charging-cloud/wwcp-poi");
             (this.openSourceLibsDiv.querySelector("#nobleCurves")            as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "@noble/curves");
             (this.openSourceLibsDiv.querySelector("#nobleHashes")            as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@noble/hashes");
             (this.openSourceLibsDiv.querySelector("#noblePostQuantum")       as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "@noble/post-quantum");
@@ -1283,7 +1303,14 @@ export class ChargyApp {
 
         //#endregion
 
-        //#region Get list of Chargy versions
+        //#region Get list of Chargy versions (opt-in via privacy settings)
+
+        this.startUpdateCheck = (): void => {
+
+        if (this.versionCheckRequested || this.versionsURL === "")
+            return;
+
+        this.versionCheckRequested = true;
 
         const GetListOfVersions = new XMLHttpRequest();
         GetListOfVersions.open("GET",
@@ -1538,6 +1565,11 @@ export class ChargyApp {
 
         GetListOfVersions.send();
 
+        };
+
+        if (this.privacySettings.checkForUpdatesOnStart && !this.appContext.noGUI)
+            this.startUpdateCheck();
+
         //#endregion
 
         //#region Verify application signatures
@@ -1586,7 +1618,34 @@ export class ChargyApp {
         this.settingsTrustedOriginsEntry.onclick = (): void => {
             this.refreshTrustedOriginsList();
             this.settingsMenuDiv.style.display           = "none";
+            this.settingsPrivacyDiv.style.display        = "none";
             this.settingsTrustedOriginsDiv.style.display = "block";
+        };
+
+        this.settingsPrivacyEntry.onclick = (): void => {
+            this.refreshPrivacySettingsUI();
+            this.settingsMenuDiv.style.display           = "none";
+            this.settingsTrustedOriginsDiv.style.display = "none";
+            this.settingsPrivacyDiv.style.display        = "block";
+        };
+
+        this.privacyCheckForUpdatesInput.onchange = (): void => {
+            this.privacySettings = {
+                ...this.privacySettings,
+                checkForUpdatesOnStart: this.privacyCheckForUpdatesInput.checked
+            };
+            this.savePrivacySettings(this.privacySettings);
+            if (this.privacySettings.checkForUpdatesOnStart && !this.appContext.noGUI)
+                this.startUpdateCheck();
+        };
+
+        this.privacyLoadMapTilesInput.onchange = (): void => {
+            this.privacySettings = {
+                ...this.privacySettings,
+                loadExternalMapTiles: this.privacyLoadMapTilesInput.checked
+            };
+            this.savePrivacySettings(this.privacySettings);
+            this.applyMapTileLayerSetting(this.privacySettings.loadExternalMapTiles);
         };
 
         (document.getElementById("settingsTrustManagementEntry") as HTMLButtonElement).onclick = (): void => {
@@ -1754,7 +1813,8 @@ export class ChargyApp {
             // One level back within the settings screen, not out of it: from
             // the trusted origins sub-page to the settings menu.
             if (this.settingsScreenDiv.style.display        === "block" &&
-                this.settingsTrustedOriginsDiv.style.display === "block")
+                (this.settingsTrustedOriginsDiv.style.display === "block" ||
+                 this.settingsPrivacyDiv.style.display        === "block"))
             {
                 this.showSettingsMenu();
                 return;
@@ -2007,15 +2067,7 @@ export class ChargyApp {
         const mapBoxStartMapZoom        = this.appContext.mapbox.startMapZoom;
 
         this.map.setView(mapBoxStartGeoCoordinates, mapBoxStartMapZoom);
-
-        L.tileLayer('https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}', {
-            attribution:  '© <a href="https://www.mapbox.com/about/maps/">Mapbox</a> © <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> <strong><a href="https://www.mapbox.com/map-feedback/" target="_blank">Improve this map</a></strong>',
-            tileSize:      512,
-            maxZoom:        18,
-            zoomOffset:     -1,
-            id:           'mapbox/light-v10',
-            accessToken:  this.appContext.mapbox.accessToken
-        } as L.TileLayerOptions & { accessToken: string }).addTo(this.map);
+        this.applyMapTileLayerSetting(this.privacySettings.loadExternalMapTiles);
 
     }
 
@@ -5054,12 +5106,63 @@ export class ChargyApp {
 
     //#region The remembered origins on the settings screen
 
+    private loadPrivacySettings(): PrivacySettings
+    {
+        try {
+            return parsePrivacySettings(localStorage.getItem(PRIVACY_SETTINGS_STORAGE_KEY));
+        }
+        catch {
+            return parsePrivacySettings(null);
+        }
+    }
+
+    private savePrivacySettings(settings: PrivacySettings): void
+    {
+        try {
+            localStorage.setItem(PRIVACY_SETTINGS_STORAGE_KEY, serializePrivacySettings(settings));
+        }
+        catch {
+            // Storage unavailable or full; in-memory setting still applies for this session.
+        }
+    }
+
+    private refreshPrivacySettingsUI(): void
+    {
+        this.privacyCheckForUpdatesInput.checked = this.privacySettings.checkForUpdatesOnStart;
+        this.privacyLoadMapTilesInput.checked    = this.privacySettings.loadExternalMapTiles;
+    }
+
+    private applyMapTileLayerSetting(enabled: boolean): void
+    {
+        if (enabled)
+        {
+            if (this.mapboxTileLayer === null)
+            {
+                this.mapboxTileLayer = L.tileLayer('https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}', {
+                    attribution:  '© <a href="https://www.mapbox.com/about/maps/">Mapbox</a> © <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a> <strong><a href="https://www.mapbox.com/map-feedback/" target="_blank">Improve this map</a></strong>',
+                    tileSize:      512,
+                    maxZoom:        18,
+                    zoomOffset:     -1,
+                    id:           'mapbox/light-v10',
+                    accessToken:  this.appContext.mapbox.accessToken
+                } as L.TileLayerOptions & { accessToken: string });
+                this.mapboxTileLayer.addTo(this.map);
+            }
+        }
+        else if (this.mapboxTileLayer !== null)
+        {
+            this.map.removeLayer(this.mapboxTileLayer);
+            this.mapboxTileLayer = null;
+        }
+    }
+
     private showSettingsMenu(): void
     {
         this.trustManagement.hide();
         this.settingsScreenDiv.scrollTop = 0;
         this.settingsMenuDiv.style.display           = "block";
         this.settingsTrustedOriginsDiv.style.display = "none";
+        this.settingsPrivacyDiv.style.display        = "none";
     }
 
     private refreshTrustedOriginsList(): void

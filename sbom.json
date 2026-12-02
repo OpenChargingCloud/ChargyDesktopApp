@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
   "version": 1,
-  "serialNumber": "urn:uuid:429c34bf-9498-4eb3-8a4e-b1ea2e253656",
+  "serialNumber": "urn:uuid:44ec3306-103f-4842-b4b5-4958dff734a8",
   "metadata": {
-    "timestamp": "2026-12-02T01:20:20.411Z",
+    "timestamp": "2026-12-02T01:48:44.571Z",
     "tools": {
       "components": [
         {
@@ -1025,44 +1025,6 @@
             {
               "name": "cdx:npm:package:path",
               "value": "node_modules/eslint/node_modules/ajv"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "minimatch",
-          "version": "11.0.10",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|eslint@10.16.0|minimatch@11.0.10",
-          "licenses": [
-            {
-              "license": {
-                "id": "BlueOak-1.0.0",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/minimatch@11.0.10",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "2f7fdc8e143913a95fb74542a7fda63b721cef8467bad2b2debcfb886c29ffac3584a70edbada0dab6df69c172c3a7818a0e4e748d27bb93e9b80d3f590b3d4f"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/eslint/node_modules/minimatch"
             }
           ]
         },
@@ -2096,8 +2058,8 @@
     {
       "type": "library",
       "name": "spdx-expression-parse",
-      "version": "4.0.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|spdx-expression-parse@4.0.0",
+      "version": "3.0.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|spdx-expression-parse@3.0.1",
       "licenses": [
         {
           "license": {
@@ -2106,15 +2068,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/spdx-expression-parse@4.0.0",
+      "purl": "pkg:npm/spdx-expression-parse@3.0.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/spdx-expression-parse/-/spdx-expression-parse-4.0.0.tgz",
+          "url": "https://registry.npmjs.org/spdx-expression-parse/-/spdx-expression-parse-3.0.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "0a5c9ae492228ffec2e9b451db6fad9c65db73854a9626ca4958f6887bd5797e62316eecd5221096abbaf7d26438324922187fa54bbc2f4fd52e1f317e50fe2d"
+              "content": "71ba87ba7b105a724d13a2a155232c31e1f91ff2fd129ca66f3a93437b8bc0d08b675438f35a166a87ea1fb9cee95d3bc655f063a3e141d43621e756c7f64ae1"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -3182,8 +3144,8 @@
     {
       "type": "library",
       "name": "semver",
-      "version": "7.8.6",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|semver@7.8.6",
+      "version": "7.7.4",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|semver@7.7.4",
       "licenses": [
         {
           "license": {
@@ -3192,15 +3154,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/semver@7.8.6",
+      "purl": "pkg:npm/semver@7.7.4",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+          "url": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827"
+              "content": "bc5282d8812d427561a53efc875629f30cf0adff0233e33328c1c62597c1b738593727111675ec1e4e84e53c4892432c80d4bb99d5f700607bc7640cd9d8b894"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -3408,82 +3370,6 @@
             {
               "name": "cdx:npm:package:path",
               "value": "node_modules/app-builder-lib/node_modules/@noble/hashes"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "ci-info",
-          "version": "4.3.1",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|ci-info@4.3.1",
-          "licenses": [
-            {
-              "license": {
-                "id": "MIT",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/ci-info@4.3.1",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/ci-info/-/ci-info-4.3.1.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "59dcb6220bbc39c069236a5978f679a168cf0b7f2d983571e562945cac252d8900d28ce8f39b0bb0bbe405b067fec65a482305386649d787ef5bdb79fddee474"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/app-builder-lib/node_modules/ci-info"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "semver",
-          "version": "7.7.4",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|semver@7.7.4",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/semver@7.7.4",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "bc5282d8812d427561a53efc875629f30cf0adff0233e33328c1c62597c1b738593727111675ec1e4e84e53c4892432c80d4bb99d5f700607bc7640cd9d8b894"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/app-builder-lib/node_modules/semver"
             }
           ]
         },
@@ -3720,8 +3606,8 @@
     {
       "type": "library",
       "name": "ci-info",
-      "version": "4.5.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|ci-info@4.5.0",
+      "version": "4.3.1",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|ci-info@4.3.1",
       "licenses": [
         {
           "license": {
@@ -3730,15 +3616,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/ci-info@4.5.0",
+      "purl": "pkg:npm/ci-info@4.3.1",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/ci-info/-/ci-info-4.5.0.tgz",
+          "url": "https://registry.npmjs.org/ci-info/-/ci-info-4.3.1.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "775b8cf24e54644c8fcdad67fcc1b7928f272aea4a374289a45b22a603dc81a082bd5f88a887c9f8dcd38deb652ccf94717671dfe70bacdafbebe7803bb1b533"
+              "content": "59dcb6220bbc39c069236a5978f679a168cf0b7f2d983571e562945cac252d8900d28ce8f39b0bb0bbe405b067fec65a482305386649d787ef5bdb79fddee474"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -4177,46 +4063,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@eslint/config-array"
-        }
-      ],
-      "components": [
-        {
-          "type": "library",
-          "name": "minimatch",
-          "version": "11.0.10",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|@eslint/config-array@0.23.7|minimatch@11.0.10",
-          "licenses": [
-            {
-              "license": {
-                "id": "BlueOak-1.0.0",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/minimatch@11.0.10",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "2f7fdc8e143913a95fb74542a7fda63b721cef8467bad2b2debcfb886c29ffac3584a70edbada0dab6df69c172c3a7818a0e4e748d27bb93e9b80d3f590b3d4f"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/@eslint/config-array/node_modules/minimatch"
-            }
-          ]
         }
       ]
     },
@@ -5215,6 +5061,44 @@
     },
     {
       "type": "library",
+      "name": "minimatch",
+      "version": "11.0.10",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|minimatch@11.0.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/minimatch@11.0.10",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "2f7fdc8e143913a95fb74542a7fda63b721cef8467bad2b2debcfb886c29ffac3584a70edbada0dab6df69c172c3a7818a0e4e748d27bb93e9b80d3f590b3d4f"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/minimatch"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "natural-compare",
       "version": "1.4.0",
       "bom-ref": "chargytransparenzsoftware@1.4.7|natural-compare@1.4.0",
@@ -6059,46 +5943,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@typescript-eslint/typescript-estree"
-        }
-      ],
-      "components": [
-        {
-          "type": "library",
-          "name": "minimatch",
-          "version": "11.0.10",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.74.0|minimatch@11.0.10",
-          "licenses": [
-            {
-              "license": {
-                "id": "BlueOak-1.0.0",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/minimatch@11.0.10",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "2f7fdc8e143913a95fb74542a7fda63b721cef8467bad2b2debcfb886c29ffac3584a70edbada0dab6df69c172c3a7818a0e4e748d27bb93e9b80d3f590b3d4f"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
-            }
-          ]
         }
       ]
     },
@@ -7361,46 +7205,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/validate-npm-package-license"
-        }
-      ],
-      "components": [
-        {
-          "type": "library",
-          "name": "spdx-expression-parse",
-          "version": "3.0.1",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|validate-npm-package-license@3.0.4|spdx-expression-parse@3.0.1",
-          "licenses": [
-            {
-              "license": {
-                "id": "MIT",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/spdx-expression-parse@3.0.1",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/spdx-expression-parse/-/spdx-expression-parse-3.0.1.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "71ba87ba7b105a724d13a2a155232c31e1f91ff2fd129ca66f3a93437b8bc0d08b675438f35a166a87ea1fb9cee95d3bc655f063a3e141d43621e756c7f64ae1"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/validate-npm-package-license/node_modules/spdx-expression-parse"
-            }
-          ]
         }
       ]
     },
@@ -8716,120 +8520,6 @@
               "value": "node_modules/@electron/universal/node_modules/fs-extra"
             }
           ]
-        },
-        {
-          "type": "library",
-          "name": "minimatch",
-          "version": "9.0.9",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|minimatch@9.0.9",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/minimatch@9.0.9",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/minimatch/-/minimatch-9.0.9.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "381c0137d00be1daa61139694b6cdab31faf4de59c956ce46e57d993b2930398f78de38e373fed4429d9a26532bcd83cdf02f966ff52b3a1cc2570202fc47662"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/@electron/universal/node_modules/minimatch"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "brace-expansion",
-          "version": "2.1.8",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|brace-expansion@2.1.8",
-          "licenses": [
-            {
-              "license": {
-                "id": "MIT",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/brace-expansion@2.1.8",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.8.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "067943cc3610a29953b194af3e2f3a08dce66dc6f4ed7f2e7d1f1f935ce2bda8842655c9922ab5310c830959a559cb166e3e9a597a879ebc307af6eb9bf49a8a"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/@electron/universal/node_modules/brace-expansion"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "balanced-match",
-          "version": "1.0.2",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|balanced-match@1.0.2",
-          "licenses": [
-            {
-              "license": {
-                "id": "MIT",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/balanced-match@1.0.2",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "de849e50ed13315ebb84dd4099b5ec2b8c9aa94eed8e21e56f144364ea47d0a5bdf82797e1b440697d009f1b74b71d8cae94695b041a3f02252121098585393f"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/@electron/universal/node_modules/balanced-match"
-            }
-          ]
         }
       ]
     },
@@ -9372,44 +9062,6 @@
     },
     {
       "type": "library",
-      "name": "minimatch",
-      "version": "10.2.6",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|minimatch@10.2.6",
-      "licenses": [
-        {
-          "license": {
-            "id": "BlueOak-1.0.0",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/minimatch@10.2.6",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "be92d012cf952c2af59d4d015d2d3b99a628170943007d209e042ebadb71230bad0c510c1ead9b957fbcbe98310dd2b72753f08c22627a9efb3a2b536782e5d4"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/minimatch"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "name": "pkijs",
       "version": "3.4.3",
       "bom-ref": "chargytransparenzsoftware@1.4.7|pkijs@3.4.3",
@@ -9604,8 +9256,8 @@
     {
       "type": "library",
       "name": "tar",
-      "version": "7.5.21",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|tar@7.5.21",
+      "version": "8.0.5",
+      "bom-ref": "chargytransparenzsoftware@1.4.7|tar@8.0.5",
       "licenses": [
         {
           "license": {
@@ -9614,15 +9266,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/tar@7.5.21",
+      "purl": "pkg:npm/tar@8.0.5",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/tar/-/tar-7.5.21.tgz",
+          "url": "https://registry.npmjs.org/tar/-/tar-8.0.5.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "5dd86d0af94ccb0c31a425bc604ab794e5c126950f4d1d8e1c77302cf3b71f0b09a8e1dad8e93fa09eebb86ce9f89acaa113d50b327001d123a8b5bfbcd44f1c"
+              "content": "898ae8487bff895b3905fcbbb97099553c9eeb8a1e72a1044cfde3bf192c0dc2657fc13786b787632853f90bbb6fe2609e2762b4b6906e4e19ba33409cf117f7"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -9636,46 +9288,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/tar"
-        }
-      ],
-      "components": [
-        {
-          "type": "library",
-          "name": "yallist",
-          "version": "5.0.0",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|tar@7.5.21|yallist@5.0.0",
-          "licenses": [
-            {
-              "license": {
-                "id": "BlueOak-1.0.0",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/yallist@5.0.0",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/yallist/-/yallist-5.0.0.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "620bd44dfc2ac9ced45d532b07e4889ac5584a64d2f17fed4abb5d35930898cfa7efe413ae2457c978a6d2606b4d735eab3545d0a5868073de8b2562145acd0f"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/tar/node_modules/yallist"
-            }
-          ]
         }
       ]
     },
@@ -14062,46 +13674,6 @@
           "name": "cdx:npm:package:path",
           "value": "node_modules/spdx-correct"
         }
-      ],
-      "components": [
-        {
-          "type": "library",
-          "name": "spdx-expression-parse",
-          "version": "3.0.1",
-          "bom-ref": "chargytransparenzsoftware@1.4.7|spdx-correct@3.2.0|spdx-expression-parse@3.0.1",
-          "licenses": [
-            {
-              "license": {
-                "id": "MIT",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/spdx-expression-parse@3.0.1",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/spdx-expression-parse/-/spdx-expression-parse-3.0.1.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "71ba87ba7b105a724d13a2a155232c31e1f91ff2fd129ca66f3a93437b8bc0d08b675438f35a166a87ea1fb9cee95d3bc655f063a3e141d43621e756c7f64ae1"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/spdx-correct/node_modules/spdx-expression-parse"
-            }
-          ]
-        }
       ]
     },
     {
@@ -16551,159 +16123,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/pe-library"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "fs-minipass",
-      "group": "@isaacs",
-      "version": "4.0.1",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|@isaacs/fs-minipass@4.0.1",
-      "licenses": [
-        {
-          "license": {
-            "id": "ISC",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/%40isaacs/fs-minipass@4.0.1",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "c209bd1219768e97aa3f7cf0ffb9a8de4447169e4c10386a01dc32d5f4c69070309e418e56c829bd084bf01e67d6a95bd358d5de7fdb23465f669e65580d64e3"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/@isaacs/fs-minipass"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "chownr",
-      "version": "3.0.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|chownr@3.0.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "BlueOak-1.0.0",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/chownr@3.0.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/chownr/-/chownr-3.0.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "f88c7363d05939077f5ee60f466aef1158c5fe7aa3e64813e2412aed5a1fac3a0cd4cc6846311692b082dc4b4b8b9f5355ac314c09fea2b27015072ba84375fa"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/chownr"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "minipass",
-      "version": "7.1.3",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|minipass@7.1.3",
-      "licenses": [
-        {
-          "license": {
-            "id": "BlueOak-1.0.0",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/minipass@7.1.3",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "b44047a839c8a0cff5ad7304d738246bd83a43695ca029311cbb9cece0c9e41c5b3f977873667970682d5c092ee7ddb4d02c7b762b874ce61f4810fc9fa9a6f0"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/minipass"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "minizlib",
-      "version": "3.1.0",
-      "bom-ref": "chargytransparenzsoftware@1.4.7|minizlib@3.1.0",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT",
-            "acknowledgement": "declared"
-          }
-        }
-      ],
-      "purl": "pkg:npm/minizlib@3.1.0",
-      "externalReferences": [
-        {
-          "url": "https://registry.npmjs.org/minizlib/-/minizlib-3.1.0.tgz",
-          "type": "distribution",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "299c58a350549160f64d514baf4310a0cf2f5148a0583dcb943f376bfef906a0bee2a1341dbd55a39bf516071f68d5ef7d7cebfb912143a8a783f09a0628d397"
-            }
-          ],
-          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-        }
-      ],
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        },
-        {
-          "name": "cdx:npm:package:path",
-          "value": "node_modules/minizlib"
         }
       ]
     },
@@ -23224,7 +22643,7 @@
         "chargytransparenzsoftware@1.4.7|commander@14.0.3",
         "chargytransparenzsoftware@1.4.7|normalize-package-data@8.0.0",
         "chargytransparenzsoftware@1.4.7|packageurl-js@2.0.1",
-        "chargytransparenzsoftware@1.4.7|spdx-expression-parse@4.0.0"
+        "chargytransparenzsoftware@1.4.7|spdx-expression-parse@3.0.1"
       ]
     },
     {
@@ -23340,7 +22759,7 @@
         "chargytransparenzsoftware@1.4.7|postcss-modules-values@4.0.0",
         "chargytransparenzsoftware@1.4.7|postcss-value-parser@4.2.0",
         "chargytransparenzsoftware@1.4.7|postcss@8.5.34",
-        "chargytransparenzsoftware@1.4.7|semver@7.8.6",
+        "chargytransparenzsoftware@1.4.7|semver@7.7.4",
         "chargytransparenzsoftware@1.4.7|webpack@5.113.0"
       ]
     },
@@ -23354,7 +22773,7 @@
         "chargytransparenzsoftware@1.4.7|builder-util-runtime@9.7.1",
         "chargytransparenzsoftware@1.4.7|builder-util@26.18.1",
         "chargytransparenzsoftware@1.4.7|chalk@4.1.2",
-        "chargytransparenzsoftware@1.4.7|ci-info@4.5.0",
+        "chargytransparenzsoftware@1.4.7|ci-info@4.3.1",
         "chargytransparenzsoftware@1.4.7|dmg-builder@26.18.1",
         "chargytransparenzsoftware@1.4.7|fs-extra@10.1.0",
         "chargytransparenzsoftware@1.4.7|lazy-val@1.0.5",
@@ -23410,7 +22829,7 @@
         "chargytransparenzsoftware@1.4.7|is-glob@4.0.3",
         "chargytransparenzsoftware@1.4.7|jiti@2.7.0",
         "chargytransparenzsoftware@1.4.7|json-stable-stringify-without-jsonify@1.0.1",
-        "chargytransparenzsoftware@1.4.7|eslint@10.16.0|minimatch@11.0.10",
+        "chargytransparenzsoftware@1.4.7|minimatch@11.0.10",
         "chargytransparenzsoftware@1.4.7|natural-compare@1.4.0",
         "chargytransparenzsoftware@1.4.7|optionator@0.9.4"
       ]
@@ -23422,13 +22841,6 @@
         "chargytransparenzsoftware@1.4.7|fast-json-stable-stringify@2.1.0",
         "chargytransparenzsoftware@1.4.7|eslint@10.16.0|json-schema-traverse@0.4.1",
         "chargytransparenzsoftware@1.4.7|uri-js@4.4.1"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|eslint@10.16.0|minimatch@11.0.10",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@isaacs/nonrecursive-glob-match@1.1.0",
-        "chargytransparenzsoftware@1.4.7|brace-expansion@5.1.2"
       ]
     },
     {
@@ -23615,7 +23027,7 @@
         "chargytransparenzsoftware@1.4.7|ajv-formats@3.0.1",
         "chargytransparenzsoftware@1.4.7|ajv@8.20.0",
         "chargytransparenzsoftware@1.4.7|packageurl-js@2.0.1",
-        "chargytransparenzsoftware@1.4.7|spdx-expression-parse@4.0.0"
+        "chargytransparenzsoftware@1.4.7|spdx-expression-parse@3.0.1"
       ]
     },
     {
@@ -23625,7 +23037,7 @@
       "ref": "chargytransparenzsoftware@1.4.7|normalize-package-data@8.0.0",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|normalize-package-data@8.0.0|hosted-git-info@9.0.3",
-        "chargytransparenzsoftware@1.4.7|semver@7.8.6",
+        "chargytransparenzsoftware@1.4.7|semver@7.7.4",
         "chargytransparenzsoftware@1.4.7|validate-npm-package-license@3.0.4"
       ]
     },
@@ -23642,7 +23054,7 @@
       "ref": "chargytransparenzsoftware@1.4.7|packageurl-js@2.0.1"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|spdx-expression-parse@4.0.0",
+      "ref": "chargytransparenzsoftware@1.4.7|spdx-expression-parse@3.0.1",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|spdx-exceptions@2.5.0",
         "chargytransparenzsoftware@1.4.7|spdx-license-ids@3.0.24"
@@ -23808,7 +23220,7 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|semver@7.8.6"
+      "ref": "chargytransparenzsoftware@1.4.7|semver@7.7.4"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1",
@@ -23830,7 +23242,7 @@
         "chargytransparenzsoftware@1.4.7|builder-util-runtime@9.7.1",
         "chargytransparenzsoftware@1.4.7|builder-util@26.18.1",
         "chargytransparenzsoftware@1.4.7|chromium-pickle-js@0.2.0",
-        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|ci-info@4.3.1",
+        "chargytransparenzsoftware@1.4.7|ci-info@4.3.1",
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
         "chargytransparenzsoftware@1.4.7|dmg-builder@26.18.1",
         "chargytransparenzsoftware@1.4.7|dotenv-expand@11.0.7",
@@ -23845,13 +23257,13 @@
         "chargytransparenzsoftware@1.4.7|js-yaml@4.3.2",
         "chargytransparenzsoftware@1.4.7|json5@2.2.3",
         "chargytransparenzsoftware@1.4.7|lazy-val@1.0.5",
-        "chargytransparenzsoftware@1.4.7|minimatch@10.2.6",
+        "chargytransparenzsoftware@1.4.7|minimatch@11.0.10",
         "chargytransparenzsoftware@1.4.7|pkijs@3.4.3",
         "chargytransparenzsoftware@1.4.7|plist@3.1.0",
         "chargytransparenzsoftware@1.4.7|proper-lockfile@4.1.2",
         "chargytransparenzsoftware@1.4.7|resedit@1.7.2",
-        "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|semver@7.7.4",
-        "chargytransparenzsoftware@1.4.7|tar@7.5.21",
+        "chargytransparenzsoftware@1.4.7|semver@7.7.4",
+        "chargytransparenzsoftware@1.4.7|tar@8.0.5",
         "chargytransparenzsoftware@1.4.7|temp-file@3.4.0",
         "chargytransparenzsoftware@1.4.7|tiny-async-pool@1.3.0",
         "chargytransparenzsoftware@1.4.7|unzipper@0.12.5",
@@ -23884,12 +23296,6 @@
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|@noble/hashes@1.8.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|ci-info@4.3.1"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|semver@7.7.4"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|app-builder-lib@26.18.1|env-paths@2.2.1"
@@ -23937,7 +23343,7 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|ci-info@4.5.0"
+      "ref": "chargytransparenzsoftware@1.4.7|ci-info@4.3.1"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|dmg-builder@26.18.1",
@@ -23962,7 +23368,7 @@
     {
       "ref": "chargytransparenzsoftware@1.4.7|simple-update-notifier@2.0.0",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|semver@7.8.6"
+        "chargytransparenzsoftware@1.4.7|semver@7.7.4"
       ]
     },
     {
@@ -23987,7 +23393,7 @@
         "chargytransparenzsoftware@1.4.7|env-paths@3.0.0",
         "chargytransparenzsoftware@1.4.7|graceful-fs@4.2.12",
         "chargytransparenzsoftware@1.4.7|progress@2.0.3",
-        "chargytransparenzsoftware@1.4.7|semver@7.8.6",
+        "chargytransparenzsoftware@1.4.7|semver@7.7.4",
         "chargytransparenzsoftware@1.4.7|sumchecker@3.0.1",
         "chargytransparenzsoftware@1.4.7|undici@7.30.2"
       ]
@@ -24010,14 +23416,7 @@
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|@eslint/object-schema@3.0.5",
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
-        "chargytransparenzsoftware@1.4.7|@eslint/config-array@0.23.7|minimatch@11.0.10"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@eslint/config-array@0.23.7|minimatch@11.0.10",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@isaacs/nonrecursive-glob-match@1.1.0",
-        "chargytransparenzsoftware@1.4.7|brace-expansion@5.1.2"
+        "chargytransparenzsoftware@1.4.7|minimatch@11.0.10"
       ]
     },
     {
@@ -24150,6 +23549,13 @@
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|json-stable-stringify-without-jsonify@1.0.1"
+    },
+    {
+      "ref": "chargytransparenzsoftware@1.4.7|minimatch@11.0.10",
+      "dependsOn": [
+        "chargytransparenzsoftware@1.4.7|@isaacs/nonrecursive-glob-match@1.1.0",
+        "chargytransparenzsoftware@1.4.7|brace-expansion@5.1.2"
+      ]
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|natural-compare@1.4.0"
@@ -24309,18 +23715,11 @@
         "chargytransparenzsoftware@1.4.7|@typescript-eslint/types@8.74.0",
         "chargytransparenzsoftware@1.4.7|@typescript-eslint/visitor-keys@8.74.0",
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
-        "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.74.0|minimatch@11.0.10",
-        "chargytransparenzsoftware@1.4.7|semver@7.8.6",
+        "chargytransparenzsoftware@1.4.7|minimatch@11.0.10",
+        "chargytransparenzsoftware@1.4.7|semver@7.7.4",
         "chargytransparenzsoftware@1.4.7|tinyglobby@0.2.17",
         "chargytransparenzsoftware@1.4.7|ts-api-utils@2.5.0",
         "chargytransparenzsoftware@1.4.7|typescript@6.0.3"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@typescript-eslint/typescript-estree@8.74.0|minimatch@11.0.10",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@isaacs/nonrecursive-glob-match@1.1.0",
-        "chargytransparenzsoftware@1.4.7|brace-expansion@5.1.2"
       ]
     },
     {
@@ -24515,14 +23914,7 @@
       "ref": "chargytransparenzsoftware@1.4.7|validate-npm-package-license@3.0.4",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|spdx-correct@3.2.0",
-        "chargytransparenzsoftware@1.4.7|validate-npm-package-license@3.0.4|spdx-expression-parse@3.0.1"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|validate-npm-package-license@3.0.4|spdx-expression-parse@3.0.1",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|spdx-exceptions@2.5.0",
-        "chargytransparenzsoftware@1.4.7|spdx-license-ids@3.0.24"
+        "chargytransparenzsoftware@1.4.7|spdx-expression-parse@3.0.1"
       ]
     },
     {
@@ -24724,7 +24116,7 @@
         "chargytransparenzsoftware@1.4.7|debug@4.4.3",
         "chargytransparenzsoftware@1.4.7|dir-compare@4.2.0",
         "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|fs-extra@11.4.1",
-        "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|minimatch@9.0.9",
+        "chargytransparenzsoftware@1.4.7|minimatch@11.0.10",
         "chargytransparenzsoftware@1.4.7|plist@3.1.0"
       ]
     },
@@ -24735,21 +24127,6 @@
         "chargytransparenzsoftware@1.4.7|jsonfile@6.2.1",
         "chargytransparenzsoftware@1.4.7|universalify@2.0.1"
       ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|minimatch@9.0.9",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|brace-expansion@2.1.8"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|brace-expansion@2.1.8",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|balanced-match@1.0.2"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@electron/universal@2.0.3|balanced-match@1.0.2"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|@malept/flatpak-bundler@0.4.0",
@@ -24846,12 +24223,6 @@
       "ref": "chargytransparenzsoftware@1.4.7|isbinaryfile@5.0.7"
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|minimatch@10.2.6",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|brace-expansion@5.1.2"
-      ]
-    },
-    {
       "ref": "chargytransparenzsoftware@1.4.7|pkijs@3.4.3",
       "dependsOn": [
         "chargytransparenzsoftware@1.4.7|pkijs@3.4.3|@noble/hashes@1.8.0",
@@ -24888,17 +24259,7 @@
       ]
     },
     {
-      "ref": "chargytransparenzsoftware@1.4.7|tar@7.5.21",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|@isaacs/fs-minipass@4.0.1",
-        "chargytransparenzsoftware@1.4.7|chownr@3.0.0",
-        "chargytransparenzsoftware@1.4.7|minipass@7.1.3",
-        "chargytransparenzsoftware@1.4.7|minizlib@3.1.0",
-        "chargytransparenzsoftware@1.4.7|tar@7.5.21|yallist@5.0.0"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|tar@7.5.21|yallist@5.0.0"
+      "ref": "chargytransparenzsoftware@1.4.7|tar@8.0.5"
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|temp-file@3.4.0",
@@ -25456,14 +24817,7 @@
     {
       "ref": "chargytransparenzsoftware@1.4.7|spdx-correct@3.2.0",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|spdx-correct@3.2.0|spdx-expression-parse@3.0.1",
-        "chargytransparenzsoftware@1.4.7|spdx-license-ids@3.0.24"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|spdx-correct@3.2.0|spdx-expression-parse@3.0.1",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|spdx-exceptions@2.5.0",
+        "chargytransparenzsoftware@1.4.7|spdx-expression-parse@3.0.1",
         "chargytransparenzsoftware@1.4.7|spdx-license-ids@3.0.24"
       ]
     },
@@ -25574,7 +24928,7 @@
         "chargytransparenzsoftware@1.4.7|es6-error@4.1.1",
         "chargytransparenzsoftware@1.4.7|matcher@3.0.0",
         "chargytransparenzsoftware@1.4.7|roarr@2.15.4",
-        "chargytransparenzsoftware@1.4.7|semver@7.8.6",
+        "chargytransparenzsoftware@1.4.7|semver@7.7.4",
         "chargytransparenzsoftware@1.4.7|serialize-error@7.0.1"
       ]
     },
@@ -25613,13 +24967,13 @@
     {
       "ref": "chargytransparenzsoftware@1.4.7|node-abi@4.43.0",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|semver@7.8.6"
+        "chargytransparenzsoftware@1.4.7|semver@7.7.4"
       ]
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|node-api-version@0.2.1",
       "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|semver@7.8.6"
+        "chargytransparenzsoftware@1.4.7|semver@7.7.4"
       ]
     },
     {
@@ -25630,8 +24984,8 @@
         "chargytransparenzsoftware@1.4.7|graceful-fs@4.2.12",
         "chargytransparenzsoftware@1.4.7|nopt@9.0.0",
         "chargytransparenzsoftware@1.4.7|proc-log@6.1.0",
-        "chargytransparenzsoftware@1.4.7|semver@7.8.6",
-        "chargytransparenzsoftware@1.4.7|tar@7.5.21",
+        "chargytransparenzsoftware@1.4.7|semver@7.7.4",
+        "chargytransparenzsoftware@1.4.7|tar@8.0.5",
         "chargytransparenzsoftware@1.4.7|tinyglobby@0.2.17",
         "chargytransparenzsoftware@1.4.7|node-gyp@12.4.0|undici@6.29.1",
         "chargytransparenzsoftware@1.4.7|node-gyp@12.4.0|which@6.0.1"
@@ -25807,24 +25161,6 @@
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|pe-library@0.4.1"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|@isaacs/fs-minipass@4.0.1",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|minipass@7.1.3"
-      ]
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|chownr@3.0.0"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|minipass@7.1.3"
-    },
-    {
-      "ref": "chargytransparenzsoftware@1.4.7|minizlib@3.1.0",
-      "dependsOn": [
-        "chargytransparenzsoftware@1.4.7|minipass@7.1.3"
-      ]
     },
     {
       "ref": "chargytransparenzsoftware@1.4.7|bluebird@3.7.2"

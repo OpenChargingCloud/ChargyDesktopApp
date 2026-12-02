@@ -656,6 +656,44 @@ body {
                             background:         #eaf1f6;
                         }
 
+                        #settingsPrivacy {
+
+                            display:            none;
+
+                            .text {
+                                margin-bottom:      14px;
+                            }
+
+                            .privacyOption {
+
+                                margin-bottom:      16px;
+                                padding-bottom:     14px;
+                                border-bottom:      1px solid #d5dee6;
+
+                                label.toggle {
+
+                                    cursor:             pointer;
+                                    font-weight:        bold;
+
+                                    input[type="checkbox"] {
+                                        margin-right:       8px;
+                                        vertical-align:     -1px;
+                                        cursor:             pointer;
+                                    }
+
+                                }
+
+                                .description {
+                                    margin-top:         6px;
+                                    margin-left:        22px;
+                                    font-size:          88%;
+                                    color:              #6e8195;
+                                }
+
+                            }
+
+                        }
+
                         #settingsTrustedOrigins {
 
                             display:            none;
