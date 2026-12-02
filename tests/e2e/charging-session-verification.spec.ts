@@ -85,6 +85,55 @@ test.describe('Charging session verification flows in Electron', (): void => {
         }
     });
 
+    test('extracts and verifies embedded SAFE XML from a PDF/A-3 invoice via pdfjs-dist worker', async (): Promise<void> => {
+        const desktop = await launchDesktopApp();
+        try {
+            const { page, pageErrors } = desktop;
+
+            await page.locator('#fileInput').setInputFiles(
+                fixturePath('SAFE', 'SAFE-Testdata-02_withXMLNamespace.pdf')
+            );
+
+            await expect(page.locator('#chargingSessionScreen')).toBeVisible();
+            await expect(page.locator('#chargingSessionScreen .fa-check-circle').first()).toBeVisible();
+            await expect(page.locator('#detailedInfos')).toBeVisible();
+
+            expect(pageErrors).toEqual([]);
+        }
+        finally {
+            await desktop.close();
+        }
+    });
+
+    test('decodes and verifies QR-code PNG and SVG images in the Electron renderer', async (): Promise<void> => {
+        const desktop = await launchDesktopApp();
+        try {
+            const { page, pageErrors } = desktop;
+
+            // PNG QR code.
+            await page.locator('#fileInput').setInputFiles(
+                fixturePath('ALFEN', 'ALFEN-Testdata-03_SAFEXMLContainer_asQRCode.png')
+            );
+            await expect(page.locator('#chargingSessionScreen')).toBeVisible();
+            await expect(page.locator('#chargingSessionScreen .fa-check-circle').first()).toBeVisible();
+
+            // SVG QR code (exercises DOMParser image/svg+xml normalization + canvas decode).
+            await page.locator('#backButton').click();
+            await expect(page.locator('#inputInfos')).toBeVisible();
+
+            await page.locator('#fileInput').setInputFiles(
+                fixturePath('ALFEN', 'ALFEN-Testdata-03_SAFEXMLContainer_asQRCode.svg')
+            );
+            await expect(page.locator('#chargingSessionScreen')).toBeVisible();
+            await expect(page.locator('#chargingSessionScreen .fa-check-circle').first()).toBeVisible();
+
+            expect(pageErrors).toEqual([]);
+        }
+        finally {
+            await desktop.close();
+        }
+    });
+
     test('opens and verifies a charging session passed as CLI file argument', async (): Promise<void> => {
         const desktop = await launchDesktopApp({
             appArgs: [ fixturePath('chargeIT', 'chargeIT-Testdata-02.chargy') ]

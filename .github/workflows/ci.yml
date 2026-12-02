@@ -61,8 +61,8 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Test
-        run: npm test -- --reporter=default --reporter=junit --outputFile.junit=artifacts/tests-${{ matrix.leg }}.xml
+      - name: Test & enforce coverage gates
+        run: npm run test:coverage -- --reporter=default --reporter=junit --outputFile.junit=artifacts/tests-${{ matrix.leg }}.xml
 
       - name: Generate SBOM
         run: npm run sbom
