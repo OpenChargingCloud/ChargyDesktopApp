@@ -1,5 +1,7 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative, resolve }             from 'node:path';
+import { execFileSync }                        from 'node:child_process';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { tmpdir }                                from 'node:os';
+import { join, relative, resolve }               from 'node:path';
 import { fileURLToPath }                         from 'node:url';
 import { describe, expect, test }                from 'vitest';
 
@@ -169,10 +171,37 @@ describe('Desktop static security sink audit', () => {
 
 describe('SBOM structural and supply-chain consistency audit', () => {
 
-    test('sbom.json is valid CycloneDX, matches package.json/package-lock.json, and has no local file links', () => {
+    test('generated SBOM is valid CycloneDX, matches package.json/package-lock.json, and has no local file links', () => {
         const packageJson = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8')) as PackageJsonFile;
         const packageLock = JSON.parse(readFileSync(join(repoRoot, 'package-lock.json'), 'utf8')) as PackageLockFile;
-        const sbom        = JSON.parse(readFileSync(join(repoRoot, 'sbom.json'), 'utf8')) as SbomDocument;
+
+        // sbom.json is a build/CI artifact (gitignored). Use an existing local
+        // build artifact when present, or generate one into a temporary directory
+        // so tests pass out of the box on a clean checkout.
+        const localSbomPath = join(repoRoot, 'sbom.json');
+        let sbomRaw: string;
+        if (existsSync(localSbomPath)) {
+            sbomRaw = readFileSync(localSbomPath, 'utf8');
+        }
+        else {
+            const tempDir      = mkdtempSync(join(tmpdir(), 'chargy-sbom-audit-'));
+            const tempSbomPath = join(tempDir, 'sbom.json');
+            try {
+                const cyclonedxCli = join(repoRoot, 'node_modules', '@cyclonedx', 'cyclonedx-npm', 'bin', 'cyclonedx-npm-cli.js');
+                execFileSync(process.execPath, [
+                    cyclonedxCli,
+                    '--package-lock-only',
+                    '--output-format', 'json',
+                    '--output-file', tempSbomPath
+                ], { cwd: repoRoot, stdio: 'pipe' });
+                sbomRaw = readFileSync(tempSbomPath, 'utf8');
+            }
+            finally {
+                rmSync(tempDir, { recursive: true, force: true });
+            }
+        }
+
+        const sbom = JSON.parse(sbomRaw) as SbomDocument;
 
         expect(sbom.bomFormat).toBe('CycloneDX');
         expect(typeof sbom.specVersion).toBe('string');

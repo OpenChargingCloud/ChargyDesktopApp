@@ -21,3 +21,4 @@ src/ts/*.js.map
 test-results/
 playwright-report/
 coverage/
+sbom.json
