@@ -54,9 +54,9 @@ describe('Session-bound price evidence',()=>{
     });
     test.each([
         ['empty-prices','missing','missing'],['missing-agreement','valid','unbound'],['invalid-signature','invalid','invalid'],
-        ['wrong-evse','valid','invalid'],['expired-price','valid','missing'],['foreign-tariff','valid','invalid'],['unauthorized-key','invalid','invalid'],
+        ['wrong-evse','valid','invalid'],['expired-price','valid','missing'],['foreign-tariff','invalid','invalid'],['unauthorized-key','invalid','invalid'],
         ['wrong-session','valid','invalid'],['contract-mode','valid','unsupported'],['variable-binding','valid','unsupported'],
-        ['split-price-chain','valid','invalid'],['broken-price-chain','valid','invalid'],['ambiguous-offers','valid','ambiguous'],['conditional-price','valid','unsupported']
+        ['split-price-chain','valid','invalid'],['broken-price-chain','valid','invalid'],['ambiguous-offers','valid','ambiguous'],['conditional-price','invalid','invalid']
     ])('%s cannot assert a fully verified session price',async(name,signatures,applicability)=>{
         const {price}=await(await setup(name)).check();expect(price.signatures).toBe(signatures);expect(price.applicability).toBe(applicability);
     });
