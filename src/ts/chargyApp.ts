@@ -52,10 +52,10 @@ import type { Plugin, TooltipItem }     from 'chart.js';
 import guiPackageJson                   from '@open-charging-cloud/chargy-gui/package.json'
 import corePackageJson                  from '@open-charging-cloud/chargy-gui/core/package.json'
 
-import stringify                        from 'safe-stable-stringify';
 import Decimal                          from 'decimal.js';
 import * as L                           from 'leaflet';
 import { getMimeTypeFromFileName }      from './fileTypes';
+import { toHttpResult }                 from './httpResult';
 import { poiFetch }                     from './poiFetch';
 import 'leaflet.awesome-markers';
 import '@fortawesome/fontawesome-free/css/all.min.css';
@@ -3484,12 +3484,9 @@ export class ChargyApp {
                                               )
                                             : null;
 
-            const serializedResult = stringify(result);
-
-            const parsedResult: unknown = JSON.parse(serializedResult);
             this.electron.completeHttpRequest(request.id, {
                 ok:      true,
-                result:  parsedResult,
+                result:  toHttpResult(result),
                 ...(verificationResults !== null ? { verificationResults } : {})
             });
 
