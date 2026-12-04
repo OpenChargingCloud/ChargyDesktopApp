@@ -77,7 +77,7 @@
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@noble/hashes": "^2.4.0",
-    "@open-charging-cloud/chargy-gui": "0.3.0",
+    "@open-charging-cloud/chargy-gui": "0.4.1",
     "@open-charging-cloud/totp": "^0.3.1",
     "@open-charging-cloud/wwcp-poi": "0.6.0",
     "@vanaheimr/cose": "^0.15.0",
