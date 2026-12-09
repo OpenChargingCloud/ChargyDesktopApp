@@ -52,7 +52,7 @@
   "devDependencies": {
     "@cyclonedx/cyclonedx-npm": "^7.0.1",
     "@eslint/js": "^10.0.1",
-    "@oozcitak/dom": "3.0.0",
+    "@oozcitak/dom": "5.1.0",
     "@playwright/test": "^1.65.1",
     "@types/leaflet": "^1.9.22",
     "@types/node": "^26.6.6",
