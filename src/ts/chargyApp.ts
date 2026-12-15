@@ -1108,12 +1108,12 @@ export class ChargyApp {
             (this.openSourceLibsDiv.querySelector("#chargyGUI")              as HTMLSpanElement).textContent = guiPackageJson.version;
             (this.openSourceLibsDiv.querySelector("#chargyCore")             as HTMLSpanElement).textContent = corePackageJson.version;
             (this.openSourceLibsDiv.querySelector("#openChargingCloudTOTP")  as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@open-charging-cloud/totp");
-            (this.openSourceLibsDiv.querySelector("#openChargingCloudWWCPPOI") as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@open-charging-cloud/wwcp-poi");
+            (this.openSourceLibsDiv.querySelector("#openChargingCloudWWCPPOI") as HTMLSpanElement).textContent = dependencyVersion(guiPackageJson.dependencies,   "@open-charging-cloud/wwcp-poi");
             (this.openSourceLibsDiv.querySelector("#nobleCurves")            as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "@noble/curves");
-            (this.openSourceLibsDiv.querySelector("#nobleHashes")            as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@noble/hashes");
+            (this.openSourceLibsDiv.querySelector("#nobleHashes")            as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "@noble/hashes");
             (this.openSourceLibsDiv.querySelector("#noblePostQuantum")       as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "@noble/post-quantum");
-            (this.openSourceLibsDiv.querySelector("#vanaheimrCOSE")          as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@vanaheimr/cose");
-            (this.openSourceLibsDiv.querySelector("#vanaheimrMetrologicalCBOR") as HTMLSpanElement).textContent = dependencyVersion(this.packageJson.dependencies, "@vanaheimr/metrological-cbor");
+            (this.openSourceLibsDiv.querySelector("#vanaheimrCOSE")          as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "@vanaheimr/cose");
+            (this.openSourceLibsDiv.querySelector("#vanaheimrMetrologicalCBOR") as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "@vanaheimr/metrological-cbor");
             (this.openSourceLibsDiv.querySelector("#pdfjsdist")              as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "pdfjs-dist");
             (this.openSourceLibsDiv.querySelector("#seekBzip")               as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "seek-bzip");
             (this.openSourceLibsDiv.querySelector("#fileType")               as HTMLSpanElement).textContent = dependencyVersion(corePackageJson.dependencies, "file-type");

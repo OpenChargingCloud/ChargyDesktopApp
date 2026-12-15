@@ -1,7 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { CoseKey, CoseCurves } from '@vanaheimr/cose';
-import { toBase64, toHex } from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import { parseTrustedPublicKeysJSONL } from '../src/ts/trustedPublicKeys';
 import { bundledTrustedPublicKeys } from '../src/ts/bundledTrustedPublicKeys';
 
@@ -51,9 +49,14 @@ describe('Bundled trusted public keys', () => {
     });
 
     test('rejects a private COSE key even with its matching thumbprint', () => {
-        const privateKey = CoseKey.fromOkpPrivateKey(CoseCurves.Ed25519, new Uint8Array(32).fill(1));
-        const entry = JSON.stringify({ '@id': toHex(privateKey.thumbprint()), key: toBase64(privateKey.toBytes()) });
-        expect(() => parseTrustedPublicKeysJSONL(entry)).toThrow();
+        // COSE_Key of the Ed25519 private key with the seed 0x01 * 32 (contains the private parameter -4),
+        // with its RFC 9679 thumbprint. Generated once with @vanaheimr/cose 0.17.0:
+        // CoseKey.fromOkpPrivateKey(CoseCurves.Ed25519, new Uint8Array(32).fill(1))
+        const entry = JSON.stringify({
+            '@id': 'dd2fb4e18b5e1ce30c4633aaa5f681da79c3b32998cc5aa21b1149c37231a6ac',
+            key:   'pAEBIAYhWCCKiOPddAnxlf1S2y08ul1yymcJvx2UEhvzdIgBtA9vXCNYIAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB'
+        });
+        expect(() => parseTrustedPublicKeysJSONL(entry)).toThrow(/private/i);
     });
 
     test('rejects a UTF-8 BOM explicitly', () => {

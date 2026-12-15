@@ -29,6 +29,11 @@ const packageJson = JSON.parse(
     readFileSync(join(repoRoot, 'package.json'), 'utf8')
 ) as PackageJsonShape;
 
+// wwcp-poi reaches the app only through chargy-gui, so its version comes from there.
+const guiPackageJson = JSON.parse(
+    readFileSync(join(repoRoot, 'node_modules', '@open-charging-cloud', 'chargy-gui', 'package.json'), 'utf8')
+) as PackageJsonShape;
+
 test.describe('Desktop app smoke, security boundary, i18n and accessibility', (): void => {
 
     test('starts cleanly, enforces contextIsolation/IPC allow-lists, and exposes About metadata', async (): Promise<void> => {
@@ -107,7 +112,7 @@ test.describe('Desktop app smoke, security boundary, i18n and accessibility', ()
             await expect(page.locator('#aboutScreen')).toBeVisible();
             await expect(page.locator('#appVersion')).toHaveText(packageJson.version);
             await expect(page.locator('#chargyGUI')).toHaveText(packageJson.dependencies['@open-charging-cloud/chargy-gui'] ?? '');
-            await expect(page.locator('#openChargingCloudWWCPPOI')).toHaveText(packageJson.dependencies['@open-charging-cloud/wwcp-poi'] ?? '');
+            await expect(page.locator('#openChargingCloudWWCPPOI')).toHaveText((guiPackageJson.dependencies['@open-charging-cloud/wwcp-poi'] ?? '').replace(/[^\d.]/g, ''));
             await expect(page.locator('#chargyCore')).not.toHaveText('');
             await expect(page.locator('#aboutScreen')).toContainText('Web Crypto API');
             await expect(page.locator('#aboutScreen')).toContainText('@noble/hashes');
