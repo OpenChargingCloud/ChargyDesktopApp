@@ -564,6 +564,7 @@
     "poiPriceUnbound": {"de":"Tarifangebot geprüft; tatsächliche Preiszuordnung nicht belegt","en":"Tariff offer checked; actual price assignment not proven"},
     "poiPriceNoApplicable": {"de":"Kein passender Preis zum Ladebeginn nachgewiesen","en":"No applicable price established at charging start"},
     "poiPriceBindingInvalid": {"de":"Preisfolge oder Zuordnung zum Ladevorgang ungültig","en":"Price chain or session assignment invalid"},
+    "poiPriceAgreementInvalid": {"de":"Preisvereinbarung ungültig, z. B. Angebot zum Ladebeginn nicht mehr gültig","en":"Price agreement invalid, e.g. the offer was no longer valid at charging start"},
     "poiPriceAmbiguous": {"de":"Mehrere Tarifangebote; eindeutige signierte Auswahl fehlt","en":"Competing tariff offers; an explicit signed selection is missing"},
     "poiPriceUnsupported": {"de":"Vertrags-, variable oder bedingte Preisregeln benötigen ein weiteres Prüfprofil","en":"Contract, variable or conditional pricing requires an additional verification profile"},
     "poiPriceRatesMatch": {"de":"Bruttopreise und Währung stimmen mit dem bestätigten OCMF-Starttariftext überein","en":"Gross rates and currency match the verified OCMF start tariff text"},

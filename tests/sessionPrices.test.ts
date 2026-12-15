@@ -38,6 +38,7 @@ describe('Session-bound price evidence',()=>{
     test.each(['session-with-price','pqc-price','decimal-price'])('%s verifies real CPO signatures, historical start and checkpoint independently',async name=>{
         const example=await setup(name),{price}=await example.check();
         expect(price.signatures).toBe('valid');expect(price.applicability).toBe('bound');expect(price.publication).toBe('valid');
+        expect(price.agreement).toBe('valid');
         expect(price.customerConsent).toBe('not-proven');expect(price.publicationBeforeStart).toBe('not-proven');expect(price.latestOrSoleOffer).toBe('not-proven');
         // Witness names supplied in a proof never authorize that witness themselves.
         expect(price.witnessedBy).toEqual([]);
@@ -52,16 +53,21 @@ describe('Session-bound price evidence',()=>{
         if(name==='decimal-price')expect(price.selected?.rates?.energyPerKWh).toBe('0.3500');
         if(name==='pqc-price')expect(price.selected?.statement['algorithm']).toBe('ML-DSA-65');
     });
+    // The agreement column matters on its own: since WWCP/POI 0.8.0 an offer that expired before the
+    // charging start is agreement 'invalid', which turns the price panel invalid although signatures
+    // and applicability look unchanged. Asserting only those two let that change pass unnoticed.
     test.each([
-        ['empty-prices','missing','missing'],['missing-agreement','valid','unbound'],['invalid-signature','invalid','invalid'],
-        ['wrong-evse','valid','invalid'],['expired-price','valid','missing'],['foreign-tariff','invalid','invalid'],['unauthorized-key','invalid','invalid'],
-        ['wrong-session','valid','invalid'],['contract-mode','valid','unsupported'],['variable-binding','valid','unsupported'],
-        ['split-price-chain','valid','invalid'],['broken-price-chain','valid','invalid'],['ambiguous-offers','valid','ambiguous'],['conditional-price','invalid','invalid']
-    ])('%s cannot assert a fully verified session price',async(name,signatures,applicability)=>{
+        ['empty-prices','missing','missing','missing'],['missing-agreement','valid','unbound','missing'],['invalid-signature','invalid','invalid','missing'],
+        ['wrong-evse','valid','invalid','missing'],['expired-price','valid','missing','invalid'],['foreign-tariff','invalid','invalid','missing'],['unauthorized-key','invalid','invalid','missing'],
+        ['wrong-session','valid','invalid','invalid'],['contract-mode','valid','unsupported','valid'],['variable-binding','valid','unsupported','valid'],
+        ['split-price-chain','valid','invalid','missing'],['broken-price-chain','valid','invalid','missing'],['ambiguous-offers','valid','ambiguous','missing'],['conditional-price','invalid','invalid','missing']
+    ])('%s cannot assert a fully verified session price',async(name,signatures,applicability,agreement)=>{
         const {price}=await(await setup(name)).check();expect(price.signatures).toBe(signatures);expect(price.applicability).toBe(applicability);
+        expect(price.agreement).toBe(agreement);
     });
     test.each([['missing-publication','missing'],['tampered-publication','invalid'],['checkpoint-fork','invalid']])('%s leaves publication separate from a genuine assignment',async(name,publication)=>{
         const {price}=await(await setup(name)).check();expect(price.signatures).toBe('valid');expect(price.applicability).toBe('bound');expect(price.publication).toBe(publication);
+        expect(price.agreement).toBe('valid');
     });
     test('genuinely signed rate conflict is visible despite a valid assignment',async()=>{
         const example=await setup('signed-rate-conflict'),{price}=await example.check();
