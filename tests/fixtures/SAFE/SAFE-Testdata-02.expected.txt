@@ -5,7 +5,7 @@ session 1 evseId: unknown
 session 1 meterId: ******240084S
 session 1 status: ValidSignature
 session 1 measurements: 1
-measurement 1.1 name: 1-b:1.8.0
+measurement 1.1 name: ENERGY_TOTAL
 measurement 1.1 obis: 1-b:1.8.0
 measurement 1.1 status: unknown
 measurement 1.1 values: 3
