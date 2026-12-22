@@ -129,6 +129,15 @@ import { replaceSessionPOIEvidence, evidenceForSession, exportSessionPOIEvidence
 import type { SessionPOIEvidence } from './sessionPOIData';
 import { SessionPOIPanel } from './sessionPOIPanel';
 import { appendEVSessionPanel, appendEVSessionSummary } from './evSessionView';
+import { applicationIdentityInput, buildCommit } from './applicationIdentity';
+import {
+    captureReportInputs,
+    createVerificationReport,
+    openVerificationReport,
+    renderVerificationReport,
+    selectVerificationReport,
+    type VerificationReportOrigin
+}                                      from './verificationReport';
 import { POITrustService, POIHistoryError } from './poiTrustContext';
 import { parseJSON, isObject, TrustAnchor, parseSessionPriceEvidence, parseHistoricalMeterEvidence, HISTORICAL_METER_EVIDENCE_CONTEXT } from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import type {JSONValue} from '@open-charging-cloud/chargy-gui/wwcp-poi';
@@ -641,6 +650,8 @@ interface ChargyElectronAPI {
 
     showSaveDialog():                                     Promise<string | undefined>;
     writeTextFile(fileName: string, content: string):     Promise<boolean>;
+    saveVerificationReport(fileName: string, data: Uint8Array): Promise<boolean>;
+    getApplicationArtifacts():                            Promise<chargyLib.IApplicationArtifact[]>;
     readFile(fileName: string):                           Promise<ArrayBuffer>;
     readClipboardText():                                  Promise<string>;
     readClipboardImage():                                 Promise<ArrayBuffer | null>;
@@ -678,6 +689,9 @@ export class ChargyApp {
     private readonly livePOIStates=new WeakMap<object,LivePOIState>();
     private readonly liveOriginalInputs=new WeakMap<object,string>();
     private sessionPOIPanel: SessionPOIPanel | null = null;
+    // The report itself is kept, not its HTML, so that a language switch can draw it again.
+    private currentVerificationReport: { readonly review: chargyLib.VerificationReview; readonly origin: VerificationReportOrigin } | null = null;
+    private capturedReportInputs: chargyInterfaces.IFileInfo[] | null = null;
     private inputDetectionGeneration = 0;
     private qrCodeScannerEmbeddedStatement: StoredTrustAnchorData | null = null;
     private qrCodeScannerHistoricalReference = false;
@@ -766,6 +780,8 @@ export class ChargyApp {
     private readonly openSourceLibsDiv:                  HTMLDivElement;
     private readonly chargingSessionScreenDiv:           HTMLDivElement;
     private readonly invalidDataSetsScreenDiv:           HTMLDivElement;
+    private readonly verificationReportScreenDiv:        HTMLDivElement;
+    private readonly verificationReportButton:           HTMLButtonElement;
     private readonly inputButtonsDiv:                    HTMLDivElement;
     private readonly backButton:                         HTMLButtonElement;
     private readonly exportButtonDiv:                    HTMLDivElement;
@@ -917,6 +933,8 @@ export class ChargyApp {
         this.feedbackHotlineAnchor                    = this.feedbackMethodsDiv.querySelector("#hotline")                   as HTMLAnchorElement;
 
         this.aboutScreenDiv                           = document.getElementById('aboutScreen')                              as HTMLDivElement;
+        this.verificationReportScreenDiv              = document.getElementById('verificationReportScreen')                 as HTMLDivElement;
+        this.verificationReportButton                 = document.getElementById('verificationReportButton')                 as HTMLButtonElement;
         this.settingsScreenDiv                        = document.getElementById('settingsScreen')                           as HTMLDivElement;
         this.settingsMenuDiv                          = this.settingsScreenDiv.querySelector("#settingsMenu")               as HTMLDivElement;
         this.settingsTrustedOriginsDiv                = this.settingsScreenDiv.querySelector("#settingsTrustedOrigins")     as HTMLDivElement;
@@ -1591,6 +1609,8 @@ export class ChargyApp {
             this.settingsScreenDiv.style.display         = "none";
             this.chargingSessionScreenDiv.style.display  = "none";
             this.invalidDataSetsScreenDiv.style.display  = "none";
+            this.hideVerificationReport();
+            this.capturedReportInputs                    = null;
             this.inputButtonsDiv.style.display           = "block";
             this.exportButtonDiv.style.display           = "none";
         }
@@ -1611,6 +1631,8 @@ export class ChargyApp {
             this.settingsScreenDiv.style.display         = "block";
             this.chargingSessionScreenDiv.style.display  = "none";
             this.invalidDataSetsScreenDiv.style.display  = "none";
+            this.hideVerificationReport();
+            this.capturedReportInputs                    = null;
             this.inputButtonsDiv.style.display           = "block";
             this.exportButtonDiv.style.display           = "none";
 
@@ -1699,6 +1721,8 @@ export class ChargyApp {
             this.settingsScreenDiv.style.display         = "none";
             this.chargingSessionScreenDiv.style.display  = "none";
             this.invalidDataSetsScreenDiv.style.display  = "none";
+            this.hideVerificationReport();
+            this.capturedReportInputs                    = null;
             this.inputButtonsDiv.style.display           = "block";
             this.exportButtonDiv.style.display           = "none";
 
@@ -1828,6 +1852,8 @@ export class ChargyApp {
             this.settingsScreenDiv.style.display         = "none";
             this.chargingSessionScreenDiv.style.display  = "none";
             this.invalidDataSetsScreenDiv.style.display  = "none";
+            this.hideVerificationReport();
+            this.capturedReportInputs                    = null;
             this.inputButtonsDiv.style.display           = "none";
             this.exportButtonDiv.style.display           = "none";
             this.fileInput.value                         = "";
@@ -1866,6 +1892,12 @@ export class ChargyApp {
             }
 
         }
+
+        //#endregion
+
+        //#region Handle the 'verification report'-button
+
+        this.verificationReportButton.onclick = (): void => { void this.createAndShowVerificationReport(); };
 
         //#endregion
 
@@ -2315,6 +2347,12 @@ export class ChargyApp {
 
         this.trustManagement.refresh();
 
+        if (this.currentVerificationReport !== null)
+        {
+            this.renderCurrentVerificationReport();
+            return;
+        }
+
         if (this.currentChargeTransparencyRecord != null &&
             this.chargingSessionScreenDiv.style.display !== "none")
         {
@@ -2534,6 +2572,7 @@ export class ChargyApp {
         this.inputInfosDiv.style.display             = 'flex';
         this.invalidDataSetsScreenDiv.style.display  = "none";
         this.invalidDataSetsScreenDiv.innerText      = "";
+        this.hideVerificationReport();
         this.inputButtonsDiv.style.display           = "none";
         this.exportButtonDiv.style.display           = "none";
         this.fileInput.value                         = "";
@@ -3314,10 +3353,184 @@ export class ChargyApp {
             }
 
 
-            if (loadedFiles.length > 0)
+            // The command line has no screen to show a report on; there such a file
+            // stays what it is without this view, an archive like any other.
+            const report = this.appContext.noGUI
+                               ? { outcome: 'none' as const }
+                               : selectVerificationReport(loadedFiles);
+
+            if (report.outcome === 'ambiguous')
+                this.doGlobalError({
+                    status:     chargyInterfaces.SessionVerificationResult.InvalidSessionFormat,
+                    message:    this.chargy.GetMultilanguageText("verificationReportAlone"),
+                    certainty:  0
+                });
+
+            else if (report.outcome === 'report')
+                this.openAndShowVerificationReport(report.file);
+
+            else if (loadedFiles.length > 0)
                 await this.detectAndConvertContentFormat(await this.expandSVGQRCodeFiles(loadedFiles));
 
         }
+    }
+
+    //#endregion
+
+    //#region Verification reports
+
+    private openAndShowVerificationReport(file: chargyInterfaces.IFileInfo): void {
+
+        // A detection still running must not replace the report later.
+        ++this.inputDetectionGeneration;
+
+        try
+        {
+
+            if (file.data === undefined)
+                throw new Error("The file could not be read");
+
+            this.showVerificationReport(openVerificationReport(file.data), 'opened');
+
+        }
+        catch (exception)
+        {
+
+            // A damaged file is lost, one from a newer version only needs a newer application.
+            // Only Core's own message tells the two apart, so it is shown as well, as its words.
+            const message = this.chargy.GetMultilanguageText("verificationReportUnreadable");
+            const label   = this.chargy.GetMultilanguageText("verificationReportLibraryMessage");
+            const reason  = exception instanceof Error ? exception.message : String(exception);
+
+            this.doGlobalError({
+                status:     chargyInterfaces.SessionVerificationResult.InvalidSessionFormat,
+                message:    Object.fromEntries(Object.entries(message).map(([ language, text ]) =>
+                                [ language, [ text, label[language], reason ].join(" ") ])),
+                exception:  exception,
+                certainty:  0
+            });
+
+        }
+
+    }
+
+    private async createAndShowVerificationReport(): Promise<void> {
+
+        const inputs     = this.capturedReportInputs;
+        const generation = this.inputDetectionGeneration;
+
+        if (inputs === null || this.verificationReportButton.disabled)
+            return;
+
+        this.verificationReportButton.disabled = true;
+
+        try
+        {
+
+            const review = await createVerificationReport(
+                inputs,
+                applicationIdentityInput({
+                    version:     this.packageJson.version,
+                    commit:      buildCommit,
+                    guiVersion:  guiPackageJson.version,
+                    versions:    this.appContext.versions,
+                    platform:    this.appContext.platform,
+                    artifacts:   await this.electron.getApplicationArtifacts()
+                }),
+                this.chargy.validationRules
+            );
+
+            // Other files were loaded, or the session was left, while this was calculated.
+            if (generation === this.inputDetectionGeneration && inputs === this.capturedReportInputs)
+                this.showVerificationReport(review, 'created');
+
+        }
+        catch (exception)
+        {
+            alert(this.chargy.GetLocalizedMessage("createVerificationReportFailed") +
+                  (exception instanceof Error ? exception.message : String(exception)));
+        }
+        finally
+        {
+            this.verificationReportButton.disabled = false;
+        }
+
+    }
+
+    /** A report is a statement about files as a whole, so it replaces the entire screen. */
+    private showVerificationReport(review: chargyLib.VerificationReview,
+                                   origin: VerificationReportOrigin): void
+    {
+
+        this.clearRenderedChargeData(true);
+
+        this.currentGlobalError                      = null;
+        this.currentChargeTransparencyRecord         = null;
+        this.currentChargeTransparencyLiveLink       = null;
+        this.currentLiveLinkMeterValues              = null;
+        this.currentPublicKeyLookup                  = null;
+        this.currentSimpleURL                        = null;
+        this.capturedReportInputs                    = null;
+
+        this.updateAvailableScreen.style.display     = "none";
+        this.inputDiv.style.flexDirection            = "";
+        this.inputInfosDiv.style.display             = "none";
+        this.aboutScreenDiv.style.display            = "none";
+        this.settingsScreenDiv.style.display         = "none";
+        this.chargingSessionScreenDiv.style.display  = "none";
+        this.chargingSessionScreenDiv.innerText      = "";
+        this.invalidDataSetsScreenDiv.style.display  = "none";
+        this.invalidDataSetsScreenDiv.innerText      = "";
+        this.errorTextDiv.style.display              = "none";
+        this.inputButtonsDiv.style.display           = "block";
+        this.exportButtonDiv.style.display           = "none";
+
+        this.currentVerificationReport               = { review, origin };
+        this.renderCurrentVerificationReport();
+        this.verificationReportScreenDiv.scrollTop   = 0;
+
+    }
+
+    private renderCurrentVerificationReport(): void {
+
+        const current = this.currentVerificationReport;
+
+        if (current === null)
+            return;
+
+        this.verificationReportScreenDiv.replaceChildren(
+            renderVerificationReport(current.review, document, {
+                language:         this.UILanguage,
+                localize:         key => this.chargy.GetLocalizedMessage(key),
+                origin:           current.origin,
+                validationRules:  () => this.chargy.validationRules,
+                onExport:         async file => {
+                    // The report shows the name of what was saved, or the message of an
+                    // error, next to its buttons - so not saving has to be one as well.
+                    let saved: boolean;
+                    try
+                    {
+                        saved = await this.electron.saveVerificationReport(file.name, file.data);
+                    }
+                    catch (exception)
+                    {
+                        throw new Error(this.chargy.GetLocalizedMessage("verificationReportSaveFailed") +
+                                        (exception instanceof Error ? exception.message : String(exception)),
+                                        { cause: exception });
+                    }
+                    if (!saved)
+                        throw new Error(this.chargy.GetLocalizedMessage("verificationReportNotSaved"));
+                }
+            })
+        );
+        this.verificationReportScreenDiv.style.display = "block";
+
+    }
+
+    private hideVerificationReport(): void {
+        this.currentVerificationReport                 = null;
+        this.verificationReportScreenDiv.style.display = "none";
+        this.verificationReportScreenDiv.replaceChildren();
     }
 
     //#endregion
@@ -3559,6 +3772,18 @@ export class ChargyApp {
         let result:DetectionResult;
         const poiEvidence = readSessionPOIEvidence(FileInfos);
 
+        // The last moment these bytes are untouched. A running live link never
+        // has a final set of them, so there is no report of it.
+        this.capturedReportInputs = options?.liveReload === true
+                                        ? null
+                                        : captureReportInputs(
+                                              typeof FileInfos === 'string'
+                                                  ? [{ name: "clipboard.txt", data: new TextEncoder().encode(FileInfos) }]
+                                                  : chargyInterfaces.isIFileInfo(FileInfos)
+                                                        ? [ FileInfos ]
+                                                        : FileInfos
+                                          );
+
         try
         {
 
@@ -3766,6 +3991,7 @@ export class ChargyApp {
         this.chargingSessionScreenDiv.innerText     = "";
         this.invalidDataSetsScreenDiv.style.display = "none";
         this.invalidDataSetsScreenDiv.innerText     = "";
+        this.hideVerificationReport();
         this.inputButtonsDiv.style.display          = "flex";
         this.exportButtonDiv.style.display          = "none";
 
@@ -3961,6 +4187,7 @@ export class ChargyApp {
         this.chargingSessionScreenDiv.innerText     = "";
         this.invalidDataSetsScreenDiv.style.display = "none";
         this.invalidDataSetsScreenDiv.innerText     = "";
+        this.hideVerificationReport();
         this.inputButtonsDiv.style.display          = "flex";
         this.exportButtonDiv.style.display          = "none";
 
@@ -4040,6 +4267,7 @@ export class ChargyApp {
         this.chargingSessionScreenDiv.innerText      = "";
         this.invalidDataSetsScreenDiv.style.display  = "none";
         this.invalidDataSetsScreenDiv.innerText      = "";
+        this.hideVerificationReport();
         this.inputButtonsDiv.style.display           = "flex";
         this.exportButtonDiv.style.display           = "none";
 
@@ -5806,8 +6034,10 @@ export class ChargyApp {
         this.chargingSessionScreenDiv.innerText      = "";
         this.invalidDataSetsScreenDiv.style.display  = "none";
         this.invalidDataSetsScreenDiv.innerText      = "";
+        this.hideVerificationReport();
         this.inputButtonsDiv.style.display           = "flex";
         this.exportButtonDiv.style.display           = "flex";
+        this.verificationReportButton.hidden         = this.capturedReportInputs === null;
 
         //#endregion
 

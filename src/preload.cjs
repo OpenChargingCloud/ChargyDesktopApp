@@ -15,6 +15,10 @@ contextBridge.exposeInMainWorld('chargyElectron', {
 
     writeTextFile: (fileName, content) => ipcRenderer.invoke('writeTextFile', fileName, content),
 
+    saveVerificationReport: (fileName, data) => ipcRenderer.invoke('saveVerificationReport', fileName, data),
+
+    getApplicationArtifacts: () => ipcRenderer.invoke('getApplicationArtifacts'),
+
     readFile: fileName => ipcRenderer.invoke('readFile', fileName),
 
     readClipboardText: () => ipcRenderer.invoke('readClipboardText'),

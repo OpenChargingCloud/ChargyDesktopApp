@@ -47,6 +47,7 @@ Supported representations include:
 - **QR-Code images**, such as ***PNG, JPG, JPEG or SVG files***, where the QR-Code represents a charge transparency data set.
 - **PDF/A-3** files transporting a charge transparency file as an embedded additional data stream.
 - **Charge Transparency Live Links**, a JSON-LD document describing a charging session that is still **running**: where its live data can be fetched, the public keys to verify it with, and the signed meter values measured so far. See [Charge Transparency Live Links](#charge-transparency-live-links) below.
+- **Verification reports** (`.vep`, `.vepl`), which carry the original files together with the result of their verification, so that anyone can replay it. The app opens them and creates them from the records it loaded, see [VerificationReports.md](documentation/VerificationReports.md).
 
 
 ## Sample transparency records

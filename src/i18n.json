@@ -887,5 +887,13 @@
     "privacyCheckForUpdatesTitle": {"de":"Beim Start automatisch nach Updates suchen","en":"Automatically check for updates on startup"},
     "privacyCheckForUpdatesDescription": {"de":"Ruft beim Programmstart die aktuelle Versionsliste von chargy.charging.cloud ab.","en":"Fetches the latest version list from chargy.charging.cloud when the application starts."},
     "privacyLoadMapTilesTitle": {"de":"Externe Kartenkacheln (Mapbox / OpenStreetMap) laden","en":"Load external map tiles (Mapbox / OpenStreetMap)"},
-    "privacyLoadMapTilesDescription": {"de":"Lädt Hintergrundkarten für Ladestations-Standorte über Mapbox. Deaktiviert bleiben alle Prüfungen vollständig offline.","en":"Loads background map tiles for charging station locations via Mapbox. When disabled, all verifications remain completely offline."}
+    "privacyLoadMapTilesDescription": {"de":"Lädt Hintergrundkarten für Ladestations-Standorte über Mapbox. Deaktiviert bleiben alle Prüfungen vollständig offline.","en":"Loads background map tiles for charging station locations via Mapbox. When disabled, all verifications remain completely offline."},
+    "createVerificationReportLabel": {"de":"Prüfbericht erstellen","en":"Create verification report"},
+    "createVerificationReportFailed": {"de":"Der Prüfbericht konnte nicht erstellt werden: ","en":"The verification report could not be created: "},
+    "verificationReportSaveFailed": {"de":"Der Prüfbericht konnte nicht gespeichert werden: ","en":"The verification report could not be saved: "},
+    "verificationReportNotSaved": {"de":"Nicht gespeichert.","en":"Not saved."},
+    "verificationReportCreatedNote": {"de":"Dieser Prüfbericht ist eine eigenständige, nachrechenbare Prüfung der geladenen Dateien, hier auf diesem Gerät erstellt. Er ist von niemandem signiert, denn diese Anwendung hat keinen Schlüssel, der ausweist, wer sie benutzt.","en":"This verification report is an independent, replayable check of the loaded files, created here on this device. It is signed by nobody, because this application has no key that identifies who uses it."},
+    "verificationReportAlone": {"de":"Ein Prüfbericht (.vep, .vepl) wird allein geöffnet. Bitte genau eine dieser Dateien laden.","en":"A verification report (.vep, .vepl) is opened on its own. Please load exactly one such file."},
+    "verificationReportUnreadable": {"de":"Dieser Prüfbericht konnte nicht gelesen werden. Er ist beschädigt oder stammt aus einer neueren Version.","en":"This verification report could not be read. It is damaged or comes from a newer version."},
+    "verificationReportLibraryMessage": {"de":"Meldung der Prüfbibliothek (nicht übersetzt):","en":"Message of the verification library (not translated):"}
 }
