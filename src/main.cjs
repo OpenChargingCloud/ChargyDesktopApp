@@ -36,6 +36,10 @@ const {
 }                                                                = require('./applicationMetadata.cjs');
 const { createLiveLinkFetcher } = require('./liveLinkPolling.cjs');
 const {
+    collectApplicationArtifacts,
+    verificationReportSaveOptions
+}                                                                = require('./applicationArtifacts.cjs');
+const {
     resolveTransportAllowances,
     transportAllowanceWarnings
 }                                                                = require('./buildFlags.cjs');
@@ -493,6 +497,35 @@ ipcMain.handle('writeTextFile', async (event, fileName, content) => {
 
     await fs.promises.writeFile(normalizedPath, content, 'utf-8');
     return true;
+});
+
+// Dialog and writing in one step: the renderer supplies the bytes and a proposed
+// name, and never learns or chooses where they end up.
+ipcMain.handle('saveVerificationReport', async (event, fileName, data) => {
+    if (!isMainRendererSender(event))
+        throw new Error('Untrusted IPC sender.');
+
+    if (!(data instanceof Uint8Array))
+        throw new Error('Invalid verification report data.');
+
+    const options                = verificationReportSaveOptions(fileName);
+    const { canceled, filePath } = await dialog.showSaveDialog(mainWindow, {
+        defaultPath: path.join(app.getPath('documents'), options.fileName),
+        filters:     options.filters
+    });
+
+    if (canceled || !filePath)
+        return false;
+
+    await fs.promises.writeFile(filePath, data);
+    return true;
+});
+
+ipcMain.handle('getApplicationArtifacts', async event => {
+    if (!isMainRendererSender(event))
+        throw new Error('Untrusted IPC sender.');
+
+    return collectApplicationArtifacts(__dirname);
 });
 
 ipcMain.handle('readFile', async (event, fileName) => {

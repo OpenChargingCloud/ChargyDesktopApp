@@ -1490,6 +1490,19 @@ body {
                     }
 
 
+                    // A report is always long. It scrolls by itself, so that the back
+                    // button below it stays in view.
+                    &:has(> #verificationReportScreen:not(:empty)) {
+                        min-height:         0px;
+                    }
+
+                    #verificationReportScreen {
+                        display:            none;
+                        width:              100%;
+                        margin:             0px 0px 75px 0px;
+                        overflow-y:         auto;
+                    }
+
                     #inputButtons {
 
                         display:        none;
@@ -1518,7 +1531,8 @@ body {
                             flex-direction:     row-reverse;
                             margin-right:       25px;
 
-                            #exportButton {
+                            #exportButton,
+                            #verificationReportButton {
 
                                 color:              #b6d8f1;
                                 background-color:   transparent;
@@ -1537,7 +1551,16 @@ body {
 
                             }
 
-                            #exportButton:hover {
+                            #verificationReportButton {
+                                margin-right:       18px;
+                            }
+
+                            #verificationReportButton[hidden] {
+                                display:            none;
+                            }
+
+                            #exportButton:hover,
+                            #verificationReportButton:hover {
                                 color:              #519ad0;
                             }
 

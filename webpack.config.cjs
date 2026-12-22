@@ -116,7 +116,10 @@ module.exports = [
       },
       plugins: [
         new webpack.DefinePlugin({
-          __CHARGY_CORE_NPM_INTEGRITY__: JSON.stringify(chargyCoreNpmIntegrity)
+          __CHARGY_CORE_NPM_INTEGRITY__: JSON.stringify(chargyCoreNpmIntegrity),
+          // Full Git commit a release is built from. Only the build can know it; without it a
+          // verification report states none. See documentation/VerificationReports.md.
+          __CHARGY_COMMIT__: JSON.stringify(process.env.CHARGY_COMMIT ?? null)
         }),
         new webpack.NormalModuleReplacementPlugin(/^node:buffer$/, 'buffer'),
         new webpack.ProvidePlugin({

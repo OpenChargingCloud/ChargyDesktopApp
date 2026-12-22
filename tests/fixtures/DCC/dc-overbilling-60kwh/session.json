@@ -1,0 +1,1108 @@
+{
+  "@id": "urn:ctr:dcc:dc-overbilling-60kwh",
+  "@context": [
+    "https://open.charging.cloud/contexts/CTR+json",
+    "https://open.charging.cloud/contexts/CTR-EV/v1+json"
+  ],
+  "begin": "2026-12-10T14:00:00.020Z",
+  "end": "2026-12-10T14:40:00.020Z",
+  "description": {
+    "de": "Alle OCMF-Ladevorgänge"
+  },
+  "contract": {
+    "@id": "DE-OCC-C88014401",
+    "type": "ISO15118"
+  },
+  "ocmf": {
+    "formatVersion": "1.0",
+    "gatewayInformation": "AST-DC650",
+    "gatewaySerial": "DE-PTB-DC-2026-8801",
+    "gatewayVersion": "2.4.1",
+    "meterVendor": "AST International GmbH",
+    "meterModel": "AST-DC650",
+    "meterSerial": "DE-PTB-DC-2026-8801",
+    "meterFirmware": "2.4.1"
+  },
+  "chargingSessions": [
+    {
+      "@id": "urn:session:dcc:dc-overbilling-60kwh",
+      "@context": "https://open.charging.cloud/contexts/SessionSignatureFormats/OCMFv1.0+json",
+      "begin": "2026-12-10T14:00:00.020Z",
+      "end": "2026-12-10T14:40:00.020Z",
+      "authorizationStart": {
+        "@id": "DE-OCC-C88014401",
+        "type": "ISO15118",
+        "identificationStatus": true,
+        "identificationFlags": []
+      },
+      "measurements": [
+        {
+          "name": "ENERGY_TOTAL",
+          "scale": 0,
+          "energyMeterId": "DE-PTB-DC-2026-8801",
+          "@context": "https://open.charging.cloud/contexts/EnergyMeterSignatureFormats/OCMFv1.0+json",
+          "obis": "1-0:1.8.0",
+          "unit": "kWh",
+          "values": [
+            {
+              "timestamp": "2026-12-10T14:00:00.020+00:00",
+              "timeSync": "syncronized",
+              "transaction": "B",
+              "value": "12500",
+              "transactionType": "transaction",
+              "pagination": 101,
+              "status": "G",
+              "result": {
+                "status": "ValidSignature"
+              },
+              "ocmfDocument": {
+                "@context": "OCMF",
+                "raw": "OCMF|{\"FV\":\"1.0\",\"GI\":\"AST-DC650\",\"GS\":\"DE-PTB-DC-2026-8801\",\"GV\":\"2.4.1\",\"PG\":\"T101\",\"MV\":\"AST International GmbH\",\"MM\":\"AST-DC650\",\"MS\":\"DE-PTB-DC-2026-8801\",\"MF\":\"2.4.1\",\"IS\":true,\"IT\":\"ISO15118\",\"ID\":\"DE-OCC-C88014401\",\"RD\":[{\"TM\":\"2026-12-10T14:00:00,020+0000 S\",\"TX\":\"B\",\"RV\":12500,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:10:00,020+0000 S\",\"TX\":\"T\",\"RV\":12522.5,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:20:00,020+0000 S\",\"TX\":\"T\",\"RV\":12540,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:30:00,020+0000 S\",\"TX\":\"T\",\"RV\":12552,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:40:00,020+0000 S\",\"TX\":\"E\",\"RV\":12560,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"}]}|{\"SA\":\"ECDSA-secp256r1-SHA256\",\"SD\":\"3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9\"}",
+                "rawPayload": "{\"FV\":\"1.0\",\"GI\":\"AST-DC650\",\"GS\":\"DE-PTB-DC-2026-8801\",\"GV\":\"2.4.1\",\"PG\":\"T101\",\"MV\":\"AST International GmbH\",\"MM\":\"AST-DC650\",\"MS\":\"DE-PTB-DC-2026-8801\",\"MF\":\"2.4.1\",\"IS\":true,\"IT\":\"ISO15118\",\"ID\":\"DE-OCC-C88014401\",\"RD\":[{\"TM\":\"2026-12-10T14:00:00,020+0000 S\",\"TX\":\"B\",\"RV\":12500,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:10:00,020+0000 S\",\"TX\":\"T\",\"RV\":12522.5,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:20:00,020+0000 S\",\"TX\":\"T\",\"RV\":12540,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:30:00,020+0000 S\",\"TX\":\"T\",\"RV\":12552,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:40:00,020+0000 S\",\"TX\":\"E\",\"RV\":12560,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"}]}",
+                "payload": {
+                  "FV": "1.0",
+                  "GI": "AST-DC650",
+                  "GS": "DE-PTB-DC-2026-8801",
+                  "GV": "2.4.1",
+                  "PG": "T101",
+                  "MV": "AST International GmbH",
+                  "MM": "AST-DC650",
+                  "MS": "DE-PTB-DC-2026-8801",
+                  "MF": "2.4.1",
+                  "IS": true,
+                  "IT": "ISO15118",
+                  "ID": "DE-OCC-C88014401",
+                  "RD": [
+                    {
+                      "TM": "2026-12-10T14:00:00,020+0000 S",
+                      "TX": "B",
+                      "RV": 12500,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:10:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12522.5,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:20:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12540,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:30:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12552,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:40:00,020+0000 S",
+                      "TX": "E",
+                      "RV": 12560,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    }
+                  ]
+                },
+                "signature": {
+                  "SA": "ECDSA-secp256r1-SHA256",
+                  "SD": "3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9"
+                },
+                "hashAlgorithm": "SHA256",
+                "hashValue": "949469c2290d24e215703acf18dd387a6e03d4346c5c74decdb23e8535d48a71",
+                "publicKey": {
+                  "algorithm": "secp256r1",
+                  "encoding": "hex",
+                  "format": "XY",
+                  "value": "3059301306072a8648ce3d020106082a8648ce3d03010703420004cb82f79db9f59bfa64e2e1d2437c51e178143ccb8311eb3ca05cd9d89bab17e548d317b15e6769b4c101f8a01bf199e066e2dcd3e5ac3e0cff5aa6f61a19fcc3",
+                  "x": "cb82f79db9f59bfa64e2e1d2437c51e178143ccb8311eb3ca05cd9d89bab17e5",
+                  "y": "48d317b15e6769b4c101f8a01bf199e066e2dcd3e5ac3e0cff5aa6f61a19fcc3"
+                },
+                "publicKeyEncoding": "hex",
+                "validationStatus": "ValidSignature",
+                "signatureRS": {
+                  "value": "3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9",
+                  "r": "42a3955fae0217fb3f2e12b6abaa61083454b681c21f8e4a255a35b6bac1db49",
+                  "s": "ddc33d1c066726f0cb93e9d5c639aea4dd5b269977c39caeea5ca02a747693d9"
+                }
+              }
+            },
+            {
+              "timestamp": "2026-12-10T14:10:00.020+00:00",
+              "timeSync": "syncronized",
+              "transaction": "T",
+              "value": "12522.5",
+              "transactionType": "transaction",
+              "pagination": 101,
+              "status": "G",
+              "result": {
+                "status": "ValidSignature"
+              },
+              "ocmfDocument": {
+                "@context": "OCMF",
+                "raw": "OCMF|{\"FV\":\"1.0\",\"GI\":\"AST-DC650\",\"GS\":\"DE-PTB-DC-2026-8801\",\"GV\":\"2.4.1\",\"PG\":\"T101\",\"MV\":\"AST International GmbH\",\"MM\":\"AST-DC650\",\"MS\":\"DE-PTB-DC-2026-8801\",\"MF\":\"2.4.1\",\"IS\":true,\"IT\":\"ISO15118\",\"ID\":\"DE-OCC-C88014401\",\"RD\":[{\"TM\":\"2026-12-10T14:00:00,020+0000 S\",\"TX\":\"B\",\"RV\":12500,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:10:00,020+0000 S\",\"TX\":\"T\",\"RV\":12522.5,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:20:00,020+0000 S\",\"TX\":\"T\",\"RV\":12540,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:30:00,020+0000 S\",\"TX\":\"T\",\"RV\":12552,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:40:00,020+0000 S\",\"TX\":\"E\",\"RV\":12560,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"}]}|{\"SA\":\"ECDSA-secp256r1-SHA256\",\"SD\":\"3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9\"}",
+                "rawPayload": "{\"FV\":\"1.0\",\"GI\":\"AST-DC650\",\"GS\":\"DE-PTB-DC-2026-8801\",\"GV\":\"2.4.1\",\"PG\":\"T101\",\"MV\":\"AST International GmbH\",\"MM\":\"AST-DC650\",\"MS\":\"DE-PTB-DC-2026-8801\",\"MF\":\"2.4.1\",\"IS\":true,\"IT\":\"ISO15118\",\"ID\":\"DE-OCC-C88014401\",\"RD\":[{\"TM\":\"2026-12-10T14:00:00,020+0000 S\",\"TX\":\"B\",\"RV\":12500,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:10:00,020+0000 S\",\"TX\":\"T\",\"RV\":12522.5,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:20:00,020+0000 S\",\"TX\":\"T\",\"RV\":12540,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:30:00,020+0000 S\",\"TX\":\"T\",\"RV\":12552,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:40:00,020+0000 S\",\"TX\":\"E\",\"RV\":12560,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"}]}",
+                "payload": {
+                  "FV": "1.0",
+                  "GI": "AST-DC650",
+                  "GS": "DE-PTB-DC-2026-8801",
+                  "GV": "2.4.1",
+                  "PG": "T101",
+                  "MV": "AST International GmbH",
+                  "MM": "AST-DC650",
+                  "MS": "DE-PTB-DC-2026-8801",
+                  "MF": "2.4.1",
+                  "IS": true,
+                  "IT": "ISO15118",
+                  "ID": "DE-OCC-C88014401",
+                  "RD": [
+                    {
+                      "TM": "2026-12-10T14:00:00,020+0000 S",
+                      "TX": "B",
+                      "RV": 12500,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:10:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12522.5,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:20:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12540,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:30:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12552,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:40:00,020+0000 S",
+                      "TX": "E",
+                      "RV": 12560,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    }
+                  ]
+                },
+                "signature": {
+                  "SA": "ECDSA-secp256r1-SHA256",
+                  "SD": "3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9"
+                },
+                "hashAlgorithm": "SHA256",
+                "hashValue": "949469c2290d24e215703acf18dd387a6e03d4346c5c74decdb23e8535d48a71",
+                "publicKey": {
+                  "algorithm": "secp256r1",
+                  "encoding": "hex",
+                  "format": "XY",
+                  "value": "3059301306072a8648ce3d020106082a8648ce3d03010703420004cb82f79db9f59bfa64e2e1d2437c51e178143ccb8311eb3ca05cd9d89bab17e548d317b15e6769b4c101f8a01bf199e066e2dcd3e5ac3e0cff5aa6f61a19fcc3",
+                  "x": "cb82f79db9f59bfa64e2e1d2437c51e178143ccb8311eb3ca05cd9d89bab17e5",
+                  "y": "48d317b15e6769b4c101f8a01bf199e066e2dcd3e5ac3e0cff5aa6f61a19fcc3"
+                },
+                "publicKeyEncoding": "hex",
+                "validationStatus": "ValidSignature",
+                "signatureRS": {
+                  "value": "3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9",
+                  "r": "42a3955fae0217fb3f2e12b6abaa61083454b681c21f8e4a255a35b6bac1db49",
+                  "s": "ddc33d1c066726f0cb93e9d5c639aea4dd5b269977c39caeea5ca02a747693d9"
+                }
+              }
+            },
+            {
+              "timestamp": "2026-12-10T14:20:00.020+00:00",
+              "timeSync": "syncronized",
+              "transaction": "T",
+              "value": "12540",
+              "transactionType": "transaction",
+              "pagination": 101,
+              "status": "G",
+              "result": {
+                "status": "ValidSignature"
+              },
+              "ocmfDocument": {
+                "@context": "OCMF",
+                "raw": "OCMF|{\"FV\":\"1.0\",\"GI\":\"AST-DC650\",\"GS\":\"DE-PTB-DC-2026-8801\",\"GV\":\"2.4.1\",\"PG\":\"T101\",\"MV\":\"AST International GmbH\",\"MM\":\"AST-DC650\",\"MS\":\"DE-PTB-DC-2026-8801\",\"MF\":\"2.4.1\",\"IS\":true,\"IT\":\"ISO15118\",\"ID\":\"DE-OCC-C88014401\",\"RD\":[{\"TM\":\"2026-12-10T14:00:00,020+0000 S\",\"TX\":\"B\",\"RV\":12500,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:10:00,020+0000 S\",\"TX\":\"T\",\"RV\":12522.5,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:20:00,020+0000 S\",\"TX\":\"T\",\"RV\":12540,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:30:00,020+0000 S\",\"TX\":\"T\",\"RV\":12552,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:40:00,020+0000 S\",\"TX\":\"E\",\"RV\":12560,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"}]}|{\"SA\":\"ECDSA-secp256r1-SHA256\",\"SD\":\"3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9\"}",
+                "rawPayload": "{\"FV\":\"1.0\",\"GI\":\"AST-DC650\",\"GS\":\"DE-PTB-DC-2026-8801\",\"GV\":\"2.4.1\",\"PG\":\"T101\",\"MV\":\"AST International GmbH\",\"MM\":\"AST-DC650\",\"MS\":\"DE-PTB-DC-2026-8801\",\"MF\":\"2.4.1\",\"IS\":true,\"IT\":\"ISO15118\",\"ID\":\"DE-OCC-C88014401\",\"RD\":[{\"TM\":\"2026-12-10T14:00:00,020+0000 S\",\"TX\":\"B\",\"RV\":12500,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:10:00,020+0000 S\",\"TX\":\"T\",\"RV\":12522.5,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:20:00,020+0000 S\",\"TX\":\"T\",\"RV\":12540,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:30:00,020+0000 S\",\"TX\":\"T\",\"RV\":12552,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:40:00,020+0000 S\",\"TX\":\"E\",\"RV\":12560,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"}]}",
+                "payload": {
+                  "FV": "1.0",
+                  "GI": "AST-DC650",
+                  "GS": "DE-PTB-DC-2026-8801",
+                  "GV": "2.4.1",
+                  "PG": "T101",
+                  "MV": "AST International GmbH",
+                  "MM": "AST-DC650",
+                  "MS": "DE-PTB-DC-2026-8801",
+                  "MF": "2.4.1",
+                  "IS": true,
+                  "IT": "ISO15118",
+                  "ID": "DE-OCC-C88014401",
+                  "RD": [
+                    {
+                      "TM": "2026-12-10T14:00:00,020+0000 S",
+                      "TX": "B",
+                      "RV": 12500,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:10:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12522.5,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:20:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12540,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:30:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12552,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:40:00,020+0000 S",
+                      "TX": "E",
+                      "RV": 12560,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    }
+                  ]
+                },
+                "signature": {
+                  "SA": "ECDSA-secp256r1-SHA256",
+                  "SD": "3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9"
+                },
+                "hashAlgorithm": "SHA256",
+                "hashValue": "949469c2290d24e215703acf18dd387a6e03d4346c5c74decdb23e8535d48a71",
+                "publicKey": {
+                  "algorithm": "secp256r1",
+                  "encoding": "hex",
+                  "format": "XY",
+                  "value": "3059301306072a8648ce3d020106082a8648ce3d03010703420004cb82f79db9f59bfa64e2e1d2437c51e178143ccb8311eb3ca05cd9d89bab17e548d317b15e6769b4c101f8a01bf199e066e2dcd3e5ac3e0cff5aa6f61a19fcc3",
+                  "x": "cb82f79db9f59bfa64e2e1d2437c51e178143ccb8311eb3ca05cd9d89bab17e5",
+                  "y": "48d317b15e6769b4c101f8a01bf199e066e2dcd3e5ac3e0cff5aa6f61a19fcc3"
+                },
+                "publicKeyEncoding": "hex",
+                "validationStatus": "ValidSignature",
+                "signatureRS": {
+                  "value": "3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9",
+                  "r": "42a3955fae0217fb3f2e12b6abaa61083454b681c21f8e4a255a35b6bac1db49",
+                  "s": "ddc33d1c066726f0cb93e9d5c639aea4dd5b269977c39caeea5ca02a747693d9"
+                }
+              }
+            },
+            {
+              "timestamp": "2026-12-10T14:30:00.020+00:00",
+              "timeSync": "syncronized",
+              "transaction": "T",
+              "value": "12552",
+              "transactionType": "transaction",
+              "pagination": 101,
+              "status": "G",
+              "result": {
+                "status": "ValidSignature"
+              },
+              "ocmfDocument": {
+                "@context": "OCMF",
+                "raw": "OCMF|{\"FV\":\"1.0\",\"GI\":\"AST-DC650\",\"GS\":\"DE-PTB-DC-2026-8801\",\"GV\":\"2.4.1\",\"PG\":\"T101\",\"MV\":\"AST International GmbH\",\"MM\":\"AST-DC650\",\"MS\":\"DE-PTB-DC-2026-8801\",\"MF\":\"2.4.1\",\"IS\":true,\"IT\":\"ISO15118\",\"ID\":\"DE-OCC-C88014401\",\"RD\":[{\"TM\":\"2026-12-10T14:00:00,020+0000 S\",\"TX\":\"B\",\"RV\":12500,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:10:00,020+0000 S\",\"TX\":\"T\",\"RV\":12522.5,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:20:00,020+0000 S\",\"TX\":\"T\",\"RV\":12540,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:30:00,020+0000 S\",\"TX\":\"T\",\"RV\":12552,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:40:00,020+0000 S\",\"TX\":\"E\",\"RV\":12560,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"}]}|{\"SA\":\"ECDSA-secp256r1-SHA256\",\"SD\":\"3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9\"}",
+                "rawPayload": "{\"FV\":\"1.0\",\"GI\":\"AST-DC650\",\"GS\":\"DE-PTB-DC-2026-8801\",\"GV\":\"2.4.1\",\"PG\":\"T101\",\"MV\":\"AST International GmbH\",\"MM\":\"AST-DC650\",\"MS\":\"DE-PTB-DC-2026-8801\",\"MF\":\"2.4.1\",\"IS\":true,\"IT\":\"ISO15118\",\"ID\":\"DE-OCC-C88014401\",\"RD\":[{\"TM\":\"2026-12-10T14:00:00,020+0000 S\",\"TX\":\"B\",\"RV\":12500,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:10:00,020+0000 S\",\"TX\":\"T\",\"RV\":12522.5,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:20:00,020+0000 S\",\"TX\":\"T\",\"RV\":12540,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:30:00,020+0000 S\",\"TX\":\"T\",\"RV\":12552,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:40:00,020+0000 S\",\"TX\":\"E\",\"RV\":12560,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"}]}",
+                "payload": {
+                  "FV": "1.0",
+                  "GI": "AST-DC650",
+                  "GS": "DE-PTB-DC-2026-8801",
+                  "GV": "2.4.1",
+                  "PG": "T101",
+                  "MV": "AST International GmbH",
+                  "MM": "AST-DC650",
+                  "MS": "DE-PTB-DC-2026-8801",
+                  "MF": "2.4.1",
+                  "IS": true,
+                  "IT": "ISO15118",
+                  "ID": "DE-OCC-C88014401",
+                  "RD": [
+                    {
+                      "TM": "2026-12-10T14:00:00,020+0000 S",
+                      "TX": "B",
+                      "RV": 12500,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:10:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12522.5,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:20:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12540,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:30:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12552,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:40:00,020+0000 S",
+                      "TX": "E",
+                      "RV": 12560,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    }
+                  ]
+                },
+                "signature": {
+                  "SA": "ECDSA-secp256r1-SHA256",
+                  "SD": "3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9"
+                },
+                "hashAlgorithm": "SHA256",
+                "hashValue": "949469c2290d24e215703acf18dd387a6e03d4346c5c74decdb23e8535d48a71",
+                "publicKey": {
+                  "algorithm": "secp256r1",
+                  "encoding": "hex",
+                  "format": "XY",
+                  "value": "3059301306072a8648ce3d020106082a8648ce3d03010703420004cb82f79db9f59bfa64e2e1d2437c51e178143ccb8311eb3ca05cd9d89bab17e548d317b15e6769b4c101f8a01bf199e066e2dcd3e5ac3e0cff5aa6f61a19fcc3",
+                  "x": "cb82f79db9f59bfa64e2e1d2437c51e178143ccb8311eb3ca05cd9d89bab17e5",
+                  "y": "48d317b15e6769b4c101f8a01bf199e066e2dcd3e5ac3e0cff5aa6f61a19fcc3"
+                },
+                "publicKeyEncoding": "hex",
+                "validationStatus": "ValidSignature",
+                "signatureRS": {
+                  "value": "3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9",
+                  "r": "42a3955fae0217fb3f2e12b6abaa61083454b681c21f8e4a255a35b6bac1db49",
+                  "s": "ddc33d1c066726f0cb93e9d5c639aea4dd5b269977c39caeea5ca02a747693d9"
+                }
+              }
+            },
+            {
+              "timestamp": "2026-12-10T14:40:00.020+00:00",
+              "timeSync": "syncronized",
+              "transaction": "E",
+              "value": "12560",
+              "transactionType": "transaction",
+              "pagination": 101,
+              "status": "G",
+              "result": {
+                "status": "ValidSignature"
+              },
+              "ocmfDocument": {
+                "@context": "OCMF",
+                "raw": "OCMF|{\"FV\":\"1.0\",\"GI\":\"AST-DC650\",\"GS\":\"DE-PTB-DC-2026-8801\",\"GV\":\"2.4.1\",\"PG\":\"T101\",\"MV\":\"AST International GmbH\",\"MM\":\"AST-DC650\",\"MS\":\"DE-PTB-DC-2026-8801\",\"MF\":\"2.4.1\",\"IS\":true,\"IT\":\"ISO15118\",\"ID\":\"DE-OCC-C88014401\",\"RD\":[{\"TM\":\"2026-12-10T14:00:00,020+0000 S\",\"TX\":\"B\",\"RV\":12500,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:10:00,020+0000 S\",\"TX\":\"T\",\"RV\":12522.5,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:20:00,020+0000 S\",\"TX\":\"T\",\"RV\":12540,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:30:00,020+0000 S\",\"TX\":\"T\",\"RV\":12552,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:40:00,020+0000 S\",\"TX\":\"E\",\"RV\":12560,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"}]}|{\"SA\":\"ECDSA-secp256r1-SHA256\",\"SD\":\"3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9\"}",
+                "rawPayload": "{\"FV\":\"1.0\",\"GI\":\"AST-DC650\",\"GS\":\"DE-PTB-DC-2026-8801\",\"GV\":\"2.4.1\",\"PG\":\"T101\",\"MV\":\"AST International GmbH\",\"MM\":\"AST-DC650\",\"MS\":\"DE-PTB-DC-2026-8801\",\"MF\":\"2.4.1\",\"IS\":true,\"IT\":\"ISO15118\",\"ID\":\"DE-OCC-C88014401\",\"RD\":[{\"TM\":\"2026-12-10T14:00:00,020+0000 S\",\"TX\":\"B\",\"RV\":12500,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:10:00,020+0000 S\",\"TX\":\"T\",\"RV\":12522.5,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:20:00,020+0000 S\",\"TX\":\"T\",\"RV\":12540,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:30:00,020+0000 S\",\"TX\":\"T\",\"RV\":12552,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"},{\"TM\":\"2026-12-10T14:40:00,020+0000 S\",\"TX\":\"E\",\"RV\":12560,\"RI\":\"1-0:1.8.0\",\"RU\":\"kWh\",\"ST\":\"G\"}]}",
+                "payload": {
+                  "FV": "1.0",
+                  "GI": "AST-DC650",
+                  "GS": "DE-PTB-DC-2026-8801",
+                  "GV": "2.4.1",
+                  "PG": "T101",
+                  "MV": "AST International GmbH",
+                  "MM": "AST-DC650",
+                  "MS": "DE-PTB-DC-2026-8801",
+                  "MF": "2.4.1",
+                  "IS": true,
+                  "IT": "ISO15118",
+                  "ID": "DE-OCC-C88014401",
+                  "RD": [
+                    {
+                      "TM": "2026-12-10T14:00:00,020+0000 S",
+                      "TX": "B",
+                      "RV": 12500,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:10:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12522.5,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:20:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12540,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:30:00,020+0000 S",
+                      "TX": "T",
+                      "RV": 12552,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    },
+                    {
+                      "TM": "2026-12-10T14:40:00,020+0000 S",
+                      "TX": "E",
+                      "RV": 12560,
+                      "RI": "1-0:1.8.0",
+                      "RU": "kWh",
+                      "ST": "G"
+                    }
+                  ]
+                },
+                "signature": {
+                  "SA": "ECDSA-secp256r1-SHA256",
+                  "SD": "3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9"
+                },
+                "hashAlgorithm": "SHA256",
+                "hashValue": "949469c2290d24e215703acf18dd387a6e03d4346c5c74decdb23e8535d48a71",
+                "publicKey": {
+                  "algorithm": "secp256r1",
+                  "encoding": "hex",
+                  "format": "XY",
+                  "value": "3059301306072a8648ce3d020106082a8648ce3d03010703420004cb82f79db9f59bfa64e2e1d2437c51e178143ccb8311eb3ca05cd9d89bab17e548d317b15e6769b4c101f8a01bf199e066e2dcd3e5ac3e0cff5aa6f61a19fcc3",
+                  "x": "cb82f79db9f59bfa64e2e1d2437c51e178143ccb8311eb3ca05cd9d89bab17e5",
+                  "y": "48d317b15e6769b4c101f8a01bf199e066e2dcd3e5ac3e0cff5aa6f61a19fcc3"
+                },
+                "publicKeyEncoding": "hex",
+                "validationStatus": "ValidSignature",
+                "signatureRS": {
+                  "value": "3045022042A3955FAE0217FB3F2E12B6ABAA61083454B681C21F8E4A255A35B6BAC1DB49022100DDC33D1C066726F0CB93E9D5C639AEA4DD5B269977C39CAEEA5CA02A747693D9",
+                  "r": "42a3955fae0217fb3f2e12b6abaa61083454b681c21f8e4a255a35b6bac1db49",
+                  "s": "ddc33d1c066726f0cb93e9d5c639aea4dd5b269977c39caeea5ca02a747693d9"
+                }
+              }
+            }
+          ],
+          "clockId": "urn:clock:meter:8801"
+        }
+      ],
+      "EVSEId": "DE*OCC*E8801*1",
+      "chargingStationId": "urn:station:occ:8801",
+      "electricVehicleId": "urn:ev:driver:4401",
+      "clockComparisons": [
+        {
+          "@id": "urn:clock-series:8801",
+          "name": "EV_METER_CLOCK_SYNC_10MIN",
+          "protocol": "ISO15118-20",
+          "method": "four-timestamp-exchange",
+          "tolerance": "2000 ms",
+          "verifyChain": true,
+          "evClock": {
+            "clockId": "urn:clock:ev:4401",
+            "synchronized": true,
+            "estimatedUncertainty": "5 ms"
+          },
+          "peerRole": "energyMeter",
+          "peerClockId": "urn:clock:meter:8801",
+          "values": [
+            {
+              "timestamp": "2026-12-10T14:00:00.000Z",
+              "offset": "20 ms",
+              "phase": "sessionStart",
+              "trigger": "B",
+              "evSystemUptime": "10000 s",
+              "peerSystemUptime": "80000 s",
+              "roundTripDelay": "8 ms",
+              "withinTolerance": true,
+              "signatureContext": {
+                "version": 1,
+                "receipt": "clockComparison",
+                "sessionId": "urn:session:dcc:dc-overbilling-60kwh",
+                "electricVehicleId": "urn:ev:driver:4401",
+                "chargingStationId": "urn:station:occ:8801",
+                "seriesHash": "sha256:9ddf559b7fb92f1101d1ca896d1a151c89f5b777fd754fd7ff8e0639aedb5a95"
+              },
+              "previousValueHash": null,
+              "signatures": [
+                {
+                  "keyId": "urn:key:ev:4401",
+                  "signerRole": "electricVehicle",
+                  "certificateRole": "oem-measurement",
+                  "algorithm": "ECDSA-secp256r1-SHA256",
+                  "signedData": {
+                    "excludedProperties": [
+                      "signatures",
+                      "stationCountersignatures",
+                      "result"
+                    ],
+                    "encodings": [
+                      "JSON",
+                      "JCS",
+                      "UTF-8"
+                    ]
+                  },
+                  "encodings": [
+                    "Ecdsa-Sig-Value",
+                    "DER",
+                    "base64"
+                  ],
+                  "value": "MEUCIEznkdkWr4/zc35GVyKvBdOJM5r1FPXatUYQRymxH0ajAiEArxT251bT1NbbimflR2fqqYLw73RUuGd88PGP/2SspAY="
+                }
+              ]
+            },
+            {
+              "timestamp": "2026-12-10T14:10:00.000Z",
+              "offset": "20 ms",
+              "phase": "periodic",
+              "trigger": "T",
+              "evSystemUptime": "10600 s",
+              "peerSystemUptime": "80600 s",
+              "roundTripDelay": "8 ms",
+              "withinTolerance": true,
+              "signatureContext": {
+                "version": 1,
+                "receipt": "clockComparison",
+                "sessionId": "urn:session:dcc:dc-overbilling-60kwh",
+                "electricVehicleId": "urn:ev:driver:4401",
+                "chargingStationId": "urn:station:occ:8801",
+                "seriesHash": "sha256:9ddf559b7fb92f1101d1ca896d1a151c89f5b777fd754fd7ff8e0639aedb5a95"
+              },
+              "previousValueHash": "sha256:50a73167357cbfd8a1b4c4a94ba006429573d56be1da3754e33f47245d90a917",
+              "signatures": [
+                {
+                  "keyId": "urn:key:ev:4401",
+                  "signerRole": "electricVehicle",
+                  "certificateRole": "oem-measurement",
+                  "algorithm": "ECDSA-secp256r1-SHA256",
+                  "signedData": {
+                    "excludedProperties": [
+                      "signatures",
+                      "stationCountersignatures",
+                      "result"
+                    ],
+                    "encodings": [
+                      "JSON",
+                      "JCS",
+                      "UTF-8"
+                    ]
+                  },
+                  "encodings": [
+                    "Ecdsa-Sig-Value",
+                    "DER",
+                    "base64"
+                  ],
+                  "value": "MEUCIQDoTptzOY0Upu7J6Pjz1T9XAyIlrduEZqVpa602Lt+JNgIgUpb/QhQXxB5CZAeMbZajdtDC2x3dCDXhqBJjPMMRnUA="
+                }
+              ]
+            },
+            {
+              "timestamp": "2026-12-10T14:20:00.000Z",
+              "offset": "20 ms",
+              "phase": "periodic",
+              "trigger": "T",
+              "evSystemUptime": "11200 s",
+              "peerSystemUptime": "81200 s",
+              "roundTripDelay": "8 ms",
+              "withinTolerance": true,
+              "signatureContext": {
+                "version": 1,
+                "receipt": "clockComparison",
+                "sessionId": "urn:session:dcc:dc-overbilling-60kwh",
+                "electricVehicleId": "urn:ev:driver:4401",
+                "chargingStationId": "urn:station:occ:8801",
+                "seriesHash": "sha256:9ddf559b7fb92f1101d1ca896d1a151c89f5b777fd754fd7ff8e0639aedb5a95"
+              },
+              "previousValueHash": "sha256:f9efcfd507eeab340f94362b3ce75d7506252a06968b59b6656ba7027a2eddf9",
+              "signatures": [
+                {
+                  "keyId": "urn:key:ev:4401",
+                  "signerRole": "electricVehicle",
+                  "certificateRole": "oem-measurement",
+                  "algorithm": "ECDSA-secp256r1-SHA256",
+                  "signedData": {
+                    "excludedProperties": [
+                      "signatures",
+                      "stationCountersignatures",
+                      "result"
+                    ],
+                    "encodings": [
+                      "JSON",
+                      "JCS",
+                      "UTF-8"
+                    ]
+                  },
+                  "encodings": [
+                    "Ecdsa-Sig-Value",
+                    "DER",
+                    "base64"
+                  ],
+                  "value": "MEUCIQCz+En09ODfAJmsn9VRJ3xtT/D897YLaVrkfAeIMK/pmgIgMFIArvzNqkFr5czqKIo/dUr5tS7cLXxNlY3fKuHcpLo="
+                }
+              ]
+            },
+            {
+              "timestamp": "2026-12-10T14:30:00.000Z",
+              "offset": "20 ms",
+              "phase": "periodic",
+              "trigger": "T",
+              "evSystemUptime": "11800 s",
+              "peerSystemUptime": "81800 s",
+              "roundTripDelay": "8 ms",
+              "withinTolerance": true,
+              "signatureContext": {
+                "version": 1,
+                "receipt": "clockComparison",
+                "sessionId": "urn:session:dcc:dc-overbilling-60kwh",
+                "electricVehicleId": "urn:ev:driver:4401",
+                "chargingStationId": "urn:station:occ:8801",
+                "seriesHash": "sha256:9ddf559b7fb92f1101d1ca896d1a151c89f5b777fd754fd7ff8e0639aedb5a95"
+              },
+              "previousValueHash": "sha256:a83da108d00b856feaf8bfa6ecb1785285c146d2c59327208e39bae217ba873b",
+              "signatures": [
+                {
+                  "keyId": "urn:key:ev:4401",
+                  "signerRole": "electricVehicle",
+                  "certificateRole": "oem-measurement",
+                  "algorithm": "ECDSA-secp256r1-SHA256",
+                  "signedData": {
+                    "excludedProperties": [
+                      "signatures",
+                      "stationCountersignatures",
+                      "result"
+                    ],
+                    "encodings": [
+                      "JSON",
+                      "JCS",
+                      "UTF-8"
+                    ]
+                  },
+                  "encodings": [
+                    "Ecdsa-Sig-Value",
+                    "DER",
+                    "base64"
+                  ],
+                  "value": "MEQCIF8XHWXCtPry7QvLw3MdCBTxsJTla55Fo5lsA7XPCGAHAiAqH0xWon35HmPPEOewAqw0IgGtZWEd7891qnKRdTMhww=="
+                }
+              ]
+            },
+            {
+              "timestamp": "2026-12-10T14:40:00.000Z",
+              "offset": "20 ms",
+              "phase": "sessionEnd",
+              "trigger": "E",
+              "evSystemUptime": "12400 s",
+              "peerSystemUptime": "82400 s",
+              "roundTripDelay": "8 ms",
+              "withinTolerance": true,
+              "signatureContext": {
+                "version": 1,
+                "receipt": "clockComparison",
+                "sessionId": "urn:session:dcc:dc-overbilling-60kwh",
+                "electricVehicleId": "urn:ev:driver:4401",
+                "chargingStationId": "urn:station:occ:8801",
+                "seriesHash": "sha256:9ddf559b7fb92f1101d1ca896d1a151c89f5b777fd754fd7ff8e0639aedb5a95"
+              },
+              "previousValueHash": "sha256:eb3e8ada664d74f0e7af7b4f136ecb8f7c1e0e04ff0495a5f445659769a4f8cf",
+              "signatures": [
+                {
+                  "keyId": "urn:key:ev:4401",
+                  "signerRole": "electricVehicle",
+                  "certificateRole": "oem-measurement",
+                  "algorithm": "ECDSA-secp256r1-SHA256",
+                  "signedData": {
+                    "excludedProperties": [
+                      "signatures",
+                      "stationCountersignatures",
+                      "result"
+                    ],
+                    "encodings": [
+                      "JSON",
+                      "JCS",
+                      "UTF-8"
+                    ]
+                  },
+                  "encodings": [
+                    "Ecdsa-Sig-Value",
+                    "DER",
+                    "base64"
+                  ],
+                  "value": "MEYCIQCL0naN6Fylp12MkvW+MVnnsuUZLiQcOFOALDnV1E/U9gIhANagEb5WlXCDdBOoV+iZPTwPxyljfEjoTA0PnQBy3BH8"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evMeasurements": [
+        {
+          "energyMeterId": "EV-INLET-REF-4401",
+          "electricVehicleId": "urn:ev:driver:4401",
+          "name": "EV_ENERGY_CHARGED",
+          "obis": "1-0:1.8.0*255",
+          "valueType": "counter",
+          "measuringPoint": "referenceMeter",
+          "direction": "charge",
+          "clockId": "urn:clock:ev:4401",
+          "independentOfEVSE": true,
+          "verifyChain": true,
+          "values": [
+            {
+              "timestamp": "2026-12-10T14:00:00.000Z",
+              "value": "(48200.000 ±0.000) kWh, k=2",
+              "uptime": "10000 s",
+              "trigger": "B",
+              "contextTelemetry": {
+                "current": "350 A",
+                "voltage": "420 V",
+                "batteryTemperature": "298.15 K"
+              },
+              "signatureContext": {
+                "version": 1,
+                "receipt": "measurement",
+                "sessionId": "urn:session:dcc:dc-overbilling-60kwh",
+                "electricVehicleId": "urn:ev:driver:4401",
+                "chargingStationId": "urn:station:occ:8801",
+                "seriesHash": "sha256:52898d3be150e31428d48708f02a42f38f45e06b8264e3eebfd7dc69331f10aa"
+              },
+              "previousValueHash": null,
+              "signatures": [
+                {
+                  "keyId": "urn:key:ev:4401",
+                  "signerRole": "electricVehicle",
+                  "certificateRole": "oem-measurement",
+                  "algorithm": "ECDSA-secp256r1-SHA256",
+                  "signedData": {
+                    "excludedProperties": [
+                      "signatures",
+                      "stationCountersignatures",
+                      "result"
+                    ],
+                    "encodings": [
+                      "JSON",
+                      "JCS",
+                      "UTF-8"
+                    ]
+                  },
+                  "encodings": [
+                    "Ecdsa-Sig-Value",
+                    "DER",
+                    "base64"
+                  ],
+                  "value": "MEUCIQDtKmI+8jSDF28KbSVRkNIK7+Vlvo3EnJ8ouuE9M+xcdAIgD10G2o44bH2Njji275yWjf93vA5uHPuxIqkQz3BQJ08="
+                }
+              ]
+            },
+            {
+              "timestamp": "2026-12-10T14:10:00.000Z",
+              "value": "(48221.600 ±0.144) kWh, k=2",
+              "uptime": "10600 s",
+              "trigger": "T",
+              "contextTelemetry": {
+                "current": "320 A",
+                "voltage": "435 V",
+                "batteryTemperature": "303.15 K"
+              },
+              "signatureContext": {
+                "version": 1,
+                "receipt": "measurement",
+                "sessionId": "urn:session:dcc:dc-overbilling-60kwh",
+                "electricVehicleId": "urn:ev:driver:4401",
+                "chargingStationId": "urn:station:occ:8801",
+                "seriesHash": "sha256:52898d3be150e31428d48708f02a42f38f45e06b8264e3eebfd7dc69331f10aa"
+              },
+              "previousValueHash": "sha256:66366fabc237bb9fc6e7b6169edda6113ae4b97ebd72f900ca44845c3fd5b057",
+              "signatures": [
+                {
+                  "keyId": "urn:key:ev:4401",
+                  "signerRole": "electricVehicle",
+                  "certificateRole": "oem-measurement",
+                  "algorithm": "ECDSA-secp256r1-SHA256",
+                  "signedData": {
+                    "excludedProperties": [
+                      "signatures",
+                      "stationCountersignatures",
+                      "result"
+                    ],
+                    "encodings": [
+                      "JSON",
+                      "JCS",
+                      "UTF-8"
+                    ]
+                  },
+                  "encodings": [
+                    "Ecdsa-Sig-Value",
+                    "DER",
+                    "base64"
+                  ],
+                  "value": "MEUCIQCMAQVazBOSU7ukwIwajLCcD5A14HiERPQdD9f09iyS0wIgWMniecbG4P7yg/DTFx/9+kJWZfIjFBf2cA2N+qzKBfY="
+                }
+              ]
+            },
+            {
+              "timestamp": "2026-12-10T14:20:00.000Z",
+              "value": "(48238.400 ±0.144) kWh, k=2",
+              "uptime": "11200 s",
+              "trigger": "T",
+              "contextTelemetry": {
+                "current": "240 A",
+                "voltage": "448 V",
+                "batteryTemperature": "307.15 K"
+              },
+              "signatureContext": {
+                "version": 1,
+                "receipt": "measurement",
+                "sessionId": "urn:session:dcc:dc-overbilling-60kwh",
+                "electricVehicleId": "urn:ev:driver:4401",
+                "chargingStationId": "urn:station:occ:8801",
+                "seriesHash": "sha256:52898d3be150e31428d48708f02a42f38f45e06b8264e3eebfd7dc69331f10aa"
+              },
+              "previousValueHash": "sha256:a7d857a11b60b1a3e1f9130dd5c05a22df7a627721d182c4b6decbdb8ccea9a8",
+              "signatures": [
+                {
+                  "keyId": "urn:key:ev:4401",
+                  "signerRole": "electricVehicle",
+                  "certificateRole": "oem-measurement",
+                  "algorithm": "ECDSA-secp256r1-SHA256",
+                  "signedData": {
+                    "excludedProperties": [
+                      "signatures",
+                      "stationCountersignatures",
+                      "result"
+                    ],
+                    "encodings": [
+                      "JSON",
+                      "JCS",
+                      "UTF-8"
+                    ]
+                  },
+                  "encodings": [
+                    "Ecdsa-Sig-Value",
+                    "DER",
+                    "base64"
+                  ],
+                  "value": "MEUCIQD0Gi7s3Ffe+jGyPlg6f8MDX7zkK1hTHrlsm1mRiFAz6AIgH+Zaruu1CQW21jCzeSY23Xt81MbprVDaZFJs9k1Uoh8="
+                }
+              ]
+            },
+            {
+              "timestamp": "2026-12-10T14:30:00.000Z",
+              "value": "(48249.920 ±0.144) kWh, k=2",
+              "uptime": "11800 s",
+              "trigger": "T",
+              "contextTelemetry": {
+                "current": "150 A",
+                "voltage": "456 V",
+                "batteryTemperature": "309.15 K"
+              },
+              "signatureContext": {
+                "version": 1,
+                "receipt": "measurement",
+                "sessionId": "urn:session:dcc:dc-overbilling-60kwh",
+                "electricVehicleId": "urn:ev:driver:4401",
+                "chargingStationId": "urn:station:occ:8801",
+                "seriesHash": "sha256:52898d3be150e31428d48708f02a42f38f45e06b8264e3eebfd7dc69331f10aa"
+              },
+              "previousValueHash": "sha256:e8ffa489fe69e09faaf65ee60170ab78810bc52aa4e22d8079cbf59025d9101b",
+              "signatures": [
+                {
+                  "keyId": "urn:key:ev:4401",
+                  "signerRole": "electricVehicle",
+                  "certificateRole": "oem-measurement",
+                  "algorithm": "ECDSA-secp256r1-SHA256",
+                  "signedData": {
+                    "excludedProperties": [
+                      "signatures",
+                      "stationCountersignatures",
+                      "result"
+                    ],
+                    "encodings": [
+                      "JSON",
+                      "JCS",
+                      "UTF-8"
+                    ]
+                  },
+                  "encodings": [
+                    "Ecdsa-Sig-Value",
+                    "DER",
+                    "base64"
+                  ],
+                  "value": "MEYCIQDifp0rWAnEs8lKCd7ianD1utIWnitWzSowXsBQ8V2g7gIhAJ8IpAzAJKZiTyH3Ee93BhoU/h6qLBI5dzcWSoNAqvFP"
+                }
+              ]
+            },
+            {
+              "timestamp": "2026-12-10T14:40:00.000Z",
+              "value": "(48257.600 ±0.144) kWh, k=2",
+              "uptime": "12400 s",
+              "trigger": "E",
+              "contextTelemetry": {
+                "current": "95 A",
+                "voltage": "462 V",
+                "batteryTemperature": "310.15 K"
+              },
+              "signatureContext": {
+                "version": 1,
+                "receipt": "measurement",
+                "sessionId": "urn:session:dcc:dc-overbilling-60kwh",
+                "electricVehicleId": "urn:ev:driver:4401",
+                "chargingStationId": "urn:station:occ:8801",
+                "seriesHash": "sha256:52898d3be150e31428d48708f02a42f38f45e06b8264e3eebfd7dc69331f10aa"
+              },
+              "previousValueHash": "sha256:19c98c289a56c9578e72c90973726c608ac03b53a2f732a65c72e50c0ebf8db9",
+              "signatures": [
+                {
+                  "keyId": "urn:key:ev:4401",
+                  "signerRole": "electricVehicle",
+                  "certificateRole": "oem-measurement",
+                  "algorithm": "ECDSA-secp256r1-SHA256",
+                  "signedData": {
+                    "excludedProperties": [
+                      "signatures",
+                      "stationCountersignatures",
+                      "result"
+                    ],
+                    "encodings": [
+                      "JSON",
+                      "JCS",
+                      "UTF-8"
+                    ]
+                  },
+                  "encodings": [
+                    "Ecdsa-Sig-Value",
+                    "DER",
+                    "base64"
+                  ],
+                  "value": "MEQCIBm0T5P3OQzuvJ9klOb2iX3az62zzSIwswWB5TTeMnFzAiAykaiIcz1ja4DLbSidAxpWA0tfK0JtD8vboTQjXKvSVg=="
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evReconciliation": {
+        "stationEnergyMeterId": "DE-PTB-DC-2026-8801",
+        "evPrimaryEnergyMeterId": "EV-INLET-REF-4401",
+        "clockComparisonSeriesIds": [
+          "urn:clock-series:8801"
+        ],
+        "directions": {
+          "charge": {
+            "stationEnergy": "60 kWh",
+            "evEnergy": "57.6 kWh",
+            "residual": "2.4 kWh",
+            "verdict": "unknown"
+          }
+        }
+      }
+    }
+  ],
+  "certainty": 1,
+  "status": "ValidSignature",
+  "chargingStations": [
+    {
+      "@id": "urn:station:occ:8801",
+      "energyMeters": [
+        {
+          "@id": "DE-PTB-DC-2026-8801",
+          "manufacturer": {
+            "name": "AST International GmbH"
+          },
+          "model": {
+            "name": "AST-DC650"
+          },
+          "firmware": {
+            "version": "2.4.1"
+          },
+          "hardware": {
+            "serialNumber": "DE-PTB-DC-2026-8801"
+          },
+          "powerType": "DC",
+          "dccHash": "sha256:7d562116c64db2821aba03ad2e38dcd8ef889fa1a573ca524457ec46d09d3dbb",
+          "dccUrl": "https://dcc.open.charging.cloud/DE-DAKKS-DC-2026-8801.dcc.xml"
+        }
+      ]
+    }
+  ],
+  "electricVehicles": [
+    {
+      "@id": "urn:ev:driver:4401",
+      "role": "referenceVehicle",
+      "clockId": "urn:clock:ev:4401",
+      "energyMeters": [
+        {
+          "@id": "EV-INLET-REF-4401",
+          "measuringPoint": "referenceMeter",
+          "calibrated": true,
+          "manufacturer": {
+            "name": "Vanaheimr Metrology"
+          },
+          "model": {
+            "name": "EV-RefInlet-800V"
+          },
+          "firmware": {
+            "version": "1.8.0"
+          },
+          "hardware": {
+            "serialNumber": "EV-INLET-REF-4401"
+          },
+          "estimatedRelativeUncertainty": "(0.0 ±0.25) %, k=2",
+          "dccHash": "sha256:4be4aa46543dd1745047f0c2eab3ec9ef980274430ed4c7001814dcd6dd410cf",
+          "dccUrl": "https://dcc.open.charging.cloud/DE-PTB-EVREF-2026-4401.dcc.xml",
+          "publicKeyIds": [
+            "urn:key:ev:4401"
+          ]
+        }
+      ],
+      "publicKeys": [
+        {
+          "@id": "urn:key:ev:4401",
+          "subject": "urn:ev:driver:4401",
+          "certificateRole": "oem-measurement",
+          "keyUsage": [
+            "signEVMeasurements",
+            "signClockComparisons",
+            "signEVConfirmations"
+          ],
+          "algorithm": "ECDSA-secp256r1",
+          "encodings": [
+            "raw",
+            "hex"
+          ],
+          "value": "04b06d3c984975f0cc5cd886869775e0998c5662c61487a838c12fb32900c03d186eee80ee868f0b0f0b1bdfe1e68ee40872f8fc67c0e2aaa6ac7bbb4d03b2db69"
+        }
+      ]
+    }
+  ]
+}

@@ -67,6 +67,9 @@ jobs:
 
       - name: Build renderer bundle
         run: npm run bundle
+        env:
+          # Verification reports name the commit the application was built from.
+          CHARGY_COMMIT: ${{ github.sha }}
 
       - name: Package application directory
         run: npx electron-builder --dir
@@ -190,6 +193,9 @@ jobs:
 
       - name: Build renderer bundle
         run: npm run bundle
+        env:
+          # Verification reports name the commit the application was built from.
+          CHARGY_COMMIT: ${{ github.sha }}
 
       - name: Package application directory
         run: npx electron-builder --dir

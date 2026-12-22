@@ -64,6 +64,9 @@ Now you can test the software via...
 **Please be aware**, that Electron comes with its own internal version of Node.js. This version is currently still 18.18.2. Therefore Chargy will also show "18.18.2" and not the version number of the Node.js installation on your computer, e.g. "21.7.1". It is possible to rebuild the internal Node.js version, but we do not recommend this.
 
 
+Verification reports created by the application name the commit it was built from, when the build states it: set the environment variable `CHARGY_COMMIT` to the full commit hash (`git rev-parse HEAD`) before the bundle is built. See [VerificationReports.md](VerificationReports.md#what-the-application-says-about-itself).
+
+
 ## Building a Windows Installer
 
 The Windows version can only be build on a Windows machine and uses [NSIS](https://www.electron.build/configuration/nsis) as an installation framework.
