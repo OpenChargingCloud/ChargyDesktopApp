@@ -2,3 +2,6 @@
 /tests/fixtures/POISession/*.chargy text eol=lf
 /tests/fixtures/POISession/*.json text eol=lf
 /tests/fixtures/POISession/*.txt text eol=lf
+
+# The charging record pins these calibration certificates by their SHA-256.
+/tests/fixtures/DCC/** -text

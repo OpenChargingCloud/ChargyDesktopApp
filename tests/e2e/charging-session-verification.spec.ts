@@ -151,6 +151,47 @@ test.describe('Charging session verification flows in Electron', (): void => {
         }
     });
 
+    test('shows vehicle data and calibration certificates next to a valid signature', async (): Promise<void> => {
+        const desktop = await launchDesktopApp();
+        try {
+            const { page, pageErrors } = desktop;
+
+            await page.locator('#fileInput').setInputFiles([
+                fixturePath('DCC', 'dc-overbilling-60kwh', 'session.json'),
+                fixturePath('DCC', 'dc-overbilling-60kwh', 'station-meter-dcc.xml'),
+                fixturePath('DCC', 'dc-overbilling-60kwh', 'ev-inlet-meter-dcc.xml')
+            ]);
+
+            await expect(page.locator('#chargingSessionScreen')).toBeVisible();
+            await expect(page.locator('#chargingSessionScreen .evSessionSummaryBadge').first()).toHaveAttribute('data-state', 'warning');
+
+            const panel = page.locator('#detailedInfos .evSessionPanel');
+            await expect(panel).toHaveCount(1);
+            await expect(panel).toHaveAttribute('data-state', 'warning');
+            await expect(panel.locator('.dccMeterCard')).toHaveCount(2);
+            await expect(panel.locator('.dccMeterCard[data-trusted="true"]')).toHaveCount(0);
+            await expect(panel.locator('.dccFindings [data-code="DCC_NO_TRUST_ANCHORS"]').first()).toBeVisible();
+
+            // Wide tables scroll inside the panel instead of widening the details.
+            expect(await page.locator('#detailedInfos').evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+
+            // The readings of the station are still there, below the panel.
+            await expect(page.locator('#detailedInfos .measurementValue').first()).toBeVisible();
+
+            // A session without vehicle data shows no trace of the panel.
+            await page.locator('#backButton').click();
+            await expect(page.locator('#inputInfos')).toBeVisible();
+            await page.locator('#fileInput').setInputFiles(fixturePath('chargeIT', 'chargeIT-Testdata-02.chargy'));
+            await expect(page.locator('#chargingSessionScreen .fa-check-circle').first()).toBeVisible();
+            await expect(page.locator('.evSessionPanel, .evSessionSummaryBadge')).toHaveCount(0);
+
+            expect(pageErrors).toEqual([]);
+        }
+        finally {
+            await desktop.close();
+        }
+    });
+
     test('shows a visible error alert for invalid or unrecognized files without crashing', async (): Promise<void> => {
         const desktop = await launchDesktopApp();
         try {

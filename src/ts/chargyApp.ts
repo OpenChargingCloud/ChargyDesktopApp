@@ -128,6 +128,7 @@ import { renderTrustAnchorData }       from './trustAnchorDataView';
 import { replaceSessionPOIEvidence, evidenceForSession, exportSessionPOIEvidence, hasSessionPOIContext, liveEVSEId, readSessionPOIEvidence, sessionEVSEId } from './sessionPOIData';
 import type { SessionPOIEvidence } from './sessionPOIData';
 import { SessionPOIPanel } from './sessionPOIPanel';
+import { appendEVSessionPanel, appendEVSessionSummary } from './evSessionView';
 import { POITrustService, POIHistoryError } from './poiTrustContext';
 import { parseJSON, isObject, TrustAnchor, parseSessionPriceEvidence, parseHistoricalMeterEvidence, HISTORICAL_METER_EVIDENCE_CONTEXT } from '@open-charging-cloud/chargy-gui/wwcp-poi';
 import type {JSONValue} from '@open-charging-cloud/chargy-gui/wwcp-poi';
@@ -6542,6 +6543,21 @@ export class ChargyApp {
 
                 //#endregion
 
+                //#region Show the vehicle's and the calibration certificates' verdict
+
+                // Independent of the signature status below: a valid meter
+                // signature says nothing about what the vehicle measured.
+                try
+                {
+                    appendEVSessionSummary(chargingSessionDiv, chargingSession, this.evRenderOptions());
+                }
+                catch (exception)
+                {
+                    console.log("Could not show the EV verification summary of charging session '" + chargingSession["@id"] + "':" + String(exception));
+                }
+
+                //#endregion
+
                 //#region Show verification status
 
                 const verificationStatusDiv = chargingSessionDiv.appendChild(document.createElement('div'));
@@ -7438,6 +7454,13 @@ export class ChargyApp {
         details.appendChild(document.createElement('pre')).textContent = error instanceof Error ? error.message : String(error);
     }
 
+    private evRenderOptions(): chargyLib.IEVRenderOptions {
+        return {
+            localize:  key => this.chargy.GetLocalizedMessage(key),
+            language:  this.UILanguage
+        };
+    }
+
     //#region showChargingSessionDetails    (chargingSession)
 
     private showChargingSessionDetails(chargingSession: chargeTransparencyRecord.IChargingSession) : void
@@ -7456,6 +7479,15 @@ export class ChargyApp {
                         this.currentChargeTransparencyLiveLink === null ? this.currentChargeTransparencyRecord?.chargingSessions?.length ?? 0 : 1, chargingSession);
             }
             catch (error) { this.showSessionPOIError(this.detailedInfosDiv, error); }
+
+            try
+            {
+                appendEVSessionPanel(this.detailedInfosDiv, chargingSession, this.evRenderOptions());
+            }
+            catch (exception)
+            {
+                console.log("Could not show the EV verification of charging session '" + chargingSession["@id"] + "':" + String(exception));
+            }
 
             if (chargingSession.measurements)
             {
