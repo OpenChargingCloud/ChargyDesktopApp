@@ -42,9 +42,11 @@ export async function launchDesktopApp(options: LaunchOptions = {}): Promise<Lau
             ...appArgs
         ],
         cwd: repoRoot,
+        // The tests expect German texts. LANG only reaches Chromium on Linux; on Windows and
+        // macOS it would use the language of the system, which is English in CI.
+        locale: 'de-DE',
         env: {
             ...process.env,
-            // Ensure deterministic locale across developer machines and CI.
             LANG: 'de_DE.UTF-8'
         },
         timeout: 30_000
