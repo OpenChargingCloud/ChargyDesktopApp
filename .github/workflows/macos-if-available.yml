@@ -1,0 +1,129 @@
+name: macOS, if a runner is free
+
+# Starts the macOS part of the calling workflow as a run of its own, waits for
+# it and reports the result:
+#
+#   macOS succeeded        -> success, and 'run-id' names that run
+#   macOS failed           -> failure
+#   no macOS runner free   -> success with a warning, and 'run-id' is empty
+#
+# Why a run of its own: GitHub cancels a job no hosted runner picks up within
+# 15 minutes, and one cancelled job fails the whole run. 'continue-on-error'
+# does not change that, since it covers a job that failed, not one that never
+# started. A run started by workflow_dispatch does not count towards the status
+# of the commit.
+#
+# The calling workflow needs a workflow_dispatch input 'macos'. It holds the
+# commit to build, and when it is set only the macOS jobs may run.
+
+on:
+  workflow_call:
+    inputs:
+      workflow:
+        description: File name of the calling workflow
+        type: string
+        required: true
+    outputs:
+      run-id:
+        description: The successful macOS run, or empty when macOS was skipped
+        value: ${{ jobs.macos.outputs.run-id }}
+
+jobs:
+  macos:
+    name: macOS, if a runner is free
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    # Starting and cancelling a run needs this. No code is checked out here, so
+    # nothing from the repository or its dependencies ever sees this token.
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    outputs:
+      run-id: ${{ steps.wait.outputs.run-id }}
+    steps:
+      - name: Start the macOS run
+        id: start
+        # The token of a pull request from a fork is read-only and cannot start
+        # a run. Those changes meet macOS when they are merged.
+        env:
+          WORKFLOW: ${{ inputs.workflow }}
+          REF: ${{ github.head_ref || github.ref_name }}
+          SHA: ${{ github.sha }}
+          FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          if [ "$FORK" = true ]; then
+            echo "::warning title=macOS skipped::A pull request from a fork cannot start the macOS run."
+            exit 0
+          fi
+          child=$(gh api -X POST "repos/$REPO/actions/workflows/$WORKFLOW/dispatches" \
+                    -f "ref=$REF" -f "inputs[macos]=$SHA" -F return_run_details=true \
+                    --jq .workflow_run_id)
+          [[ "$child" =~ ^[0-9]+$ ]] || { echo "::error::GitHub did not name the macOS run."; exit 1; }
+          echo "child=$child" >> "$GITHUB_OUTPUT"
+          echo "macOS run: $GITHUB_SERVER_URL/$REPO/actions/runs/$child" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Wait for the macOS run
+        id: wait
+        if: ${{ steps.start.outputs.child != '' }}
+        env:
+          CHILD: ${{ steps.start.outputs.child }}
+          # Below GitHub's own 15 minutes, so that the run ends as cancelled and
+          # not as failed.
+          MAX_QUEUE_SECONDS: 720
+          POLL_SECONDS: 20
+        run: |
+          gave_up=false
+          errors=0
+          while true; do
+            sleep "$POLL_SECONDS"
+            if ! status=$(gh api "repos/$REPO/actions/runs/$CHILD" --jq .status) ||
+               ! jobs=$(gh api "repos/$REPO/actions/runs/$CHILD/jobs?per_page=100"); then
+              errors=$((errors + 1))
+              [ "$errors" -lt 15 ] || { echo "::error::The macOS run could not be read."; exit 1; }
+              continue
+            fi
+            errors=0
+            [ "$status" != completed ] || break
+
+            # Give up only when nothing is running: a workflow may have a second
+            # macOS job that queues after the first.
+            if [ "$gave_up" = false ] && jq -e --argjson max "$MAX_QUEUE_SECONDS" '
+                 (any(.jobs[]; .status == "in_progress") | not) and
+                 any(.jobs[]; .status == "queued" and now - (.created_at | fromdate) > $max)
+               ' <<< "$jobs" > /dev/null; then
+              echo "No macOS runner after $MAX_QUEUE_SECONDS seconds, giving up."
+              gh api -X POST "repos/$REPO/actions/runs/$CHILD/cancel" > /dev/null && gave_up=true
+            fi
+          done
+
+          # A job that reached a runner has a runner_id. One that was cancelled
+          # with a runner ran into its time limit or was stopped: an error.
+          result=$(jq -r --argjson gave_up "$gave_up" '
+            def no_runner: .conclusion == "cancelled" and ((.runner_id // 0) == 0 or $gave_up);
+            if   any(.jobs[]; (.conclusion | IN("success", "skipped") | not) and (no_runner | not)) then "failed"
+            elif any(.jobs[]; no_runner)                then "no-runner"
+            elif any(.jobs[]; .conclusion == "success") then "passed"
+            else "failed" end' <<< "$jobs")
+          jq -r '.jobs[] | select(.conclusion != "skipped") | "\(.name): \(.conclusion)"' <<< "$jobs"
+
+          case "$result" in
+            passed)
+              echo "run-id=$CHILD" >> "$GITHUB_OUTPUT"
+              ;;
+            no-runner)
+              echo "::warning title=macOS skipped::GitHub had no macOS runner free. Nothing was checked on macOS."
+              echo "**macOS skipped:** GitHub had no runner free." >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            *)
+              echo "::error title=macOS failed::See $GITHUB_SERVER_URL/$REPO/actions/runs/$CHILD"
+              exit 1
+              ;;
+          esac
+
+      - name: Stop the macOS run with this one
+        if: ${{ cancelled() && steps.start.outputs.child != '' }}
+        env:
+          CHILD: ${{ steps.start.outputs.child }}
+        run: gh api -X POST "repos/$REPO/actions/runs/$CHILD/cancel"
