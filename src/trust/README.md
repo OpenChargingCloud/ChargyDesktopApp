@@ -45,7 +45,7 @@ Webpack liest die JSONL-Datei beim Build als `asset/source` ein. Der Loader
 validiert jede Zeile mit demselben Parser wie die App. Bei fehlerhaften
 Einträgen schlägt der Build fehl; die Datei darf nicht fehlen. Der Parser
 nutzt das vorhandene WWCP-POI-Paket. Die Build-Werkzeuge benötigen wie das
-Projekt insgesamt Node.js ab 22.18.0 (native TypeScript-Unterstützung).
+Projekt insgesamt Node.js ab 24.11.0 (native TypeScript-Unterstützung).
 
 [`../ts/bundledTrustedPublicKeys.ts`](../ts/bundledTrustedPublicKeys.ts)
 stellt der App die geparsten Public Keys als schreibgeschütztes Array bereit.

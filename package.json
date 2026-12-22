@@ -9,7 +9,7 @@
   "main": "src/main.cjs",
   "type": "module",
   "engines": {
-    "node": ">=22.18"
+    "node": ">=24.11.0"
   },
   "scripts": {
     "start": "electron .",
@@ -56,7 +56,7 @@
     "@playwright/test": "^1.65.1",
     "@types/leaflet": "^1.9.22",
     "@types/node": "^26.6.6",
-    "@vanaheimr/metrological-cbor": "^0.13.0",
+    "@vanaheimr/metrological-cbor": "^0.15.0",
     "@vitest/coverage-v8": "^5.1.2",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
@@ -80,7 +80,7 @@
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",
-    "@open-charging-cloud/chargy-gui": "0.8.1",
+    "@open-charging-cloud/chargy-gui": "0.9.0",
     "@open-charging-cloud/totp": "^0.5.0",
     "buffer": "^6.0.3",
     "chart.js": "^4.6.1",
