@@ -684,13 +684,20 @@ declare global {
     }
 }
 
+/** The record a report was created from, to which the back button returns. */
+interface VerificationReportSource {
+    readonly record:           chargeTransparencyRecord.IChargeTransparencyRecord;
+    readonly inputs:           chargyInterfaces.IFileInfo[];
+    readonly selectedSession:  chargeTransparencyRecord.IChargingSession | undefined;
+}
+
 export class ChargyApp {
     private readonly sessionPOISources = new WeakMap<object, readonly SessionPOIEvidence[]>();
     private readonly livePOIStates=new WeakMap<object,LivePOIState>();
     private readonly liveOriginalInputs=new WeakMap<object,string>();
     private sessionPOIPanel: SessionPOIPanel | null = null;
     // The report itself is kept, not its HTML, so that a language switch can draw it again.
-    private currentVerificationReport: { readonly review: chargyLib.VerificationReview; readonly origin: VerificationReportOrigin } | null = null;
+    private currentVerificationReport: { readonly review: chargyLib.VerificationReview; readonly origin: VerificationReportOrigin; readonly source: VerificationReportSource | null } | null = null;
     private capturedReportInputs: chargyInterfaces.IFileInfo[] | null = null;
     private inputDetectionGeneration = 0;
     private qrCodeScannerEmbeddedStatement: StoredTrustAnchorData | null = null;
@@ -1842,6 +1849,15 @@ export class ChargyApp {
                  this.settingsPrivacyDiv.style.display        === "block"))
             {
                 this.showSettingsMenu();
+                return;
+            }
+
+            // A report created here belongs to the record on the screen before
+            // it. One opened from a file has no such screen.
+            const reportSource = this.currentVerificationReport?.source ?? null;
+            if (reportSource !== null)
+            {
+                this.returnToReportedRecord(reportSource);
                 return;
             }
 
@@ -3390,7 +3406,7 @@ export class ChargyApp {
             if (file.data === undefined)
                 throw new Error("The file could not be read");
 
-            this.showVerificationReport(openVerificationReport(file.data), 'opened');
+            this.showVerificationReport(openVerificationReport(file.data), 'opened', null);
 
         }
         catch (exception)
@@ -3442,7 +3458,15 @@ export class ChargyApp {
 
             // Other files were loaded, or the session was left, while this was calculated.
             if (generation === this.inputDetectionGeneration && inputs === this.capturedReportInputs)
-                this.showVerificationReport(review, 'created');
+            {
+                const record = this.currentChargeTransparencyRecord;
+                this.showVerificationReport(review, 'created', record === null ? null : {
+                    record,
+                    inputs,
+                    selectedSession: record.chargingSessions?.find(session =>
+                        this.sessionElements.get(session)?.classList.contains("activated") === true)
+                });
+            }
 
         }
         catch (exception)
@@ -3459,7 +3483,8 @@ export class ChargyApp {
 
     /** A report is a statement about files as a whole, so it replaces the entire screen. */
     private showVerificationReport(review: chargyLib.VerificationReview,
-                                   origin: VerificationReportOrigin): void
+                                   origin: VerificationReportOrigin,
+                                   source: VerificationReportSource | null): void
     {
 
         this.clearRenderedChargeData(true);
@@ -3485,9 +3510,21 @@ export class ChargyApp {
         this.inputButtonsDiv.style.display           = "block";
         this.exportButtonDiv.style.display           = "none";
 
-        this.currentVerificationReport               = { review, origin };
+        this.currentVerificationReport               = { review, origin, source };
         this.renderCurrentVerificationReport();
         this.verificationReportScreenDiv.scrollTop   = 0;
+
+    }
+
+    /** Shows the record again as it was left, so that another report can be created, too. */
+    private returnToReportedRecord(source: VerificationReportSource): void {
+
+        this.capturedReportInputs = source.inputs;
+        this.showChargeTransparencyRecord(source.record);
+
+        // The first charging session is already selected.
+        if (source.selectedSession !== undefined && source.selectedSession !== source.record.chargingSessions?.[0])
+            this.sessionElements.get(source.selectedSession)?.click();
 
     }
 

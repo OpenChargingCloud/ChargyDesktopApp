@@ -44,6 +44,9 @@ fetched online, is not part of it.
 The button is missing where no such report can be made: for a running live link, when a file could
 not be read, when the files exceed 50 MiB, or when the record was read from an SVG picture.
 
+The back button returns from the report to the record it was created from. From a report opened as
+a file it leads to the start screen.
+
 Nothing is signed and nothing is sent. The application has no key that identifies who uses it.
 Sending a report to a verification service is not implemented.
 

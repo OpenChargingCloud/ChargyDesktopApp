@@ -48,17 +48,73 @@ test.describe('Verification reports in Electron', (): void => {
             await expect(page.locator('#backButton')).toBeInViewport({ ratio: 1 });
             await page.locator('#backButton').click();
             await expect(screen).toBeHidden();
+            await expect(page.locator('#chargingSessionScreen')).toBeVisible();
+            await expect(page.locator('#inputInfos')).toBeHidden();
+            await page.locator('#backButton').click();
+            await expect(page.locator('#chargingSessionScreen')).toBeHidden();
             await expect(page.locator('#inputInfos')).toBeVisible();
 
+            // An opened report was not created from a record on the screen before it.
             await page.locator('#fileInput').setInputFiles(saved);
             await expect(screen).toContainText('ChargyDesktopApp');
             await expect(screen.locator('.verificationReportNote')).toHaveCount(0);
+            await page.locator('#backButton').click();
+            await expect(screen).toBeHidden();
+            await expect(page.locator('#inputInfos')).toBeVisible();
 
             expect(pageErrors).toEqual([]);
         }
         finally {
             await desktop.close();
             rmSync(directory, { recursive: true, force: true });
+        }
+    });
+
+    test('returns from a created report to the record as it was left', async (): Promise<void> => {
+        const desktop = await launchDesktopApp();
+        try {
+            const { page, pageErrors } = desktop;
+            const screen   = page.locator('#verificationReportScreen');
+            const sessions = page.locator('#chargingSessions .chargingSession');
+
+            await page.locator('#fileInput').setInputFiles([
+                report('record.chargy'),
+                fixturePath('chargeIT', 'chargeIT-Testdata-02.chargy')
+            ]);
+            await expect(sessions).toHaveCount(2);
+            await sessions.nth(1).click();
+            await expect(sessions.nth(1)).toHaveClass(/activated/);
+            const details = await page.locator('#detailedInfos').innerText();
+
+            // Twice, since the way back must not use up what the next report is made of.
+            for (const language of [ 'en', 'de' ]) {
+                await page.locator('#verificationReportButton').click();
+                await expect(screen).toContainText('ChargyDesktopApp');
+                await page.locator('#languageButton').click();
+                await page.locator(`#languageMenu button[data-language="${language}"]`).click();
+                await expect(screen).toBeVisible();
+
+                await page.locator('#backButton').click();
+                await expect(screen).toBeHidden();
+                await expect(sessions).toHaveCount(2);
+                await expect(sessions.nth(0)).not.toHaveClass(/activated/);
+                await expect(sessions.nth(1)).toHaveClass(/activated/);
+                await expect(page.locator('#exportButton')).toBeVisible();
+            }
+            expect(await page.locator('#detailedInfos').innerText()).toBe(details);
+
+            // Another record replaces the report, and with it the way back to the old one.
+            await page.locator('#verificationReportButton').click();
+            await expect(screen).toBeVisible();
+            await page.locator('#fileInput').setInputFiles(report('record.chargy'));
+            await expect(sessions).toHaveCount(1);
+            await page.locator('#backButton').click();
+            await expect(page.locator('#inputInfos')).toBeVisible();
+
+            expect(pageErrors).toEqual([]);
+        }
+        finally {
+            await desktop.close();
         }
     });
 
