@@ -4,6 +4,7 @@ const webpack              = require('webpack');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const MinimizerPlugin      = require('minimizer-webpack-plugin');
 const packageLock          = require('./package-lock.json');
+const { BundleInputsPlugin } = require('./build-tools/bundleFreshness.cjs');
 
 const chargyCoreNpmIntegrity =
   packageLock.packages?.['node_modules/@open-charging-cloud/chargy-core']?.integrity
@@ -133,7 +134,9 @@ module.exports = [
         }),
         new MiniCssExtractPlugin({
           filename: '../css/chargy.css'
-        })
+        }),
+        // Lets "npm start" tell whether the bundle still belongs to the sources.
+        new BundleInputsPlugin(__dirname)
       ],
       output: {
         path:                          path.resolve(__dirname, 'src/build'),

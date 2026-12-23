@@ -60,6 +60,11 @@ Now you can test the software via...
 ```
 ./run.sh
 ```
+or, on every platform, via...
+```
+npm start
+```
+The script and the styles of the application (`src/build` and `src/css/chargy.css`) are generated and not part of the repository. `npm start` builds them first when they are missing or no longer belong to the sources, for example after a `git pull`. Run `npm install` before, when the dependencies have changed. Starting `electron .` directly does not check this.
 
 **Please be aware**, that Electron comes with its own internal version of Node.js. This version is currently still 18.18.2. Therefore Chargy will also show "18.18.2" and not the version number of the Node.js installation on your computer, e.g. "21.7.1". It is possible to rebuild the internal Node.js version, but we do not recommend this.
 

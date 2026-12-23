@@ -1,6 +1,6 @@
 {
   "name": "chargytransparenzsoftware",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Chargy ist eine Transparenzsoftware für das Eichrecht in der Elektromobilität womit Endkunden die korrekte Messung und Abrechnung von Ladevorgängen überprüfen können.",
   "author": "GraphDefined GmbH <achim.friedland@graphdefined.com>",
   "license": "AGPL-3.0-or-later",
@@ -12,7 +12,9 @@
     "node": ">=24.11.0"
   },
   "scripts": {
+    "prestart": "node build-tools/bundleFreshness.cjs",
     "start": "electron .",
+    "prestart:testbench": "node build-tools/bundleFreshness.cjs",
     "start:testbench": "electron . --allow-insecure-transports --allow-private-network-transports",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint src build-tools tests webpack.config.cjs",
