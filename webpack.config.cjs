@@ -19,6 +19,12 @@ const chargyCoreNpmIntegrity =
  */
 const pdfWorkerAssetPattern = /pdf[_-]worker/i;
 
+// chargy.css is written to src/css, so its fonts and images are found via ../build/.
+const extractCssLoader = {
+  loader:  MiniCssExtractPlugin.loader,
+  options: { publicPath: '../build/' }
+};
+
 const sourceMapModuleName = info => {
   let resourcePath = (info.resourcePath || info.absoluteResourcePath || '').replace(/\\/g, '/');
 
@@ -92,11 +98,11 @@ module.exports = [
           },
           {
             test: /\.css$/,
-            use: [MiniCssExtractPlugin.loader, 'css-loader']
+            use: [extractCssLoader, 'css-loader']
           },
           {
             test: /\.scss$/,
-            use: [MiniCssExtractPlugin.loader, 'css-loader', 'sass-loader']
+            use: [extractCssLoader, 'css-loader', 'sass-loader']
           },
           {
             test: /\.(woff|woff2|eot|ttf|otf|svg)$/,
@@ -132,6 +138,10 @@ module.exports = [
       output: {
         path:                          path.resolve(__dirname, 'src/build'),
         filename:                      'chargyApp-bundle.js',
+        // Relative to src/index.html. It loads the bundle as an ES module, where webpack
+        // (since 5.114) can no longer detect the bundle's directory on its own and would
+        // look for the lazily loaded chunks (e.g. pdfjs-dist) in src/ instead.
+        publicPath:                    'build/',
         // Remove stale numeric worker chunks, but retain the tracked empty directory.
         clean: {
           keep: '.gitkeep'
