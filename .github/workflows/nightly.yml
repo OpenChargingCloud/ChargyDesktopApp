@@ -71,7 +71,7 @@ jobs:
         run: npm run bundle
         env:
           # Verification reports name the commit the application was built from.
-          CHARGY_COMMIT: ${{ github.sha }}
+          CHARGY_COMMIT: ${{ inputs.macos || github.sha }}
 
       - name: Package application directory
         run: npx electron-builder --dir
@@ -122,6 +122,8 @@ jobs:
       - name: Build ${{ matrix.target }} distributions
         run: npm run build -- --${{ matrix.target }} --publish never
         env:
+          # Verification reports name the commit the application was built from.
+          CHARGY_COMMIT: ${{ inputs.macos || github.sha }}
           # Signing and notarization belong in a separate release workflow with
           # protected secrets. Nightly validates reproducible unsigned output.
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
